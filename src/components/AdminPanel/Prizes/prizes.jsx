@@ -6,8 +6,8 @@ import API_URL from "../../../api/rutaApi";
 import { swalThemeConfig } from "../../../utils/formatters";
 
 const PERIOD_META = {
-  weekly: { label: "Semanales", periodLabel: "esta semana" },
-  monthly: { label: "Mensuales", periodLabel: "este mes" },
+  weekly: { label: "Semanales", periodLabel: "la semana pasada" },
+  monthly: { label: "Mensuales", periodLabel: "el mes pasado" },
 };
 
 function PrizePeriodCard({ period }) {
@@ -81,7 +81,7 @@ function PrizePeriodCard({ period }) {
             <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin"></div>
           </div>
         ) : !preview || preview.topPlayers.length === 0 ? (
-          <p className="text-on-surface-variant text-sm text-center py-4">Todavía no hay ganadores en este período.</p>
+          <p className="text-on-surface-variant text-sm text-center py-4">No hubo ganadores en ese período.</p>
         ) : (
           <div className="space-y-2 mb-6">
             {preview.topPlayers.map((player, index) => (
@@ -123,7 +123,7 @@ export default function AdminPrizes() {
           <div>
             <h1 className="font-headline-lg text-headline-lg text-on-background mb-2">Premios de Ranking</h1>
             <p className="text-on-surface-variant font-body-sm">
-              Top 5 jugadores por fichas ganadas en todos los juegos combinados. Revisá y otorgá los premios semanales y mensuales.
+              Top 5 jugadores por fichas ganadas en todos los juegos combinados, del último período terminado (la semana pasada, de lunes a domingo, y el mes pasado). Se pueden otorgar en cualquier momento de la semana o del mes siguiente.
             </p>
           </div>
           <button
