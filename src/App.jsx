@@ -11,6 +11,7 @@ import { AuthProvider } from './context/oauthContext';
 import MissionsTour from './components/Missions/missionsTour';
 import RankUpNotice from './components/RankUpNotice/rankUpNotice';
 import OfferBanner from './components/OfferBanner/offerBanner';
+import AppDownloadGate from './components/AppDownloadGate/appDownloadGate';
 import FeaturedNews from './components/FeaturedNews/featuredNews';
 import regaloBienvenida from '../src/assets/regalobienvenida.png';
 import { useSelector, useDispatch } from 'react-redux';
@@ -371,6 +372,7 @@ function App() {
         <MissionsTour />
         <RankUpNotice />
         <OfferBanner />
+        <AppDownloadGate />
         <FeaturedNews />
         {showWelcomeGift && currentUser?.id && createPortal(
           <div

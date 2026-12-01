@@ -131,7 +131,9 @@ export default function BannerCarousel({ fallbackSrc, className }) {
             src={slide.imageUrl}
             alt=""
             onClick={() => handleSlideClick(slide)}
-            className={`${className} transition-opacity duration-1000 ${i === currentIndex ? "opacity-100" : "opacity-0"} ${slide.linkTo ? "cursor-pointer" : ""}`}
+            // Las imagenes estan apiladas: las ocultas no reciben el click (si no, la ultima, invisible
+            // pero arriba de todo, se quedaba con todos los clicks y el link del banner visible no andaba).
+            className={`${className} transition-opacity duration-1000 ${i === currentIndex ? "opacity-100 z-[1]" : "opacity-0 pointer-events-none"} ${slide.linkTo ? "cursor-pointer" : ""}`}
           />
         ))
       ) : (

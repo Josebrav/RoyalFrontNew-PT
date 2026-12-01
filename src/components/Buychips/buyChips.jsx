@@ -438,6 +438,8 @@ export default function BuyChips() {
   const offerMultiplier = currentOffer?.multiplier ?? 1;
   // Con Xsolla, solo los paquetes que se venden en el país (el backend también lo valida).
   const xsollaSells = (packageId) => !payingWithXsolla || !xsolla.packageIds || xsolla.packageIds.includes(packageId);
+  // Algunos medios tienen un paquete mínimo (ej. Bizum rechaza el de 1 dólar): minUsd lo manda el backend.
+  const meetsMethodMin = (price) => !payingWithXsolla || !(selectedXsolla?.minUsd > 0) || Number(price) >= selectedXsolla.minUsd;
   // Xsolla en Argentina acredita las fichas del paquete en pesos de Mercado Pago del mismo precio
   // (1 USD = 1.000 ARS), igual que el backend (xsollaCreditPackage en xsolla.service.ts).
   const xsollaArsEquivalent = (chip) => {
@@ -446,12 +448,12 @@ export default function BuyChips() {
     return ars ? { ...chip, chips: ars.chips, offerChips: ars.offerChips } : chip;
   };
   const visibleChipOptions = CHIP_CATALOG[catalogCurrency]
-    .filter((chip) => xsollaSells(chip.id))
+    .filter((chip) => xsollaSells(chip.id) && meetsMethodMin(chip.price))
     .map(xsollaArsEquivalent)
     .map((chip) => (offerMultiplier > 1 ? { ...chip, chips: chip.offerChips * offerMultiplier } : chip));
   // "Mejor valor": el paquete con mas bonus (mas fichas por cada peso o dolar).
   const bestValueId = visibleChipOptions.reduce((best, c) => (!best || promoPercentOf(c) > promoPercentOf(best) ? c : best), null)?.id;
-  const offerItem = currentOffer?.items.find((item) => item.currency === catalogCurrency && xsollaSells(item.packageId));
+  const offerItem = currentOffer?.items.find((item) => item.currency === catalogCurrency && xsollaSells(item.packageId) && meetsMethodMin(item.price));
   const offerChip = offerItem ? { id: offerItem.packageId, currency: offerItem.currency, price: offerItem.price, chips: offerItem.chips } : null;
   useEffect(() => {
     if (offerChip) setSelectedChip(offerChip);
