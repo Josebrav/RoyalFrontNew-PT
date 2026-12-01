@@ -211,8 +211,9 @@ export default function BuyChips() {
   const [searchParams] = useSearchParams();
   const { currentUser } = useSelector((state) => state);
   const viewerIsAdmin = currentUser?.role === "admin";
-  // Xsolla está en prueba: solo la ven admins y mods (el backend también lo controla).
-  const xsollaAvailable = currentUser?.role === "admin" || currentUser?.role === "mod";
+  // Xsolla: se piden sus medios con sesión iniciada y el backend decide si se muestran (enabled):
+  // a todos con Xsolla en modo real; en modo prueba solo a admins y mods.
+  const xsollaAvailable = !!currentUser?.id;
   // Rango en dólares + % de fichas extra en cada compra (sistema de rangos, ver /rangos).
   const rankStatus = useRankStatus(currentUser?.id);
   const nextRank = rankStatus?.nextRank ? RANK_META[rankStatus.nextRank] : null;
@@ -264,14 +265,15 @@ export default function BuyChips() {
   const mercadoPago = regionConfig.mercadoPago;
   const paypalCurrency = regionConfig.paypalCurrency;
 
-  const asaasAvailable = !!regionConfig.asaas;
+  // Asaas dado de baja (2026-12-01): en Brasil se paga con los medios de Xsolla (PIX, Boleto...).
+  const asaasAvailable = false;
 
   // Medios de Xsolla del país (en prueba: solo admins y mods). El backend decide el país por la IP;
   // solo a un admin le respeta el que eligió arriba, y valida el medio de nuevo al crear el pago.
   const xsollaCountry = XSOLLA_COUNTRY_BY_REGION[region] || "OTHER";
-  const [xsolla, setXsolla] = useState({ country: null, currency: null, methods: [] });
+  const [xsolla, setXsolla] = useState({ country: null, currency: null, methods: [], prices: {}, packageIds: null });
   useEffect(() => {
-    const none = { country: null, currency: null, methods: [] };
+    const none = { country: null, currency: null, methods: [], prices: {}, packageIds: null };
     if (!xsollaAvailable || regionLoading) {
       setXsolla(none);
       return;
@@ -281,7 +283,18 @@ export default function BuyChips() {
       .get(`${API_URL}/xsolla/methods`, { params: viewerIsAdmin ? { country: xsollaCountry } : {} })
       .then(({ data }) => {
         if (cancelled) return;
-        setXsolla(data?.enabled ? { country: data.country, currency: data.currency, methods: data.methods || [] } : none);
+        setXsolla(
+          data?.enabled
+            ? {
+                country: data.country,
+                currency: data.currency,
+                methods: data.methods || [],
+                prices: data.prices || {},
+                // Paquetes que Xsolla vende en el país (ej. Argentina sin los de 50 y 200 dólares).
+                packageIds: Array.isArray(data.packageIds) ? data.packageIds : null,
+              }
+            : none,
+        );
       })
       .catch(() => !cancelled && setXsolla(none));
     return () => {
@@ -291,10 +304,12 @@ export default function BuyChips() {
   const selectedXsollaKey = String(paymentMethod).startsWith(XSOLLA_PREFIX) ? paymentMethod.slice(XSOLLA_PREFIX.length) : null;
   const selectedXsolla = xsolla.methods.find((m) => m.key === selectedXsollaKey) || null;
 
-  // Medio de pago por defecto al cambiar de país: el local donde existe, si no PayPal.
+  // Medio de pago por defecto al cambiar de país: Mercado Pago donde existe; si no, el primer medio
+  // local de Xsolla (ej. PIX en Brasil, Bizum en España); si no, PayPal.
+  const firstXsollaKey = xsolla.methods[0]?.key;
   useEffect(() => {
-    setPaymentMethod(asaasAvailable ? "asaas" : mercadoPago ? "mercadopago" : "paypal");
-  }, [region, mercadoPago, asaasAvailable]);
+    setPaymentMethod(mercadoPago ? "mercadopago" : firstXsollaKey ? XSOLLA_PREFIX + firstXsollaKey : "paypal");
+  }, [region, mercadoPago, firstXsollaKey]);
 
   const availableMethods = [
     mercadoPago && "mercadopago",
@@ -333,6 +348,24 @@ export default function BuyChips() {
     return new Intl.NumberFormat("es-ES", { minimumFractionDigits: decimals, maximumFractionDigits: 2 }).format(value);
   };
   const formatChips = (amount) => new Intl.NumberFormat("es-ES").format(amount);
+
+  // Con Xsolla: precio del paquete en la moneda local, tal como lo da el catálogo de Xsolla
+  // (GET /xsolla/methods -> prices, por packageId). Si no hay (Xsolla no respondió o el artículo
+  // solo tiene precio en dólares), se muestra en dólares como siempre.
+  const xsollaLocalPrice = (chip) => (payingWithXsolla && chip ? xsolla.prices?.[chip.catalogId ?? chip.id] || null : null);
+  const formatLocalAmount = (amount) => {
+    const decimals = Number.isInteger(amount) ? 0 : 2;
+    return new Intl.NumberFormat("es-ES", { minimumFractionDigits: decimals, maximumFractionDigits: 2 }).format(amount);
+  };
+  const LOCAL_SYMBOLS = { USD: "US$", EUR: "€", BRL: "R$" };
+  // "COP $ 21.000", "R$ 25", "€ 4,60", o "US$ 5" (como antes) si no hay precio local.
+  const priceLabel = (chip) => {
+    const local = xsollaLocalPrice(chip);
+    if (!local) return `${symbol} ${chip ? formatPrice(chip) : "0"}`;
+    const localSymbol = LOCAL_SYMBOLS[local.currency] || `${local.currency} $`;
+    return `${localSymbol} ${formatLocalAmount(local.amount)}`;
+  };
+  const displayCurrency = xsollaLocalPrice(selectedChip)?.currency || currency;
 
   // Oferta vigente (panel -> Ofertas) en la moneda de este jugador, si la tiene. Fichas y precio los
   // decide el backend a partir del packageId, igual que con los paquetes de siempre.
@@ -403,17 +436,27 @@ export default function BuyChips() {
   }, [currentUser?.id]); // eslint-disable-line react-hooks/exhaustive-deps
   // Oferta express: cualquier paquete da sus fichas multiplicadas (el backend decide lo que se acredita).
   const offerMultiplier = currentOffer?.multiplier ?? 1;
-  const visibleChipOptions = CHIP_CATALOG[catalogCurrency].map((chip) =>
-    offerMultiplier > 1 ? { ...chip, chips: chip.offerChips * offerMultiplier } : chip,
-  );
+  // Con Xsolla, solo los paquetes que se venden en el país (el backend también lo valida).
+  const xsollaSells = (packageId) => !payingWithXsolla || !xsolla.packageIds || xsolla.packageIds.includes(packageId);
+  // Xsolla en Argentina acredita las fichas del paquete en pesos de Mercado Pago del mismo precio
+  // (1 USD = 1.000 ARS), igual que el backend (xsollaCreditPackage en xsolla.service.ts).
+  const xsollaArsEquivalent = (chip) => {
+    if (!payingWithXsolla || xsolla.country !== "AR") return chip;
+    const ars = CHIP_CATALOG.ARS.find((p) => p.price === chip.price * 1000);
+    return ars ? { ...chip, chips: ars.chips, offerChips: ars.offerChips } : chip;
+  };
+  const visibleChipOptions = CHIP_CATALOG[catalogCurrency]
+    .filter((chip) => xsollaSells(chip.id))
+    .map(xsollaArsEquivalent)
+    .map((chip) => (offerMultiplier > 1 ? { ...chip, chips: chip.offerChips * offerMultiplier } : chip));
   // "Mejor valor": el paquete con mas bonus (mas fichas por cada peso o dolar).
   const bestValueId = visibleChipOptions.reduce((best, c) => (!best || promoPercentOf(c) > promoPercentOf(best) ? c : best), null)?.id;
-  const offerItem = currentOffer?.items.find((item) => item.currency === catalogCurrency);
+  const offerItem = currentOffer?.items.find((item) => item.currency === catalogCurrency && xsollaSells(item.packageId));
   const offerChip = offerItem ? { id: offerItem.packageId, currency: offerItem.currency, price: offerItem.price, chips: offerItem.chips } : null;
   useEffect(() => {
     if (offerChip) setSelectedChip(offerChip);
     else setSelectedChip(visibleChipOptions.find((chip) => chip.id === selectedChip?.id) ?? visibleChipOptions[0]);
-  }, [catalogCurrency, paymentMethod, offerChip?.id, offerMultiplier]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [catalogCurrency, paymentMethod, offerChip?.id, offerMultiplier, xsolla.packageIds, xsolla.country]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Fetch real transaction history from backend
   useEffect(() => {
@@ -913,7 +956,7 @@ export default function BuyChips() {
                             type="button"
                             onClick={() => setPaymentMethod(value)}
                             aria-pressed={paymentMethod === value}
-                            title="Xsolla · en prueba, solo admin/mod"
+                            title={m.label}
                             className={`glass-card relative px-2.5 py-2 rounded-xl flex items-center gap-2 text-left border-2 transition-all cursor-pointer ${
                               paymentMethod === value
                                 ? "border-[#a78bfa] bg-[#8b5cf6]/25 shadow-[0_0_14px_rgba(139,92,246,0.55)]"
@@ -1000,7 +1043,7 @@ export default function BuyChips() {
                         <span className="block text-xs font-bold text-primary uppercase tracking-wider">Oferta</span>
                         <span className="block text-white font-bold truncate">{currentOffer.title}</span>
                         <span className="block text-sm text-on-surface-variant">
-                          {formatChips(offerChip.chips)} fichas por {symbol} {formatPrice(offerChip)}
+                          {formatChips(offerChip.chips)} fichas por {priceLabel(offerChip)}
                         </span>
                       </span>
                     </button>
@@ -1085,7 +1128,7 @@ export default function BuyChips() {
                                 ? "bg-gradient-to-b from-[#ffe08f] to-[#c9a84c] text-[#1a1206]"
                                 : "bg-white/5 text-white border border-[#e6c364]/30 group-hover:bg-[#e6c364]/15"
                             }`}>
-                              <span className="text-sm font-black whitespace-nowrap">{symbol} {formatPrice(chip)}</span>
+                              <span className="text-sm font-black whitespace-nowrap">{priceLabel(chip)}</span>
                             </div>
                           </div>
                         </div>
@@ -1113,12 +1156,12 @@ export default function BuyChips() {
                     )}
                     <div>
                       <p className="text-[0.625rem] text-on-surface-variant uppercase tracking-wider font-bold">Moneda</p>
-                      <p className="text-sm text-[#7dd3fc] font-bold">{currency}</p>
+                      <p className="text-sm text-[#7dd3fc] font-bold">{displayCurrency}</p>
                     </div>
                     <div>
                       <p className="text-[0.625rem] text-on-surface-variant uppercase tracking-wider font-bold">Total a pagar</p>
                       <p className="text-4xl font-black leading-none text-transparent bg-clip-text bg-gradient-to-b from-[#fff3c4] to-[#e6c364]">
-                        {symbol} {selectedChip ? formatPrice(selectedChip) : "0"}
+                        {priceLabel(selectedChip)}
                       </p>
                     </div>
                     {availableMethods.includes(paymentMethod) && (
@@ -1126,7 +1169,7 @@ export default function BuyChips() {
                         {paymentMethod === "asaas" && asaasAvailable && "Levamos você à página segura do Asaas para pagar em reais com Pix ou cartão. As fichas são creditadas assim que o pagamento é confirmado."}
                         {paymentMethod === "paypal" && `Pagás con PayPal en ${paypalCurrency}. Las fichas se acreditan apenas se confirma el pago.`}
                         {payingWithXsolla &&
-                          `${selectedXsolla.label} (por Xsolla, en prueba, solo admins y mods): te llevamos a la página segura para pagar en ${xsollaCurrencyText(selectedXsolla.currency)}` +
+                          `${selectedXsolla.label}: te llevamos a la página segura para pagar en ${xsollaCurrencyText(selectedXsolla.currency)}` +
                             (selectedXsolla.currency === XSOLLA_LOCAL_CURRENCY
                               ? "; el precio en dólares se cobra en tu moneda al cambio de Xsolla"
                               : `; el precio en dólares se cobra en ${selectedXsolla.currency} al cambio de Xsolla`) +
