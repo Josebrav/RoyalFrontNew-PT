@@ -6,6 +6,11 @@ import gamer from "../assets/fondos/gamer.jpg";
 import navidad from "../assets/fondos/navidad.jpg";
 import pesca from "../assets/fondos/pesca.jpg";
 import oriental from "../assets/fondos/oriental.jpg";
+import gomitas from "../assets/fondos/gomitas.jpg";
+import chocolate from "../assets/fondos/chocolate.jpg";
+import vegas from "../assets/fondos/vegas.jpg";
+import sakura from "../assets/fondos/sakura.jpg";
+import grafiti from "../assets/fondos/grafiti.jpg";
 
 export const PROFILE_BACKGROUNDS = {
   dulces: { image: dulces, frame: "#ff5fb8", glow: "rgba(255,95,184,0.75)" },
@@ -13,6 +18,11 @@ export const PROFILE_BACKGROUNDS = {
   navidad: { image: navidad, frame: "#ffd84a", glow: "rgba(239,68,68,0.7)" },
   pesca: { image: pesca, frame: "#f59e0b", glow: "rgba(56,189,248,0.75)" },
   oriental: { image: oriental, frame: "#ff4d6d", glow: "rgba(244,114,182,0.8)" },
+  gomitas: { image: gomitas, frame: "#facc15", glow: "rgba(168,85,247,0.85)" },
+  chocolate: { image: chocolate, frame: "#f472b6", glow: "rgba(180,83,9,0.8)" },
+  vegas: { image: vegas, frame: "#fbbf24", glow: "rgba(139,92,246,0.85)" },
+  sakura: { image: sakura, frame: "#f9a8d4", glow: "rgba(59,130,246,0.8)" },
+  grafiti: { image: grafiti, frame: "#a855f7", glow: "rgba(250,204,21,0.7)" },
 };
 
 export const profileBackgroundImage = (id) => (id && PROFILE_BACKGROUNDS[id]?.image) || null;
