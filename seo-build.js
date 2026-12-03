@@ -10,12 +10,15 @@ import { prerender } from "./prerender.js";
 const ES_URL = SITES.es.url;
 
 /** Slugs de los juegos activos (leidos del catalogo, que importa imagenes y no se puede cargar aca). */
-function activeGameSlugs(root) {
+function activeGameSlugs(root, onlyEs = false) {
   const src = fs.readFileSync(path.join(root, "src/data/gamesCatalog.js"), "utf8");
   const slugs = [];
-  const re = /slug: "([^"]+)",[\s\S]*?status: "(\w+)"/g;
-  let m;
-  while ((m = re.exec(src))) if (m[2] === "active") slugs.push(m[1]);
+  // Cada juego, desde su slug hasta el siguiente. onlyEs = solo en el sitio en espanol (no va en PT/EN).
+  for (const part of src.split(/(?=\n\s*slug: ")/)) {
+    const m = part.match(/slug: "([^"]+)",[\s\S]*?status: "(\w+)"/);
+    if (!m || m[2] !== "active") continue;
+    if (/onlyEs: true/.test(part) === onlyEs) slugs.push(m[1]);
+  }
   return slugs;
 }
 
@@ -94,7 +97,7 @@ function sitemapXml(locale, root) {
     return `  <url>\n    <loc>${site.url}${p}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${freq}</changefreq>\n    <priority>${priority}</priority>${alternates}\n  </url>`;
   };
   const urls = shared.map((p) => entry(p, true));
-  if (locale === "es") urls.push(...ES_ONLY_PATHS.map((p) => entry(p, false)));
+  if (locale === "es") urls.push(...ES_ONLY_PATHS.map((p) => entry(p, false)), ...activeGameSlugs(root, true).map((slug) => entry(`/juegos/${slug}`, false)));
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join("\n")}\n</urlset>\n`;
 }
 

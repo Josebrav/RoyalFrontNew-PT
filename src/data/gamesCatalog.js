@@ -49,7 +49,8 @@ export const CATEGORY_ORDER = ["bingo", "casino", "cartas", "otros", "slots", "m
  * today for the favorites relationship) — same hardcoded-catalog pattern already
  * used by GameGrid's GAMES array and Home's featuredGames array.
  */
-export const GAMES_CATALOG = [
+// onlyEs: el juego se ve solo en el sitio en espanol (en PT/EN no aparece ni se puede abrir).
+const ALL_GAMES = [
   {
     slug: "royal-joker",
     name: "Royal Joker",
@@ -325,6 +326,7 @@ export const GAMES_CATALOG = [
     name: "Trivia Royal",
     category: "otros",
     status: "active",
+    onlyEs: true, // por ahora solo en espanol (pedido del dueno, 2026-12-02)
     image: triviaImage,
     icon: "quiz",
     players: 0,
@@ -474,10 +476,12 @@ export const GAMES_CATALOG = [
 ];
 
 // En los sitios en ingles/portugues cada juego muestra su descripcion traducida (la de arriba es la de espanol).
-for (const game of GAMES_CATALOG) {
+for (const game of ALL_GAMES) {
   const text = GAME_TEXTS[LOCALE]?.[game.slug];
   if (text?.description) game.description = text.description;
 }
+
+export const GAMES_CATALOG = ALL_GAMES.filter((game) => !game.onlyEs || LOCALE === "es");
 
 export const getGameBySlug = (slug) => GAMES_CATALOG.find((game) => game.slug === slug);
 

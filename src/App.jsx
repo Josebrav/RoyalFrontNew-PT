@@ -342,7 +342,7 @@ function App() {
             <Route path="/game/domino" element={<RequireAuth><Domino /></RequireAuth>} />
             <Route path="/game/parchis" element={<RequireAuth><Parchis /></RequireAuth>} />
             <Route path="/game/buraco" element={<RequireAuth><Buraco /></RequireAuth>} />
-            <Route path="/game/trivia" element={<RequireAuth><Trivia /></RequireAuth>} />
+            <Route path="/game/trivia" element={LOCALE === "es" ? <RequireAuth><Trivia /></RequireAuth> : <Navigate to="/" replace />} />
             <Route path="/game/chinchon" element={<RequireAuth><Chinchon /></RequireAuth>} />
             <Route path="/game/gemaofgold" element={<RequireAuth><GemaOfGold /></RequireAuth>} />
             {/* En portugues la ruleta va en /game/royalroleta; la direccion vieja lleva a la nueva */}
