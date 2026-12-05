@@ -19,7 +19,7 @@ import MissionsCard from "../Missions/missionsCard";
 import EditableText from "../ui/EditableText";
 import EditableImage from "../ui/EditableImage";
 import BannerCarousel from "../ui/BannerCarousel";
-import { GAMES_CATALOG, CATEGORY_META, getDisplayedPlayers, getGameBySlug } from "../../data/gamesCatalog";
+import { GAMES_CATALOG, CATEGORY_META, CATEGORY_ORDER, getDisplayedPlayers, getGameBySlug } from "../../data/gamesCatalog";
 import { useOrderedGames } from "../../data/gameOrder";
 import GameOrderEditor from "../ui/GameOrderEditor";
 import { fetchUserProfile, getUserByEmail } from "../../redux/actions";
@@ -48,7 +48,12 @@ export default function Home() {
     const cover = siteContent?.[`games.${game.slug}.cover`];
     return cover?.type === "image" && cover.imageUrl ? cover.imageUrl : game.image;
   };
-  const orderedGames = useOrderedGames();
+  const allOrderedGames = useOrderedGames();
+  // Filtro por categoria (botones al lado del titulo de la lista): null = todos
+  const [category, setCategory] = useState(null);
+  const homeGames = allOrderedGames.filter((game) => game.showOnHome !== false);
+  const categories = CATEGORY_ORDER.filter((c) => homeGames.some((game) => game.category === c));
+  const orderedGames = category ? allOrderedGames.filter((game) => game.category === category) : allOrderedGames;
   // Al recargar la página, restaurar la sesión (canjear la cookie httpOnly por un access token
   // nuevo) es async — mientras tanto currentUser?.id todavía es falsy en Redux, así que sin este
   // chequeo se alcanzaba a pintar la landing de invitado (con el botón de Iniciar Sesión) un
@@ -358,14 +363,34 @@ export default function Home() {
               derecha ocupa las 2 ultimas columnas de las primeras filas y las tarjetas siguen por debajo
               de el, a todo el ancho (juegos activos y despues los proximos, en gris). */}
           <div className="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-6 gap-6">
-              <div className="col-span-2 md:col-span-4 xl:col-start-1 xl:row-start-1 flex items-center justify-between">
+              <div className="col-span-2 md:col-span-4 xl:col-start-1 xl:row-start-1 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-x-4 gap-y-2 flex-wrap min-w-0">
                 <h2 className="font-headline-sm text-headline-sm flex items-center gap-2 text-transparent bg-clip-text bg-gradient-to-r from-[#ffe08f] via-[#f9a8d4] to-[#7dd3fc]">
                   <span className="w-8 h-8 rounded-lg inline-flex items-center justify-center bg-gradient-to-br from-[#8b5cf6] to-[#06b6d4] shadow-[0_0_14px_rgba(139,92,246,0.55)] material-symbols-outlined text-[18px] text-white" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
                   <EditableText contentKey="home.dashboard.popularGamesTitle" as="span">
                     {t("home.dashboard.popularGamesTitle")}
                   </EditableText>
                 </h2>
-                <div className="flex gap-2 items-center">
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  {[null, ...categories].map((c) => {
+                    const on = category === c;
+                    const meta = c ? CATEGORY_META[c] : null;
+                    return (
+                      <button
+                        key={c || "todos"}
+                        type="button"
+                        onClick={() => setCategory(c)}
+                        aria-pressed={on}
+                        className={`px-3 py-1 rounded-full text-[0.75rem] font-bold uppercase tracking-wider border transition-colors cursor-pointer ${on ? "text-white border-transparent" : "text-on-surface-variant border-white/15 bg-white/5 hover:text-white hover:border-white/40"}`}
+                        style={on ? { background: meta ? `linear-gradient(90deg, ${meta.accent}, ${meta.accentTo})` : "linear-gradient(90deg, #8b5cf6, #06b6d4)" } : undefined}
+                      >
+                        {c ? t(`catalog.category.${c}`) : t("home.dashboard.allCategories")}
+                      </button>
+                    );
+                  })}
+                </div>
+                </div>
+                <div className="flex gap-2 items-center flex-shrink-0">
                   <GameOrderEditor />
                   <button
                     onClick={() => navigate('/juegos')}

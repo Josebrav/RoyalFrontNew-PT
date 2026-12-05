@@ -10,7 +10,7 @@ const SITE_HOST =
 const CONTENT = {
   es: {
     title: "Política de Privacidad",
-    updatedAt: "06/10/2026",
+    updatedAt: "03/12/2026",
     intro: "En RoyalGames jugamos con fichas ficticias, pero nos tomamos en serio el cuidado de tus datos reales. Esta política cumple con la Ley 25.326 de Protección de Datos Personales de la República Argentina, y acá te contamos, en criollo, qué información guardamos, para qué la usamos y qué derechos tenés sobre ella.",
     sections: [
       {
@@ -27,7 +27,7 @@ const CONTENT = {
       },
       {
         title: "4. Para qué usamos tus datos y con qué base legal",
-        content: "Usamos tu información únicamente para hacer funcionar la plataforma: identificarte al iniciar sesión, calcular tu rango, mostrar tu perfil a otros jugadores, procesar tus compras de fichas y responder tus consultas de soporte. Tratamos estos datos porque diste tu consentimiento al registrarte y aceptar nuestros Términos y Condiciones, y porque son necesarios para poder prestarte el servicio que nos pediste. No usamos tus datos para publicidad de terceros ni los usamos con fines distintos a los descriptos acá.",
+        content: "Usamos tu información únicamente para hacer funcionar la plataforma: identificarte al iniciar sesión, calcular tu rango, mostrar tu perfil a otros jugadores, procesar tus compras de fichas y responder tus consultas de soporte. Tratamos estos datos porque diste tu consentimiento al registrarte y aceptar nuestros Términos y Condiciones, y porque son necesarios para poder prestarte el servicio que nos pediste. No vendemos tus datos ni los usamos con fines distintos a los descriptos acá. El sitio muestra anuncios de Google AdSense, que funcionan con cookies como se explica en la sección \"Cookies y publicidad\".",
       },
       {
         title: "5. Con quién compartimos tu información",
@@ -58,18 +58,22 @@ const CONTENT = {
         content: "RoyalGames está pensado para mayores de 18 años (ver nuestra página de Cumplimiento) y no solicitamos activamente datos de menores de edad. Si tomamos conocimiento de que un menor nos proporcionó datos personales sin la autorización correspondiente, vamos a eliminar esa información y dar de baja la cuenta asociada.",
       },
       {
-        title: "12. Cambios a esta política",
+        title: "12. Cookies y publicidad",
+        content: "Usamos cookies y almacenamiento local del navegador para mantener tu sesión iniciada y recordar tus preferencias (por ejemplo, el idioma). Además, el sitio muestra anuncios de Google AdSense. Google y otros proveedores externos usan cookies para mostrar anuncios basados en tus visitas anteriores a este y a otros sitios web; las cookies de publicidad de Google le permiten a Google y a sus socios mostrarte anuncios según tu navegación en este y otros sitios. Podés ver cómo usa Google estos datos en https://policies.google.com/technologies/ads y desactivar la publicidad personalizada en https://adssettings.google.com (también podés hacerlo para otros proveedores en https://www.aboutads.info). Si nos visitás desde el Espacio Económico Europeo, el Reino Unido o Suiza, antes de usar cookies publicitarias te pedimos tu consentimiento con un aviso de privacidad de Google, y podés cambiar tu elección cuando quieras. También podés borrar o bloquear las cookies desde la configuración de tu navegador; si bloqueás todas, algunas funciones (como mantener la sesión iniciada) pueden dejar de andar.",
+      },
+      {
+        title: "13. Cambios a esta política",
         content: "Podemos actualizar esta Política de Privacidad para reflejar cambios en la plataforma o en la normativa aplicable. Si hacemos un cambio importante, lo vamos a anunciar en el sitio antes de que entre en vigencia. La fecha de \"Última actualización\" en la parte de arriba de esta página siempre indica la versión vigente.",
       },
       {
-        title: "13. Consultas y reclamos sobre privacidad",
+        title: "14. Consultas y reclamos sobre privacidad",
         content: "Si tenés dudas sobre cómo manejamos tu información, o querés hacer un reclamo formal, escribinos a royalgames2025@gmail.com.",
       },
     ],
   },
   en: {
     title: "Privacy Policy",
-    updatedAt: "10/06/2026",
+    updatedAt: "12/03/2026",
     intro: "At RoyalGames we play with fictional chips, but we take the care of your real data seriously. This policy follows Argentina's Personal Data Protection Law (Ley 25.326), and here's a plain-language rundown of what information we keep, what we use it for, and what rights you have over it.",
     sections: [
       {
@@ -86,7 +90,7 @@ const CONTENT = {
       },
       {
         title: "4. What we use your data for, and on what legal basis",
-        content: "We use your information only to make the platform work: identifying you at login, calculating your rank, showing your profile to other players, processing your chip purchases, and answering your support requests. We process this data because you gave your consent when registering and accepting our Terms and Conditions, and because it's necessary to provide the service you asked for. We don't use your data for third-party advertising or for any purpose other than the ones described here.",
+        content: "We use your information only to make the platform work: identifying you at login, calculating your rank, showing your profile to other players, processing your chip purchases, and answering your support requests. We process this data because you gave your consent when registering and accepting our Terms and Conditions, and because it's necessary to provide the service you asked for. We don't sell your data or use it for any purpose other than the ones described here. The site shows Google AdSense ads, which use cookies as explained in the \"Cookies and advertising\" section.",
       },
       {
         title: "5. Who we share your information with",
@@ -117,18 +121,22 @@ const CONTENT = {
         content: "RoyalGames is intended for people over 18 (see our Compliance page) and we don't actively request data from minors. If we become aware that a minor provided us personal data without proper authorization, we'll delete that information and deactivate the associated account.",
       },
       {
-        title: "12. Changes to this policy",
+        title: "12. Cookies and advertising",
+        content: "We use cookies and browser local storage to keep you signed in and remember your preferences (for example, your language). The site also shows Google AdSense ads. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites; Google's advertising cookies enable it and its partners to serve ads based on your visits to this and other sites. You can see how Google uses this data at https://policies.google.com/technologies/ads and opt out of personalized advertising at https://adssettings.google.com (or opt out of other vendors' cookies at https://www.aboutads.info). If you visit from the European Economic Area, the United Kingdom or Switzerland, we ask for your consent through a Google privacy message before using advertising cookies, and you can change your choice at any time. You can also delete or block cookies in your browser settings; if you block all of them, some features (such as staying signed in) may stop working.",
+      },
+      {
+        title: "13. Changes to this policy",
         content: "We may update this Privacy Policy to reflect changes to the platform or to applicable regulations. If we make a significant change, we'll announce it on the site before it takes effect. The \"Last updated\" date at the top of this page always reflects the current version.",
       },
       {
-        title: "13. Privacy questions and complaints",
+        title: "14. Privacy questions and complaints",
         content: "If you have questions about how we handle your information, or want to file a formal complaint, write to us at royalgames2025@gmail.com.",
       },
     ],
   },
   pt: {
     title: "Política de Privacidade",
-    updatedAt: "06/10/2026",
+    updatedAt: "03/12/2026",
     intro: "No RoyalGames jogamos com fichas fictícias, mas levamos a sério o cuidado com seus dados reais. Esta política segue a Lei 25.326 de Proteção de Dados Pessoais da Argentina, e aqui explicamos, em linguagem simples, quais informações guardamos, para que as usamos e quais direitos você tem sobre elas.",
     sections: [
       {
@@ -145,7 +153,7 @@ const CONTENT = {
       },
       {
         title: "4. Para que usamos seus dados e com qual base legal",
-        content: "Usamos suas informações apenas para fazer a plataforma funcionar: identificar você ao entrar, calcular seu ranking, mostrar seu perfil a outros jogadores, processar suas compras de fichas e responder suas consultas de suporte. Tratamos esses dados porque você deu seu consentimento ao se cadastrar e aceitar nossos Termos e Condições, e porque são necessários para prestar o serviço que você pediu. Não usamos seus dados para publicidade de terceiros nem para fins diferentes dos descritos aqui.",
+        content: "Usamos suas informações apenas para fazer a plataforma funcionar: identificar você ao entrar, calcular seu ranking, mostrar seu perfil a outros jogadores, processar suas compras de fichas e responder suas consultas de suporte. Tratamos esses dados porque você deu seu consentimento ao se cadastrar e aceitar nossos Termos e Condições, e porque são necessários para prestar o serviço que você pediu. Não vendemos seus dados nem os usamos para fins diferentes dos descritos aqui. O site exibe anúncios do Google AdSense, que usam cookies conforme explicado na seção \"Cookies e publicidade\".",
       },
       {
         title: "5. Com quem compartilhamos suas informações",
@@ -176,11 +184,15 @@ const CONTENT = {
         content: "O RoyalGames é destinado a maiores de 18 anos (veja nossa página de Conformidade) e não solicitamos ativamente dados de menores de idade. Se tomarmos conhecimento de que um menor nos forneceu dados pessoais sem a devida autorização, vamos excluir essa informação e desativar a conta associada.",
       },
       {
-        title: "12. Alterações a esta política",
+        title: "12. Cookies e publicidade",
+        content: "Usamos cookies e o armazenamento local do navegador para manter você conectado e lembrar suas preferências (por exemplo, o idioma). Além disso, o site exibe anúncios do Google AdSense. O Google e outros fornecedores terceiros usam cookies para exibir anúncios com base nas suas visitas anteriores a este e a outros sites; os cookies de publicidade do Google permitem que ele e seus parceiros exibam anúncios com base na sua navegação neste e em outros sites. Veja como o Google usa esses dados em https://policies.google.com/technologies/ads e desative a publicidade personalizada em https://adssettings.google.com (para outros fornecedores, em https://www.aboutads.info). Se você nos visitar do Espaço Econômico Europeu, do Reino Unido ou da Suíça, pedimos seu consentimento por meio de uma mensagem de privacidade do Google antes de usar cookies de publicidade, e você pode mudar sua escolha quando quiser. Você também pode apagar ou bloquear os cookies nas configurações do navegador; se bloquear todos, algumas funções (como continuar conectado) podem deixar de funcionar.",
+      },
+      {
+        title: "13. Alterações a esta política",
         content: "Podemos atualizar esta Política de Privacidade para refletir mudanças na plataforma ou na legislação aplicável. Se fizermos uma mudança importante, vamos anunciá-la no site antes que entre em vigor. A data de \"Última atualização\" no topo desta página sempre indica a versão vigente.",
       },
       {
-        title: "13. Dúvidas e reclamações sobre privacidade",
+        title: "14. Dúvidas e reclamações sobre privacidade",
         content: "Se tiver dúvidas sobre como lidamos com suas informações, ou quiser fazer uma reclamação formal, escreva para royalgames2025@gmail.com.",
       },
     ],

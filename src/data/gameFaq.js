@@ -1,4 +1,5 @@
 import { LOCALE } from "../i18n/locale";
+import { ES_SLOT_TEXTS } from "./gameGuides";
 
 // Texto extra de la ficha publica de cada juego (/juegos/:slug): un par de parrafos y preguntas
 // frecuentes escritas con las frases que la gente busca en Google ("ruleta online gratis",
@@ -203,6 +204,9 @@ const ES = {
     ],
   },
 };
+
+// Tragamonedas y Trivia con texto propio (gameGuides.js).
+Object.assign(ES, ES_SLOT_TEXTS);
 
 const ES_SLOT = (name) => ({
   about: [

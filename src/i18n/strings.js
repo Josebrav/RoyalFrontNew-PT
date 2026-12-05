@@ -71,6 +71,7 @@ const STRINGS = {
     "home.bottomNavAcceder": "Acceder",
 
     "home.dashboard.popularGamesTitle": "Juegos Populares",
+    "home.dashboard.allCategories": "Todos",
     "home.dashboard.jugar": "JUGAR",
     "home.dashboard.info": "INFO",
     "home.dashboard.topGanadores": "Top Ganadores",
@@ -317,6 +318,7 @@ const STRINGS = {
     "home.bottomNavAcceder": "Log In",
 
     "home.dashboard.popularGamesTitle": "Popular Games",
+    "home.dashboard.allCategories": "All",
     "home.dashboard.jugar": "PLAY",
     "home.dashboard.info": "INFO",
     "home.dashboard.topGanadores": "Top Winners",
@@ -563,6 +565,7 @@ const STRINGS = {
     "home.bottomNavAcceder": "Entrar",
 
     "home.dashboard.popularGamesTitle": "Jogos Populares",
+    "home.dashboard.allCategories": "Todos",
     "home.dashboard.jugar": "JOGAR",
     "home.dashboard.info": "INFO",
     "home.dashboard.topGanadores": "Top Ganhadores",

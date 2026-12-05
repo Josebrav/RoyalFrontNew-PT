@@ -22,6 +22,7 @@ async function loadSiteData(root, locale) {
   const entry = [
     `export { GAMES_CATALOG, CATEGORY_ORDER } from ${abs("src/data/gamesCatalog.js")};`,
     `export { gameFaqFor } from ${abs("src/data/gameFaq.js")};`,
+    `export { guideFor } from ${abs("src/data/gameGuides.js")};`,
     `export { seoForPath, pageTitle, alternatesForPath, SITE_URL, SITE_NAME } from ${abs("src/data/seo.js")};`,
     `export { t } from ${abs("src/i18n/strings.js")};`,
   ].join("\n");
@@ -113,12 +114,20 @@ function gameContent(d, locale, game) {
         mainEntity: extra.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
       })
     : "";
+  const guide = d.guideFor(game, locale);
+  const guideHtml = guide
+    ? `<h2 ${H2}>Cómo jugar a ${esc(game.name)}</h2><ol style="padding-left:18px">` +
+      guide.howTo.map((x) => `<li style="margin:0 0 6px">${esc(x)}</li>`).join("") +
+      `</ol><h2 ${H2}>Consejos para ${esc(game.name)}</h2><ul style="padding-left:18px">` +
+      guide.tips.map((x) => `<li style="margin:0 0 6px">${esc(x)}</li>`).join("") +
+      `</ul>`
+    : "";
   const others = d.GAMES_CATALOG.filter((g) => g.status === "active" && g.slug !== game.slug)
     .map((g) => `<a href="/juegos/${esc(g.slug)}" ${LINK}>${esc(g.name)}</a>`)
     .join(" · ");
   return (
     `<main ${WRAP}><p><a href="/" ${LINK}>${esc(d.SITE_NAME)}</a></p>` +
-    `<h1 ${H1}>${esc(game.name)}</h1><p>${esc(game.description)}</p>${about}${faq}` +
+    `<h1 ${H1}>${esc(game.name)}</h1><p>${esc(game.description)}</p>${about}${guideHtml}${faq}` +
     `<h2 ${H2}>${esc(ui.back)}</h2><p>${others}</p></main>`
   );
 }

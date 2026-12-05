@@ -12,8 +12,9 @@ const isAndroid = () => {
   return /android/i.test(ua) && !/bot|crawler|spider|lighthouse|google-inspectiontool/i.test(ua);
 };
 
-// Rutas donde no se muestra: el panel de administracion y las vueltas de los pagos.
-const SKIP = /^\/(admin|mercadopago|eliminar-cuenta|privacidad|terminos-y-condiciones)/;
+// Rutas donde no se muestra: el panel de administracion, las vueltas de los pagos y las paginas de
+// informacion (fichas de juegos, noticias, legales...), que tienen que poder leerse sin la app.
+const SKIP = /^\/(admin|mercadopago|eliminar-cuenta|privacidad|terminos-y-condiciones|cumplimiento|juegos\/|noticias|preguntas-frecuentes|about|contacto|rangos)/;
 
 const DISMISS_KEY = "appGateDismissed";
 

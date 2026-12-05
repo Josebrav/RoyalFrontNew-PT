@@ -7,6 +7,8 @@ import Swal from "sweetalert2";
 import { CATEGORY_META, getDisplayedPlayers, getGameBySlug } from "../../../data/gamesCatalog";
 import { swalThemeConfig } from "../../../utils/formatters";
 import { gameFaqFor } from "../../../data/gameFaq";
+import { guideFor } from "../../../data/gameGuides";
+import { LOCALE } from "../../../i18n/locale";
 import API_URL from "../../../api/rutaApi";
 import EditableImage from "../../ui/EditableImage";
 import { t } from "../../../i18n/strings";
@@ -48,6 +50,7 @@ export default function GameDetail() {
 
   const isActive = game.status === "active";
   const extra = gameFaqFor(game);
+  const guide = guideFor(game, LOCALE);
   const categoryMeta = CATEGORY_META[game.category];
   // Color de la categoría para el panel de ranking (no todo dorado; el dorado queda para "Jugar").
   const accent = categoryMeta?.accent || "#a855f7";
@@ -114,6 +117,41 @@ export default function GameDetail() {
               <p key={p} className="text-on-surface-variant leading-relaxed mt-3">{p}</p>
             ))}
           </div>
+
+          {guide && (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-5">
+                <h2 className="text-white font-bold text-lg mb-3 flex items-center gap-2">
+                  <span className="material-symbols-outlined text-primary text-[22px]">menu_book</span>
+                  Cómo jugar a {game.name}
+                </h2>
+                <ol className="space-y-2 list-none p-0 m-0">
+                  {guide.howTo.map((step, i) => (
+                    <li key={step} className="flex gap-3 text-on-surface-variant text-sm leading-relaxed">
+                      <span className="flex-shrink-0 w-6 h-6 rounded-full bg-primary/20 text-primary text-xs font-black flex items-center justify-center">
+                        {i + 1}
+                      </span>
+                      <span>{step}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-5">
+                <h2 className="text-white font-bold text-lg mb-3 flex items-center gap-2">
+                  <span className="material-symbols-outlined text-primary text-[22px]">lightbulb</span>
+                  Consejos para {game.name}
+                </h2>
+                <ul className="space-y-2 list-none p-0 m-0">
+                  {guide.tips.map((tip) => (
+                    <li key={tip} className="flex gap-2 text-on-surface-variant text-sm leading-relaxed">
+                      <span className="material-symbols-outlined text-primary text-[18px] flex-shrink-0">check_circle</span>
+                      <span>{tip}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          )}
 
           {extra?.faq?.length > 0 && (
             <div>
