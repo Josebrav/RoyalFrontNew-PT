@@ -20,6 +20,7 @@ import gamerZoneImage from "../assets/gamerzone.jpg";
 import royalCatsImage from "../assets/royalcats.jpg";
 import sweetFuturistImage from "../assets/sweetfuturist.jpg";
 import chinchonImage from "../assets/chinchon.jpg";
+import parchisImage from "../assets/parchis.jpg";
 // Portadas de emergencia (centro de la pantalla de carga): las subidas estaban en Cloudinary, que quedo desactivado.
 import royalSlotsCover from "../assets/cover-royalslots.jpg";
 import santaWildsCover from "../assets/cover-santawilds.jpg";
@@ -440,8 +441,10 @@ const ALL_GAMES = [
     slug: "parchis",
     name: "Parchís",
     category: "mesa",
-    status: "soon",
+    status: "active",
+    image: parchisImage,
     icon: "flag",
+    players: 0,
     playPath: "/game/parchis",
     description:
       "Tirá los dados y llevá tus fichas a casa antes que nadie, en el clásico juego de mesa familiar ahora en RoyalGames.",

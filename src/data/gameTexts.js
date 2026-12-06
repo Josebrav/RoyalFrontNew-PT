@@ -87,6 +87,10 @@ export const GAME_TEXTS = {
       title: "Sweet Futurist: free neon candy slot | RoyalGames",
       description: "Sweet Futurist, the neon chocolate slot: 243 ways to win, free spins with sticky WILDs and the gift bonus. Play free online.",
     },
+    parchis: {
+      title: "Free online Parchís (Ludo) against real players | RoyalGames",
+      description: "Play Parchís online for free with two dice: get your pieces out with a 5, capture rivals, build bridges and race home. Live tables for 2 to 4 players with chat.",
+    },
     chinchon: {
       title: "Free online Chinchón card game | RoyalGames",
       description: "Play Chinchón online for free with the Spanish 40-card deck: form sets and runs, close the round and beat real players. Live tables and chat.",
@@ -184,6 +188,10 @@ export const GAME_TEXTS = {
     sweetfuturist: {
       title: "Sweet Futurist: caça-níquel de doces neon grátis | RoyalGames",
       description: "Sweet Futurist, o caça-níquel de chocolates neon: 243 formas de ganhar, giros grátis com WILD fixos e bônus dos presentes. Jogue grátis online.",
+    },
+    parchis: {
+      title: "Parchís (Ludo) online grátis | RoyalGames",
+      description: "Jogue Parchís online grátis com dois dados: tire suas peças com um 5, capture rivais, faça pontes e leve tudo para casa. Mesas ao vivo de 2 a 4 jogadores com chat.",
     },
     chinchon: {
       title: "Chinchón online grátis | RoyalGames",
