@@ -203,7 +203,62 @@ const HISTORY_TYPE_LABELS = {
   gift_sent: "Regalo Enviado",
   gift_received: "Regalo Recibido",
   mission: "Premio de Misión",
+  free_recharge: "Primera recarga gratis",
 };
+
+// Primera recarga gratis (backend: payments/free-recharge.service.ts): cuentas de hasta el 6/12/2026 que
+// nunca recargaron se llevan gratis un paquete de hasta US$10 / $10.000 pesos, sin pasarela ni datos.
+const FREE_TEXT = {
+  es: {
+    title: "¡Tu primera recarga es gratis!",
+    popup: "Elegí un paquete de hasta US$10 (o $10.000 pesos) y te lo regalamos. No tenés que pagar ni poner ningún dato.",
+    popupOk: "¡Quiero mis fichas!",
+    banner: "Elegí cualquier paquete marcado como GRATIS: no tenés que pagar ni poner ningún dato.",
+    badge: "Gratis",
+    free: "GRATIS",
+    button: "Recargar gratis",
+    note: "Tu primera recarga corre por nuestra cuenta: tocá el botón y las fichas se acreditan al instante.",
+    loading: "Acreditando tus fichas...",
+    okTitle: "¡Fichas acreditadas!",
+    okText: (n) => `Se acreditaron ${n} fichas en tu cuenta. ¡Que las disfrutes!`,
+    okButton: "¡A jugar!",
+    errTitle: "No se pudo acreditar",
+    errText: "Probá de nuevo en un momento.",
+  },
+  pt: {
+    title: "Sua primeira recarga é grátis!",
+    popup: "Escolha um pacote de até US$10 (ou R$50) e nós te damos de presente. Você não precisa pagar nem preencher nenhum dado.",
+    popupOk: "Quero minhas fichas!",
+    banner: "Escolha qualquer pacote marcado como GRÁTIS: você não precisa pagar nem preencher nenhum dado.",
+    badge: "Grátis",
+    free: "GRÁTIS",
+    button: "Recarregar grátis",
+    note: "Sua primeira recarga é por nossa conta: toque no botão e as fichas são creditadas na hora.",
+    loading: "Creditando suas fichas...",
+    okTitle: "Fichas creditadas!",
+    okText: (n) => `Foram creditadas ${n} fichas na sua conta. Divirta-se!`,
+    okButton: "Jogar!",
+    errTitle: "Não foi possível creditar",
+    errText: "Tente de novo em um momento.",
+  },
+  en: {
+    title: "Your first top-up is free!",
+    popup: "Pick a package of up to US$10 and it's on us. No payment and no details needed.",
+    popupOk: "Get my chips!",
+    banner: "Pick any package marked FREE: no payment and no details needed.",
+    badge: "Free",
+    free: "FREE",
+    button: "Top up for free",
+    note: "Your first top-up is on us: tap the button and the chips are credited instantly.",
+    loading: "Crediting your chips...",
+    okTitle: "Chips credited!",
+    okText: (n) => `${n} chips were credited to your account. Enjoy!`,
+    okButton: "Let's play!",
+    errTitle: "Could not credit the chips",
+    errText: "Please try again in a moment.",
+  },
+};
+const FT = FREE_TEXT[LOCALE] || FREE_TEXT.es;
 
 export default function BuyChips() {
   const navigate = useNavigate();
@@ -434,6 +489,39 @@ export default function BuyChips() {
         });
       });
   }, [currentUser?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Primera recarga gratis: si la cuenta la tiene, se avisa con un cartel al entrar y los paquetes que entran
+  // se marcan GRATIS; al elegir uno, en vez de pagar se acredita directo.
+  const [freeRecharge, setFreeRecharge] = useState(null);
+  const freePopupShownRef = useRef(false);
+  useEffect(() => {
+    if (!currentUser?.id) {
+      setFreeRecharge(null);
+      return;
+    }
+    let cancelled = false;
+    axios
+      .get(`${API_URL}/payments/free-recharge`)
+      .then(({ data }) => !cancelled && setFreeRecharge(data?.eligible ? data : null))
+      .catch(() => !cancelled && setFreeRecharge(null));
+    return () => {
+      cancelled = true;
+    };
+  }, [currentUser?.id]);
+  useEffect(() => {
+    if (!freeRecharge || freePopupShownRef.current) return;
+    freePopupShownRef.current = true;
+    Swal.fire({
+      icon: "success",
+      iconHtml: "🎁",
+      title: FT.title,
+      text: FT.popup,
+      confirmButtonText: FT.popupOk,
+      confirmButtonColor: "#16a34a",
+      background: "#1a1a1a",
+      color: "#fff",
+    });
+  }, [freeRecharge]);
+
   // Oferta express: cualquier paquete da sus fichas multiplicadas (el backend decide lo que se acredita).
   const offerMultiplier = currentOffer?.multiplier ?? 1;
   // Con Xsolla, solo los paquetes que se venden en el país (el backend también lo valida).
@@ -455,6 +543,57 @@ export default function BuyChips() {
   const bestValueId = visibleChipOptions.reduce((best, c) => (!best || promoPercentOf(c) > promoPercentOf(best) ? c : best), null)?.id;
   const offerItem = currentOffer?.items.find((item) => item.currency === catalogCurrency && xsollaSells(item.packageId) && meetsMethodMin(item.price));
   const offerChip = offerItem ? { id: offerItem.packageId, currency: offerItem.currency, price: offerItem.price, chips: offerItem.chips } : null;
+  // Paquete del catálogo que se acredita gratis por esta tarjeta (con Xsolla en Argentina, el de pesos del
+  // mismo precio, igual que cuando se paga) y si entra en el tope de la recarga gratis.
+  const freePackageOf = (chip) => {
+    if (!freeRecharge || !chip) return null;
+    let pkg = CHIP_CATALOG[catalogCurrency]?.find((p) => p.id === (chip.catalogId ?? chip.id));
+    if (pkg && payingWithXsolla && xsolla.country === "AR") pkg = CHIP_CATALOG.ARS.find((p) => p.price === pkg.price * 1000) || pkg;
+    const max = freeRecharge.maxPrice?.[pkg?.currency];
+    return pkg && max != null && pkg.price <= max ? pkg : null;
+  };
+  const selectedFreePackage = freePackageOf(selectedChip);
+  // Con la recarga gratis, arranca elegido el paquete gratis más grande (lo más tentador)
+  const freeDefaultId = freeRecharge ? [...visibleChipOptions].reverse().find((c) => freePackageOf(c))?.id : null;
+  useEffect(() => {
+    if (!freeDefaultId) return;
+    const chip = visibleChipOptions.find((c) => c.id === freeDefaultId);
+    if (chip) setSelectedChip(chip);
+  }, [freeDefaultId, catalogCurrency]); // eslint-disable-line react-hooks/exhaustive-deps
+  const [claimingFree, setClaimingFree] = useState(false);
+  const claimFreeRecharge = async () => {
+    if (!selectedFreePackage || claimingFree) return;
+    setClaimingFree(true);
+    Swal.fire({ title: FT.loading, allowOutsideClick: false, background: "#1a1a1a", color: "#fff", didOpen: () => Swal.showLoading() });
+    try {
+      const { data } = await axios.post(`${API_URL}/payments/free-recharge`, { packageId: selectedFreePackage.id });
+      setFreeRecharge(null);
+      await Swal.fire({
+        icon: "success",
+        title: FT.okTitle,
+        text: FT.okText(formatChips(data?.chips ?? selectedFreePackage.chips)),
+        confirmButtonText: FT.okButton,
+        confirmButtonColor: "#C9A84C",
+        background: "#1a1a1a",
+        color: "#fff",
+      });
+      window.location.reload();
+    } catch (error) {
+      Swal.fire({
+        icon: "error",
+        title: FT.errTitle,
+        text: error?.response?.data?.message || FT.errText,
+        confirmButtonColor: "#C9A84C",
+        background: "#1a1a1a",
+        color: "#fff",
+      });
+      // Si ya no la tiene (la usó en otra pestaña), deja de mostrarse
+      if (error?.response?.status === 403) setFreeRecharge(null);
+    } finally {
+      setClaimingFree(false);
+    }
+  };
+
   useEffect(() => {
     if (offerChip) setSelectedChip(offerChip);
     else setSelectedChip(visibleChipOptions.find((chip) => chip.id === selectedChip?.id) ?? visibleChipOptions[0]);
@@ -1020,6 +1159,15 @@ export default function BuyChips() {
                   <label className="text-xs font-bold text-[#f9a8d4] mb-2 block uppercase tracking-wider">
                     <StepBadge n={3} color="#ec4899" />Selecciona un Paquete de Fichas
                   </label>
+                  {freeRecharge && (
+                    <div className="w-full mb-4 rounded-xl border-2 border-[#4ade80] bg-gradient-to-r from-[#16a34a]/35 via-[#15803d]/25 to-[#065f46]/30 p-3 flex items-center gap-3 text-left shadow-[0_0_22px_rgba(74,222,128,0.35)]">
+                      <span className="text-4xl shrink-0" aria-hidden="true">🎁</span>
+                      <span className="min-w-0">
+                        <span className="block text-lg text-white font-black">{FT.title}</span>
+                        <span className="block text-sm text-[#bbf7d0] font-bold">{FT.banner}</span>
+                      </span>
+                    </div>
+                  )}
                   {offerMultiplier > 1 && (
                     <div className="w-full mb-4 rounded-xl border-2 border-[#f472b6] bg-gradient-to-r from-[#ec4899]/30 via-[#8b5cf6]/25 to-[#06b6d4]/20 p-3 flex items-center gap-3 text-left shadow-[0_0_20px_rgba(236,72,153,0.3)]">
                       <img src={currentOffer.imageUrl} alt="" className="w-28 h-16 object-cover rounded-lg shrink-0" />
@@ -1059,7 +1207,8 @@ export default function BuyChips() {
                       const baseChips = baseChipsOf(chip);
                       const image = IMAGE_BY_BASE_CHIPS[baseChips];
                       const bestValue = chip.id === bestValueId;
-                      const chipsText = formatChips(chip.chips);
+                      const freePkg = freePackageOf(chip);
+                      const chipsText = formatChips(freePkg ? freePkg.chips : chip.chips);
                       return (
                         <div
                           key={chip.id}
@@ -1079,7 +1228,11 @@ export default function BuyChips() {
                               : "bg-gradient-to-b from-[#e6c364]/40 via-[#e6c364]/10 to-[#e6c364]/30 hover:from-[#e6c364]/80 hover:to-[#e6c364]/60 hover:-translate-y-1 hover:shadow-[0_8px_24px_rgba(0,0,0,0.5)]"
                           }`}
                         >
-                          {bestValue && (
+                          {freePkg ? (
+                            <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 z-20 whitespace-nowrap rounded-full bg-gradient-to-r from-[#16a34a] to-[#4ade80] px-2.5 py-0.5 text-[0.5625rem] font-black uppercase tracking-wider text-white shadow-[0_2px_8px_rgba(74,222,128,0.6)]">
+                              🎁 {FT.badge}
+                            </span>
+                          ) : bestValue && (
                             <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 z-20 whitespace-nowrap rounded-full bg-gradient-to-r from-[#ff5f6d] to-[#ffc371] px-2.5 py-0.5 text-[0.5625rem] font-black uppercase tracking-wider text-white shadow-[0_2px_8px_rgba(255,95,109,0.6)]">
                               Mejor valor
                             </span>
@@ -1130,7 +1283,14 @@ export default function BuyChips() {
                                 ? "bg-gradient-to-b from-[#ffe08f] to-[#c9a84c] text-[#1a1206]"
                                 : "bg-white/5 text-white border border-[#e6c364]/30 group-hover:bg-[#e6c364]/15"
                             }`}>
-                              <span className="text-sm font-black whitespace-nowrap">{priceLabel(chip)}</span>
+                              {freePkg ? (
+                                <span className="text-sm font-black whitespace-nowrap">
+                                  <span className="line-through opacity-60 mr-1 text-xs">{priceLabel(chip)}</span>
+                                  <span className={isSelected ? "text-[#14532d]" : "text-[#4ade80]"}>{FT.free}</span>
+                                </span>
+                              ) : (
+                                <span className="text-sm font-black whitespace-nowrap">{priceLabel(chip)}</span>
+                              )}
                             </div>
                           </div>
                         </div>
@@ -1144,9 +1304,9 @@ export default function BuyChips() {
                   <div className="flex-1 min-w-0 flex flex-wrap items-end gap-x-8 gap-y-2">
                     <div>
                       <p className="text-[0.625rem] text-on-surface-variant uppercase tracking-wider font-bold">Paquete</p>
-                      <p className="text-lg text-white font-black">{selectedChip && offerLoaded ? formatChips(selectedChip.chips) : "—"} <span className="text-sm font-bold text-on-surface-variant">fichas</span></p>
+                      <p className="text-lg text-white font-black">{selectedChip && offerLoaded ? formatChips(selectedFreePackage ? selectedFreePackage.chips : selectedChip.chips) : "—"} <span className="text-sm font-bold text-on-surface-variant">fichas</span></p>
                     </div>
-                    {rankBonusPercent > 0 && selectedChip && offerLoaded && (
+                    {rankBonusPercent > 0 && selectedChip && offerLoaded && !selectedFreePackage && (
                       <div>
                         <p className="text-[0.625rem] text-on-surface-variant uppercase tracking-wider font-bold">
                           Bono {RANK_META[rankStatus?.rank]?.label || "de rango"} +{rankBonusPercent}%
@@ -1162,11 +1322,20 @@ export default function BuyChips() {
                     </div>
                     <div>
                       <p className="text-[0.625rem] text-on-surface-variant uppercase tracking-wider font-bold">Total a pagar</p>
-                      <p className="text-4xl font-black leading-none text-transparent bg-clip-text bg-gradient-to-b from-[#fff3c4] to-[#e6c364]">
-                        {priceLabel(selectedChip)}
-                      </p>
+                      {selectedFreePackage ? (
+                        <p className="text-4xl font-black leading-none text-[#4ade80] [text-shadow:0_0_14px_rgba(74,222,128,0.6)]">
+                          {FT.free} <span className="text-base text-on-surface-variant line-through align-middle">{priceLabel(selectedChip)}</span>
+                        </p>
+                      ) : (
+                        <p className="text-4xl font-black leading-none text-transparent bg-clip-text bg-gradient-to-b from-[#fff3c4] to-[#e6c364]">
+                          {priceLabel(selectedChip)}
+                        </p>
+                      )}
                     </div>
-                    {availableMethods.includes(paymentMethod) && (
+                    {selectedFreePackage && (
+                      <p className="basis-full text-[0.6875rem] text-[#bbf7d0] font-bold leading-snug">{FT.note}</p>
+                    )}
+                    {availableMethods.includes(paymentMethod) && !selectedFreePackage && (
                       <p className="basis-full text-[0.6875rem] text-on-surface-variant leading-snug">
                         {paymentMethod === "asaas" && asaasAvailable && "Levamos você à página segura do Asaas para pagar em reais com Pix ou cartão. As fichas são creditadas assim que o pagamento é confirmado."}
                         {paymentMethod === "paypal" && `Pagás con PayPal en ${paypalCurrency}. Las fichas se acreditan apenas se confirma el pago.`}
@@ -1182,6 +1351,19 @@ export default function BuyChips() {
                   </div>
 
                   <div className="w-full lg:w-[380px] flex-shrink-0">
+                      {/* PRIMERA RECARGA GRATIS: sin pasarela ni datos */}
+                      {selectedFreePackage && (
+                        <button
+                          type="button"
+                          onClick={claimFreeRecharge}
+                          disabled={claimingFree}
+                          className="w-full bg-gradient-to-b from-[#22c55e] to-[#15803d] hover:brightness-110 disabled:opacity-60 py-4 rounded-xl text-white font-black text-lg active:scale-[0.98] transition-all shadow-[0_0_24px_rgba(74,222,128,0.5)] flex items-center justify-center gap-2 cursor-pointer border-0"
+                        >
+                          <span aria-hidden="true">🎁</span>
+                          {FT.button}
+                        </button>
+                      )}
+                      {!selectedFreePackage && (<>
                       {/* PAYPAL ACTIVE RENDER */}
                       {paymentMethod === "paypal" && PAYPAL_CLIENT_ID && (
                         // Fondo blanco solo con el formulario de tarjeta abierto (ver paypalFormOpen).
@@ -1314,6 +1496,7 @@ export default function BuyChips() {
                           Pagar con Mercado Pago
                         </button>
                       )}
+                      </>)}
                   </div>
                 </div>
 
