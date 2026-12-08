@@ -1,24 +1,17 @@
 import { useSelector } from 'react-redux';
 import { Navigate } from 'react-router-dom';
-import { useEffect, useState } from 'react';
+import { useAuth } from '../../context/oauthContext';
 
 const ProtectedRoute = ({ children }) => {
   const { currentUser } = useSelector((state) => state);
-  const [isChecking, setIsChecking] = useState(true);
-
-  useEffect(() => {
-    // Pequeño delay para permitir que Redux cargue el usuario
-    const timer = setTimeout(() => {
-      setIsChecking(false);
-    }, 500);
-
-    return () => clearTimeout(timer);
-  }, []);
+  // Al abrir una direccion del panel directo (o recargar), la sesion se restaura del token guardado
+  // de forma asincronica: antes se esperaba medio segundo fijo y, si tardaba mas, mandaba al inicio.
+  const { loading: authLoading } = useAuth();
 
   
 
   // Mientras se verifica, muestra un loader
-  if (isChecking) {
+  if (authLoading) {
     return (
       <div className="w-full h-screen flex items-center justify-center bg-background">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
