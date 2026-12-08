@@ -5,6 +5,9 @@ import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import API_URL from "../../../api/rutaApi";
 
+/** versionCode de la ultima version subida a Google Play: la app instalada mas vieja muestra un aviso (sin obligar). */
+const VERSION_KEY = "app.android.version";
+
 const LANGS = [
   { id: "", label: "Todos los idiomas" },
   { id: "es", label: "Español" },
@@ -26,6 +29,9 @@ export default function PushAdmin() {
   const [lang, setLang] = useState("");
   const [user, setUser] = useState("");
   const [sending, setSending] = useState(false);
+  const [version, setVersion] = useState("");
+  const [versionSaved, setVersionSaved] = useState("");
+  const [savingVersion, setSavingVersion] = useState(false);
 
   const load = () =>
     axios
@@ -37,8 +43,35 @@ export default function PushAdmin() {
       .catch(() => setError("No se pudieron cargar los teléfonos registrados."));
 
   useEffect(() => {
-    if (isAdmin) load();
+    if (!isAdmin) return;
+    load();
+    axios
+      .get(`${API_URL}/site-content`)
+      .then(({ data }) => {
+        const v = (data?.[VERSION_KEY]?.text || "").trim();
+        setVersion(v);
+        setVersionSaved(v);
+      })
+      .catch(() => {});
   }, [isAdmin]);
+
+  const saveVersion = async () => {
+    const v = version.trim();
+    if (!/^\d{1,6}$/.test(v)) {
+      Swal.fire({ icon: "error", title: "Número inválido", text: "Poné el versionCode, por ejemplo 21." });
+      return;
+    }
+    setSavingVersion(true);
+    try {
+      await axios.patch(`${API_URL}/site-content/${VERSION_KEY}`, { text: v });
+      setVersionSaved(v);
+      Swal.fire({ icon: "success", title: "Guardado", text: `Las apps con versión menor a ${v} van a ver el aviso para actualizar.` });
+    } catch (e) {
+      Swal.fire({ icon: "error", title: "No se guardó", text: e?.response?.data?.message || "Probá de nuevo." });
+    } finally {
+      setSavingVersion(false);
+    }
+  };
 
   if (!isAdmin) return null;
 
@@ -173,6 +206,39 @@ export default function PushAdmin() {
         >
           {sending ? "Mandando…" : "Mandar notificación"}
         </button>
+      </div>
+
+      <div className="rounded-xl border border-outline-variant/30 bg-surface-container p-4 md:p-5 space-y-3">
+        <div>
+          <h2 className="font-bold">Aviso de versión nueva</h2>
+          <p className="text-on-surface-variant text-sm">
+            Cuando Google Play ya publicó una versión nueva, poné acá su número (versionCode). Las apps más viejas
+            muestran al entrar "Hay una versión nueva" con un botón para actualizar. Es solo un aviso: pueden seguir jugando.
+          </p>
+        </div>
+        <div className="flex flex-wrap items-end gap-3">
+          <label className="space-y-1">
+            <span className="text-sm font-bold block">Última versión (versionCode)</span>
+            <input
+              id="app-version"
+              inputMode="numeric"
+              maxLength={6}
+              value={version}
+              onChange={(e) => setVersion(e.target.value.replace(/[^0-9]/g, ""))}
+              placeholder="21"
+              className="w-32 h-10 px-3 rounded-lg bg-black/30 border border-outline-variant/40 tabular-nums"
+            />
+          </label>
+          <button
+            type="button"
+            disabled={savingVersion || !version.trim() || version.trim() === versionSaved}
+            onClick={saveVersion}
+            className="px-5 h-10 rounded-lg gold-gradient text-black font-bold disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+          >
+            {savingVersion ? "Guardando…" : "Guardar"}
+          </button>
+          <span className="text-xs text-on-surface-variant">{versionSaved ? `Ahora: ${versionSaved}` : "Sin aviso configurado"}</span>
+        </div>
       </div>
     </div>
   );
