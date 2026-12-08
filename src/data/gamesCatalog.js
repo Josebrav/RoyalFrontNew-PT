@@ -19,6 +19,7 @@ import oceanRichesImage from "../assets/oceanriches.jpg";
 import gamerZoneImage from "../assets/gamerzone.jpg";
 import royalCatsImage from "../assets/royalcats.jpg";
 import sweetFuturistImage from "../assets/sweetfuturist.jpg";
+import chocolateImage from "../assets/chocolate.jpg";
 import chinchonImage from "../assets/chinchon.jpg";
 import parchisImage from "../assets/parchis.jpg";
 // Portadas de emergencia (centro de la pantalla de carga): las subidas estaban en Cloudinary, que quedo desactivado.
@@ -370,6 +371,18 @@ const ALL_GAMES = [
     playPath: "/game/sweetfuturist",
     description:
       "Chocolates de neón en una ciudad del futuro: 243 formas de ganar, giros gratis con WILD que quedan pegados y un bonus de regalos neón con multiplicadores.",
+  },
+  {
+    slug: "chocolate",
+    name: "Chocolate Slot",
+    category: "slots",
+    status: "active",
+    image: chocolateImage,
+    icon: "cookie",
+    players: 0,
+    playPath: "/game/chocolate",
+    description:
+      "Una fábrica de chocolates 6 rodillos escalonados y 3600 formas de ganar: los símbolos de bono llenan la olla y, cuando rebalsa, empieza el bonus de chocolates dorados con jackpot progresivo. Además, tiradas gratis con premios x2.",
   },
   {
     slug: "chinchon",

@@ -87,6 +87,10 @@ export const GAME_TEXTS = {
       title: "Sweet Futurist: free neon candy slot | RoyalGames",
       description: "Sweet Futurist, the neon chocolate slot: 243 ways to win, free spins with sticky WILDs and the gift bonus. Play free online.",
     },
+    chocolate: {
+      title: "Chocolate Slot: free chocolate slot with jackpot | RoyalGames",
+      description: "Chocolate Slot, the chocolate factory slot: 6 stepped reels with 3600 ways to win, a pot that fills with bonus chocolates and a golden chocolate bonus with a progressive jackpot. Play free online.",
+    },
     parchis: {
       title: "Free online Parchís (Ludo) against real players | RoyalGames",
       description: "Play Parchís online for free with two dice: get your pieces out with a 5, capture rivals, build bridges and race home. Live tables for 2 to 4 players with chat.",
@@ -188,6 +192,10 @@ export const GAME_TEXTS = {
     sweetfuturist: {
       title: "Sweet Futurist: caça-níquel de doces neon grátis | RoyalGames",
       description: "Sweet Futurist, o caça-níquel de chocolates neon: 243 formas de ganhar, giros grátis com WILD fixos e bônus dos presentes. Jogue grátis online.",
+    },
+    chocolate: {
+      title: "Chocolate Slot: caça-níquel de chocolate grátis com jackpot | RoyalGames",
+      description: "Chocolate Slot, o caça-níquel da fábrica de chocolate: 6 rolos escalonados com 3600 formas de ganhar, uma panela que enche com chocolates de bônus e um bônus de chocolates dourados com jackpot progressivo. Jogue grátis online.",
     },
     parchis: {
       title: "Parchís (Ludo) online grátis | RoyalGames",

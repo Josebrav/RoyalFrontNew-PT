@@ -59,6 +59,10 @@ export const HUB_SLOTS = {
     title: "Sweet Futurist",
     url: withPlayer("https://sweetfuturist.s3.us-east-2.amazonaws.com/sweetfuturist/index.html"),
   },
+  chocolate: {
+    title: "Chocolate Slot",
+    url: withPlayer("https://royalruleta.s3.us-east-2.amazonaws.com/chocolate/index.html"),
+  },
   gemaofgold: {
     title: "Gema of Gold",
     url: withPlayer("https://gemaofgold.s3.us-east-2.amazonaws.com/Gemaofgold/index.html"),

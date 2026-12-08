@@ -171,6 +171,22 @@ export const ES_SLOT_TEXTS = {
       },
     ]),
   },
+  chocolate: {
+    about: [
+      "Chocolate Slot es una tragamonedas ambientada en una fábrica de chocolate, con 6 rodillos escalonados de 5, 4, 3, 3, 4 y 5 símbolos y 3600 formas de ganar. Los símbolos son frutillas bañadas, corazones, trufas, bombones de avellana, canastitas de nueces y tabletas, y hay un comodín (WILD) que reemplaza a los demás. Con los regalos (SCATTER) ganás tiradas gratis con premios x2, que también se pueden comprar.",
+      "Cada símbolo de bono que sale suma chocolates a la olla de arriba de los rodillos, y cada apuesta tiene su propia olla. Cuando la olla rebalsa empieza el bonus de chocolates dorados: los dorados que caen se quedan fijos, cada uno con un premio, y cada dorado nuevo vuelve a dar 3 tiradas. Si llenás toda la pantalla, además ganás el jackpot progresivo.",
+    ],
+    faq: slotFaq("Chocolate Slot", [
+      {
+        q: "¿Cómo se llena la olla de Chocolate Slot?",
+        a: "Con los símbolos de bono: cada uno que cae suma chocolates a la olla de la apuesta que estás jugando. Cuanto más llena está, más probable es que rebalse y empiece el bonus de chocolates dorados.",
+      },
+      {
+        q: "¿Cómo se gana el jackpot?",
+        a: "En el bonus de chocolates dorados, llenando todas las casillas de la pantalla con dorados. El pozo crece con cada giro de todos los jugadores.",
+      },
+    ]),
+  },
   "gema-of-gold": {
     about: [
       "Gema of Gold es una tragamonedas de gemas preciosas y oro, ambientada en una bóveda del tesoro. Arriba del tablero están los cuatro pozos: GRAND, MAJOR, MINOR y MINI.",

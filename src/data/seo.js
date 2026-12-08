@@ -141,6 +141,10 @@ export const GAME_SEO = {
     title: "Sweet Futurist: tragamonedas de dulces neón gratis | RoyalJuegos",
     description: "Sweet Futurist, la tragamonedas de chocolates de neón: 243 formas de ganar, giros gratis con WILD pegajosos y bonus de regalos. Jugá gratis online.",
   },
+  chocolate: {
+    title: "Chocolate Slot: tragamonedas de chocolate gratis con jackpot | RoyalJuegos",
+    description: "Chocolate Slot, la tragamonedas de la fábrica de chocolate: 6 rodillos escalonados con 3600 formas de ganar, una olla que se llena de bombones y un bonus de chocolates dorados con jackpot progresivo. Jugá gratis online.",
+  },
 };
 
 /** Titulo, descripcion y si se debe indexar la ruta. */
