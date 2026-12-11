@@ -616,3 +616,192 @@ body, .bg-background:not(input):not(select):not(textarea) { background-color: tr
 @media (prefers-reduced-motion: reduce) {
   .buy-chips-btn .hud-btn-inner::after { animation: none; display: none; }
 }
+
+/* ===================== Tema navideño =====================
+   Se activa con la clase theme-xmas en <html> (ver utils/xmasTheme.js): del 15 dic al 6 ene,
+   o forzado desde el Panel de Operaciones. Todo lo de acá se apaga solo al quitar la clase. */
+
+/* Nieve: canvas fijo que no bloquea clics; por debajo de la barra, el chat y los modales */
+.xmas-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+}
+
+/* Gorrito de Santa sobre la esquina del logo */
+.xmas-logo-hat {
+  position: absolute;
+  top: -13px;
+  left: -12px;
+  width: 36px;
+  height: auto;
+  transform: rotate(-20deg);
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
+}
+@media (min-width: 768px) {
+  .xmas-logo-hat { top: -15px; left: -14px; width: 42px; }
+}
+
+/* Guirnalda de luces colgando del borde inferior de la barra */
+.xmas-garland {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -12px;
+  height: 18px;
+  pointer-events: none;
+  z-index: 1;
+}
+.xmas-garland-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.xmas-garland-css {
+  display: block;
+  height: 100%;
+  background:
+    radial-gradient(circle at 50% 62%, #ff4d5e 0 3.5px, transparent 4.5px) -27px 0 / 72px 100% repeat-x,
+    radial-gradient(circle at 50% 62%, #ffd54a 0 3.5px, transparent 4.5px) -9px 0 / 72px 100% repeat-x,
+    radial-gradient(circle at 50% 62%, #3ddc84 0 3.5px, transparent 4.5px) 9px 0 / 72px 100% repeat-x,
+    radial-gradient(circle at 50% 62%, #5ab8ff 0 3.5px, transparent 4.5px) 27px 0 / 72px 100% repeat-x,
+    radial-gradient(ellipse 50% 55% at 50% 0, transparent 72%, rgba(34, 80, 44, 0.95) 76%, transparent 84%) 0 0 / 18px 100% repeat-x;
+  filter: drop-shadow(0 0 4px rgba(255, 220, 120, 0.55));
+  animation: xmas-twinkle 1.6s steps(2, end) infinite;
+}
+@keyframes xmas-twinkle {
+  50% { filter: drop-shadow(0 0 7px rgba(255, 220, 120, 0.9)) brightness(1.3); }
+}
+
+/* Barra superior en rojo, dorado y verde pino */
+html.theme-xmas .hud-nav {
+  background:
+    radial-gradient(60% 160% at 15% -30%, rgba(214, 31, 53, 0.38), transparent 60%),
+    radial-gradient(60% 160% at 85% -30%, rgba(22, 163, 74, 0.30), transparent 60%),
+    radial-gradient(50% 140% at 50% -40%, rgba(245, 217, 128, 0.16), transparent 60%),
+    linear-gradient(180deg, #1f0b11 0%, #0f0a0d 70%, #07070f 100%);
+}
+html.theme-xmas .hud-nav::before {
+  background-image:
+    linear-gradient(rgba(245, 217, 128, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245, 217, 128, 0.05) 1px, transparent 1px);
+}
+html.theme-xmas .hud-nav::after {
+  background: linear-gradient(90deg, transparent, #d61f35 18%, #f5d980 50%, #16a34a 82%, transparent);
+  box-shadow: 0 0 8px rgba(214, 31, 53, 0.55), 0 0 18px rgba(22, 163, 74, 0.35);
+}
+html.theme-xmas .hud-link::after {
+  background: linear-gradient(90deg, #d61f35, #f5d980, #16a34a);
+}
+html.theme-xmas .hud-link.is-active {
+  text-shadow: 0 0 12px rgba(214, 31, 53, 0.75), 0 0 22px rgba(245, 217, 128, 0.45);
+}
+html.theme-xmas .hud-chip-frame {
+  background: linear-gradient(135deg, #d61f35, #f5d980 50%, #16a34a);
+  filter: drop-shadow(0 0 8px rgba(214, 31, 53, 0.45));
+}
+html.theme-xmas .hud-btn:not(.buy-chips-btn) {
+  background: linear-gradient(135deg, #d61f35, #f5d980 50%, #16a34a);
+  filter: drop-shadow(0 0 6px rgba(214, 31, 53, 0.45));
+}
+html.theme-xmas .hud-btn:not(.buy-chips-btn):hover {
+  filter: drop-shadow(0 0 12px rgba(245, 217, 128, 0.6));
+}
+.xmas-snow-toggle .hud-btn-inner { color: #c8c3b8; }
+.xmas-snow-toggle.is-on .hud-btn-inner { color: #e0f2fe; text-shadow: 0 0 8px rgba(224, 242, 254, 0.8); }
+
+/* Banner del inicio con cuenta regresiva */
+.xmas-banner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  min-height: 150px;
+  border: 1px solid rgba(245, 217, 128, 0.4);
+  box-shadow: 0 10px 30px -14px rgba(214, 31, 53, 0.6);
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.55) 0 1.5px, transparent 2.5px) 0 0 / 46px 46px,
+    radial-gradient(circle, rgba(255, 255, 255, 0.3) 0 1px, transparent 2px) 23px 17px / 38px 38px,
+    radial-gradient(70% 120% at 100% 100%, rgba(22, 163, 74, 0.55), transparent 60%),
+    linear-gradient(120deg, #6d0b19 0%, #b3162b 45%, #4a0d18 100%);
+}
+.xmas-banner-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.xmas-banner-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(10, 10, 15, 0.7), rgba(10, 10, 15, 0.15) 55%, rgba(10, 10, 15, 0.55));
+}
+.xmas-banner-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 20px 18px;
+  text-align: center;
+  min-height: 150px;
+}
+@media (min-width: 768px) {
+  .xmas-banner-content { flex-direction: row; text-align: left; padding: 22px 28px; }
+}
+.xmas-banner-title {
+  font-size: 1.6rem;
+  line-height: 1.2;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+@media (min-width: 768px) {
+  .xmas-banner-title { font-size: 2rem; }
+}
+.xmas-banner-sub {
+  margin-top: 4px;
+  color: #f5e6c8;
+  font-size: 0.95rem;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+.xmas-count-title {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #f5d980;
+}
+.xmas-count-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 56px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: rgba(10, 10, 15, 0.6);
+  border: 1px solid rgba(245, 217, 128, 0.45);
+  backdrop-filter: blur(4px);
+}
+.xmas-count-num {
+  font-size: 1.45rem;
+  line-height: 1.1;
+  font-weight: 800;
+  color: #f5d980;
+  font-variant-numeric: tabular-nums;
+}
+.xmas-count-label {
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #e9e1d7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-garland-css { animation: none; }
+}

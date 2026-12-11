@@ -83,12 +83,12 @@ const UserInsights = ({ includeBots, viewerIsAdmin }) => {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <div className="bg-surface-container border border-outline-variant/20 rounded-xl p-5 lg:col-span-2">
+        <div className="rounded-2xl border border-white/10 bg-[#16151c]/80 backdrop-blur-md shadow-[0_10px_40px_rgba(0,0,0,0.35)] p-5 lg:col-span-2">
           <h4 className="font-headline-sm text-headline-sm text-on-surface">Registros por día</h4>
           <p className="text-xs text-on-surface-variant">Últimos 14 días</p>
           <SignupBars days={data.signupsByDay} />
         </div>
-        <div className="bg-surface-container border border-outline-variant/20 rounded-xl p-5">
+        <div className="rounded-2xl border border-white/10 bg-[#16151c]/80 backdrop-blur-md shadow-[0_10px_40px_rgba(0,0,0,0.35)] p-5">
           <h4 className="font-headline-sm text-headline-sm text-on-surface mb-3">Dónde están ahora</h4>
           {data.onlineByActivity.length === 0 ? (
             <p className="text-sm text-on-surface-variant">Nadie conectado en este momento.</p>
@@ -109,7 +109,7 @@ const UserInsights = ({ includeBots, viewerIsAdmin }) => {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <div className="bg-surface-container border border-outline-variant/20 rounded-xl p-5">
+        <div className="rounded-2xl border border-white/10 bg-[#16151c]/80 backdrop-blur-md shadow-[0_10px_40px_rgba(0,0,0,0.35)] p-5">
           <h4 className="font-headline-sm text-headline-sm text-on-surface mb-3">Últimos registrados</h4>
           <ul className="space-y-2 max-h-[360px] overflow-y-auto">
             {data.recentSignups.map((u) => (
@@ -125,7 +125,7 @@ const UserInsights = ({ includeBots, viewerIsAdmin }) => {
             ))}
           </ul>
         </div>
-        <div className="bg-surface-container border border-outline-variant/20 rounded-xl p-5">
+        <div className="rounded-2xl border border-white/10 bg-[#16151c]/80 backdrop-blur-md shadow-[0_10px_40px_rgba(0,0,0,0.35)] p-5">
           <h4 className="font-headline-sm text-headline-sm text-on-surface">Más apostaron (7 días)</h4>
           <p className="text-xs text-on-surface-variant mb-3">Slots y Pachinka</p>
           {data.topWagerers.length === 0 ? (
@@ -141,7 +141,7 @@ const UserInsights = ({ includeBots, viewerIsAdmin }) => {
             </ul>
           )}
         </div>
-        <div className="bg-surface-container border border-outline-variant/20 rounded-xl p-5">
+        <div className="rounded-2xl border border-white/10 bg-[#16151c]/80 backdrop-blur-md shadow-[0_10px_40px_rgba(0,0,0,0.35)] p-5">
           <h4 className="font-headline-sm text-headline-sm text-on-surface mb-3">Usuarios por rango</h4>
           <ul className="space-y-2">
             {data.ranks.map((r) => (

@@ -12,12 +12,18 @@ import API_URL from "../../api/rutaApi";
 import { formatChips, swalThemeConfig } from "../../utils/formatters";
 import RankBadge from "../ui/RankBadge/rankBadge";
 import { t } from "../../i18n/strings";
+import { useXmasActive } from "../../utils/xmasTheme";
+import SantaHat from "../Xmas/santaHat";
+import SnowToggle from "../Xmas/snowToggle";
+import XmasAsset from "../Xmas/xmasAsset";
 
 export default function Navbar() {
   const { currentUser } = useSelector((state) => state);
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const auth = useAuth();
+  // Tema navideño (15 dic a 6 ene): gorrito en el logo, guirnalda de luces y botón de la nieve.
+  const xmas = useXmasActive();
 
   const handleLogOut = async () => {
     try {
@@ -60,8 +66,11 @@ export default function Navbar() {
       <div className="relative grid grid-cols-[1fr_auto_1fr] items-center h-16 pl-0 pr-4 md:pr-margin-desktop w-full gap-2">
         {/* Left Section: Logo & Nav Links */}
         <div className="flex items-center gap-6 justify-self-start min-w-0">
-          <Link to="/" className="flex items-center">
-            <img src={logo} className="h-12 md:h-14 w-auto object-contain pl-4 md:pl-6" alt="RGAMES" />
+          <Link to="/" className="flex items-center pl-4 md:pl-6">
+            <span className="relative inline-flex">
+              <img src={logo} className="h-12 md:h-14 w-auto object-contain" alt="RGAMES" />
+              {xmas && <SantaHat className="xmas-logo-hat" />}
+            </span>
           </Link>
            
           {currentUser?.id ? (
@@ -177,6 +186,7 @@ export default function Navbar() {
 
         {/* Right Section: Logout / Login-Registrarse */}
         <div className="flex items-center gap-2 sm:gap-3 justify-self-end">
+          <SnowToggle />
           {currentUser?.id ? (
             <>
             <button
@@ -215,6 +225,11 @@ export default function Navbar() {
           )}
         </div>
       </div>
+      {xmas && (
+        <div className="xmas-garland" aria-hidden="true">
+          <XmasAsset id="xmas_deco_garland" className="xmas-garland-img" fallback={<span className="xmas-garland-css" />} />
+        </div>
+      )}
     </header>
   );
 }

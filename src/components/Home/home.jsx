@@ -28,6 +28,8 @@ import { useAuth } from "../../context/oauthContext";
 import { t } from "../../i18n/strings";
 import { LOCALE } from "../../i18n/locale";
 import SeoIntro from "./seoIntro";
+import XmasBanner from "../Xmas/xmasBanner";
+import { useXmasBannerVisible } from "../../utils/xmasTheme";
 import { POINTS_AND_TOURNAMENTS_NEWS_ID, newsArticlePath } from "../../data/newsLinks";
 
 // Colores del podio (1, 2, 3) y del resto de la lista de Top Ganadores.
@@ -42,6 +44,7 @@ export default function Home() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { currentUser } = useSelector((state) => state);
+  const xmasActive = useXmasBannerVisible();
   // Sin miniatura propia, las tarjetas usan la portada que ya se habia subido (games.<slug>.cover).
   const siteContent = useSelector((state) => state.siteContent);
   const cardFallback = (game) => {
@@ -359,6 +362,9 @@ export default function Home() {
             </div>
           </section>
 
+          {/* Navidad: banner con cuenta regresiva debajo del carrusel (solo en temporada, ver utils/xmasTheme) */}
+          {xmasActive && <XmasBanner />}
+
           {/* Juegos + Top Ganadores/Conectados: una sola grilla. En pantallas grandes el panel de la
               derecha ocupa las 2 ultimas columnas de las primeras filas y las tarjetas siguen por debajo
               de el, a todo el ancho (juegos activos y despues los proximos, en gris). */}
@@ -657,6 +663,13 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Navidad: banner con cuenta regresiva debajo del hero (solo en temporada, ver utils/xmasTheme) */}
+      {xmasActive && (
+        <div className="px-4 md:px-margin-desktop pt-8 max-w-container-max mx-auto w-full">
+          <XmasBanner />
+        </div>
+      )}
 
       {/* Live Winners Ticker */}
       {recentWins.length > 0 && (

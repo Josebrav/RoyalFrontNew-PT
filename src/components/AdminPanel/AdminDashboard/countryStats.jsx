@@ -61,7 +61,7 @@ function BarList({ title, subtitle, rows, valueOf, format = numberFormat }) {
   const visible = rows.filter((r) => valueOf(r) > 0).sort((a, b) => valueOf(b) - valueOf(a)).slice(0, 8);
   const max = Math.max(1, ...visible.map(valueOf));
   return (
-    <div className="bg-surface-container-low border border-outline-variant/10 rounded-xl p-4">
+    <div className="bg-white/[0.04] border border-white/[0.06] rounded-xl p-4">
       <p className="font-bold text-on-surface text-sm">{title}</p>
       <p className="text-[0.6875rem] text-on-surface-variant mb-3">{subtitle}</p>
       {visible.length === 0 ? (
@@ -105,7 +105,7 @@ function SignupsChart({ daily, days }) {
   const max = Math.max(1, ...series.map((d) => d.signups));
 
   return (
-    <div className="bg-surface-container-low border border-outline-variant/10 rounded-xl p-4 mb-4">
+    <div className="bg-white/[0.04] border border-white/[0.06] rounded-xl p-4 mb-4">
       <div className="flex justify-between items-baseline mb-3">
         <p className="font-bold text-on-surface text-sm">Registros por día</p>
         <p className="text-[0.6875rem] text-on-surface-variant">máx. {numberFormat(max)} en un día</p>
@@ -167,7 +167,7 @@ export default function CountryStats({ viewerIsAdmin }) {
     : [];
 
   return (
-    <section className="bg-surface-container border border-outline-variant/20 rounded-xl mt-8 overflow-hidden">
+    <section className="rounded-2xl border border-white/10 bg-[#16151c]/80 backdrop-blur-md shadow-[0_10px_40px_rgba(0,0,0,0.35)] mt-8 overflow-hidden">
       <div className="p-6 border-b border-outline-variant/10 flex flex-wrap items-center justify-between gap-4">
         <div>
           <h4 className="font-headline-sm text-headline-sm text-on-surface">Estadísticas por País</h4>
@@ -214,7 +214,7 @@ export default function CountryStats({ viewerIsAdmin }) {
           <div className={loading ? 'opacity-60 transition-opacity' : 'transition-opacity'}>
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
               {kpis.map((k) => (
-                <div key={k.title} className="bg-surface-container-low border border-outline-variant/10 rounded-xl p-4 flex items-center gap-3">
+                <div key={k.title} className="bg-white/[0.04] border border-white/[0.06] rounded-xl p-4 flex items-center gap-3">
                   <span className="material-symbols-outlined text-primary bg-primary/10 p-2 rounded-lg">{k.icon}</span>
                   <div className="min-w-0">
                     <p className="text-on-surface-variant uppercase tracking-wider text-[0.625rem] truncate">{k.title}</p>
@@ -250,7 +250,7 @@ export default function CountryStats({ viewerIsAdmin }) {
               ))}
             </div>
 
-            <div className="overflow-x-auto rounded-xl border border-outline-variant/10">
+            <div className="overflow-x-auto rounded-xl border border-white/[0.06]">
               <table className="w-full text-sm whitespace-nowrap">
                 <thead className="bg-surface-container-high text-[0.625rem] uppercase tracking-wider text-on-surface-variant">
                   <tr>
