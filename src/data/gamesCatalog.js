@@ -20,6 +20,7 @@ import gamerZoneImage from "../assets/gamerzone.jpg";
 import royalCatsImage from "../assets/royalcats.jpg";
 import sweetFuturistImage from "../assets/sweetfuturist.jpg";
 import chocolateImage from "../assets/chocolate.jpg";
+import videoBingoImage from "../assets/videobingo.jpg";
 import chinchonImage from "../assets/chinchon.jpg";
 import parchisImage from "../assets/parchis.jpg";
 // Portadas de emergencia (centro de la pantalla de carga): las subidas estaban en Cloudinary, que quedo desactivado.
@@ -231,10 +232,13 @@ const ALL_GAMES = [
     slug: "video-bingo",
     name: "Video Bingo",
     category: "bingo",
-    status: "soon",
+    status: "active",
+    image: videoBingoImage,
     icon: "live_tv",
+    players: 0,
+    playPath: "/game/videobingo",
     description:
-      "La velocidad del video bingo: cartones automáticos, rondas rápidas y bonos especiales sin esperar a que se llene la sala.",
+      "La velocidad del video bingo: dos máquinas, Tiki Island y Neon Party, con 4 cartones, bolas extra para completar figuras y el bonus de las máscaras tiki.",
   },
   {
     slug: "jogo-do-bicho",

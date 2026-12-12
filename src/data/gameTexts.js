@@ -107,6 +107,10 @@ export const GAME_TEXTS = {
       title: "Free online dominoes against real players | RoyalGames",
       description: "Play dominoes online for free at tables with real players, with chat and rooms by bet. Quick games from your phone or computer.",
     },
+    "video-bingo": {
+      title: "Video Bingo: free online video bingo | RoyalGames",
+      description: "Fast video bingo with two machines, Tiki Island and Neon Party: play up to 4 cards, buy extra balls to complete patterns and open the tiki mask bonus.",
+    },
   },
   pt: {
     "royal-joker": {
@@ -212,6 +216,10 @@ export const GAME_TEXTS = {
     domino: {
       title: "Dominó online grátis contra jogadores reais | RoyalGames",
       description: "Jogue dominó online grátis em mesas com jogadores reais, com chat e salas por aposta. Partidas rápidas pelo celular ou pelo computador.",
+    },
+    "video-bingo": {
+      title: "Video Bingo: vídeo bingo online grátis | RoyalGames",
+      description: "Vídeo bingo rápido com duas máquinas, Tiki Island e Neon Party: jogue com até 4 cartelas, compre bolas extras para completar figuras e abra o bônus das máscaras tiki.",
     },
   },
 };

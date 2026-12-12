@@ -19,6 +19,23 @@ const LANGS = [
  * Notificaciones push de la app Android (Firebase): llegan al teléfono aunque la app esté cerrada.
  * Se manda a todos, a un idioma o a un solo jugador (nick).
  */
+// Fallas que no son "app desinstalada" (ej. UNAVAILABLE, SENDER_ID_MISMATCH): esos teléfonos siguen en la lista.
+const PUSH_ERROR_LABELS = {
+  INVALID_ARGUMENT: "token inválido",
+  SENDER_ID_MISMATCH: "son de otro proyecto de Firebase",
+  QUOTA_EXCEEDED: "límite de envíos de Google",
+  UNAVAILABLE: "Google no respondió",
+  INTERNAL: "error interno de Google",
+  THIRD_PARTY_AUTH_ERROR: "error de credenciales",
+};
+const pushErrorList = (data) => {
+  const entries = Object.entries(data?.errors || {}).filter(([code]) => code !== "UNREGISTERED");
+  if (!entries.length) return "";
+  return `<br/><small>Otras fallas (esos teléfonos siguen en la lista): ${entries
+    .map(([code, n]) => `${n} ${PUSH_ERROR_LABELS[code] || code}`)
+    .join(", ")}</small>`;
+};
+
 export default function PushAdmin() {
   const navigate = useNavigate();
   const isAdmin = useSelector((state) => state.currentUser?.role) === "admin";
@@ -96,7 +113,7 @@ export default function PushAdmin() {
       Swal.fire({
         icon: data.sent > 0 ? "success" : "info",
         title: data.sent > 0 ? "Notificación enviada" : "No llegó a ningún teléfono",
-        html: `Enviadas: <b>${data.sent}</b> de ${data.targets}${data.removed ? `<br/><small>${data.removed} teléfonos ya no tienen la app y se borraron de la lista.</small>` : ""}`,
+        html: `Enviadas: <b>${data.sent}</b> de ${data.targets}${data.removed ? `<br/><small>${data.removed} teléfonos ya no tienen la app (Firebase dice que se desinstaló o se borraron sus datos) y se sacaron de la lista.</small>` : ""}${pushErrorList(data)}`,
       });
       load();
     } catch (e) {

@@ -57,6 +57,7 @@ const STRINGS = {
     "sidebar.misiones": "Misiones",
     "sidebar.trofeos": "Trofeos",
     "sidebar.imagenesJuegos": "Imágenes de Juegos",
+    "sidebar.videoBingo": "Video Bingo (prueba)",
     "sidebar.bots": "Bots",
 
     "footer.tagline": "Jugá, subí de rango y disfrutá con fichas virtuales en un lugar pensado para pasarla bien y divertirse con tus amigos.",
@@ -319,6 +320,7 @@ const STRINGS = {
     "sidebar.misiones": "Missions",
     "sidebar.trofeos": "Trophies",
     "sidebar.imagenesJuegos": "Game Images",
+    "sidebar.videoBingo": "Video Bingo (test)",
     "sidebar.bots": "Bots",
 
     "footer.tagline": "Play, level up, and enjoy virtual chips in a place made to have fun with your friends.",
@@ -581,6 +583,7 @@ const STRINGS = {
     "sidebar.misiones": "Missões",
     "sidebar.trofeos": "Troféus",
     "sidebar.imagenesJuegos": "Imagens dos Jogos",
+    "sidebar.videoBingo": "Video Bingo (teste)",
     "sidebar.bots": "Bots",
 
     "footer.tagline": "Jogue, suba de nível e aproveite fichas virtuais em um lugar feito para se divertir com seus amigos.",
