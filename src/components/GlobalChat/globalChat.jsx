@@ -7,8 +7,10 @@ import { tokenStore } from "../../api/tokenStore";
 import { authService } from "../../services/authService";
 import { swalThemeConfig } from "../../utils/formatters";
 import { getRankMeta } from "../../utils/rank";
+import { CosmeticFrame, avatarSrcWith, useEquippedCosmetics } from "../../utils/cosmetics";
 import { LOCALE } from "../../i18n/locale";
 import { t } from "../../i18n/strings";
+import ChatBadges from "../CommemorativeBadges/chatBadges";
 import { SHOW_TUTORIALS } from "../../config/tutorials";
 import InstructionTip from "../InstructionTip/instructionTip";
 import { markSeen, wasSeen } from "../InstructionTip/seenFlag";
@@ -66,19 +68,20 @@ function formatTime(iso) {
 function ChatAvatar({ userId, nick }) {
   const [failed, setFailed] = useState(false);
   const initials = (nick || "RG").slice(0, 2).toUpperCase();
+  // Marco / avatar navideño puestos (ver utils/cosmetics). Con marco, el avatar pasa a cuadrado redondeado.
+  const equipped = useEquippedCosmetics(userId);
+  const src = avatarSrcWith(equipped, `${API_URL}/user/${userId}/avatar-image`);
+  useEffect(() => setFailed(false), [src]);
   return (
-    <div className="w-8 h-8 rounded-full overflow-hidden flex-shrink-0 royal-gold-gradient flex items-center justify-center text-surface-container-lowest font-bold text-[11px]">
-      {userId && !failed ? (
-        <img
-          src={`${API_URL}/user/${userId}/avatar-image`}
-          alt={nick}
-          loading="lazy"
-          className="w-full h-full object-cover object-top"
-          onError={() => setFailed(true)}
-        />
-      ) : (
-        initials
-      )}
+    <div className="relative w-8 h-8 flex-shrink-0">
+      <div className={`w-8 h-8 ${equipped?.frame ? "rounded-[20%]" : "rounded-full"} overflow-hidden royal-gold-gradient flex items-center justify-center text-surface-container-lowest font-bold text-[11px]`}>
+        {userId && !failed ? (
+          <img src={src} alt={nick} loading="lazy" className="w-full h-full object-cover object-top" onError={() => setFailed(true)} />
+        ) : (
+          initials
+        )}
+      </div>
+      <CosmeticFrame equipped={equipped} />
     </div>
   );
 }
@@ -422,6 +425,7 @@ export default function GlobalChat() {
                         >
                           {m.nick}
                         </button>
+                        <ChatBadges badges={m.badges} />
                         <RoleTag role={m.role} />
                         {rankMeta && (
                           <span

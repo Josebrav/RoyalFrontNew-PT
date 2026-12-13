@@ -13,6 +13,8 @@ import insigniaAdmin from "../../assets/InsigniaAdmin.png";
 import insigniaMod from "../../assets/InsigniaMod.png";
 import AvatarImg from "../Avatar/avatarImg";
 import FondosShop from "./fondosShop";
+import CosmeticsModal from "../Cosmetics/cosmeticsModal";
+import { CosmeticFrame, avatarSrcWith, useEquippedCosmetics } from "../../utils/cosmetics";
 import { profileBackgroundImage, profileBackgroundTheme } from "../../data/profileBackgrounds";
 import {
   viewedUserProfile,
@@ -33,6 +35,7 @@ import { getRankMeta, RANK_META, RANK_BONUS_PERCENT, formatUsd } from "../../uti
 import useRankStatus from "../../utils/useRankStatus";
 import { swalThemeConfig } from "../../utils/formatters";
 import { getGameByPlayPath } from "../../data/gamesCatalog";
+import { BadgeImage, formatBadgeDate, formatSerial } from "../CommemorativeBadges/badgeUtils";
 
 // Copa dorada para los trofeos cuya imagen no carga
 const TROPHY_FALLBACK = "data:image/svg+xml;utf8," + encodeURIComponent("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffe08f\"/><stop offset=\"1\" stop-color=\"#d97706\"/></linearGradient></defs><path fill=\"url(#g)\" d=\"M18 8h28v6h8v6c0 7-5 12-11 13-2 5-6 8-9 9v6h8v6H22v-6h8v-6c-3-1-7-4-9-9-6-1-11-6-11-13v-6h8zm-4 12c0 3 2 6 5 7-1-2-1-5-1-7zm36 0h-4c0 2 0 5-1 7 3-1 5-4 5-7z\"/></svg>");
@@ -63,6 +66,7 @@ const Perfil = ({ isPublic = false }) => {
 
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [isFondosOpen, setIsFondosOpen] = useState(false);
+  const [isCosmeticsOpen, setIsCosmeticsOpen] = useState(false);
   const [previewBackground, setPreviewBackground] = useState(undefined);
   // Lo que quedo puesto despues de comprar/usar en la tienda (el perfil publico propio no se recarga solo)
   const [appliedBackground, setAppliedBackground] = useState(undefined);
@@ -145,6 +149,11 @@ const Perfil = ({ isPublic = false }) => {
       cancelled = true;
     };
   }, [dispatch, user?.id]);
+
+  // Insignias conmemorativas (Primera Navidad, Fundador): trofeos con badgeKey y número de serie,
+  // van en su propia vitrina arriba de los trofeos.
+  const commemorativeBadges = trophies.filter((t) => t.badgeKey);
+  const regularTrophies = trophies.filter((t) => !t.badgeKey);
 
   // Admin y mods pueden editar (imagen, nombre, descripción) y borrar los trofeos desde el perfil.
   const canManageTrophies = currentUser?.role === "admin" || currentUser?.role === "mod";
@@ -247,6 +256,8 @@ const Perfil = ({ isPublic = false }) => {
   const avatarSrc = user?.id
     ? `${API_URL}/user/${user.id}/avatar-image?v=${user.lastSeen ? new Date(user.lastSeen).getTime() : 0}`
     : null;
+  // Marco y avatar navideño puestos (ver utils/cosmetics y "Mis cosméticos").
+  const equipped = useEquippedCosmetics(user?.id);
 
   useEffect(() => {
     if (user) {
@@ -555,6 +566,17 @@ const Perfil = ({ isPublic = false }) => {
               {isOwnProfile && (
                 <button
                   type="button"
+                  onClick={() => setIsCosmeticsOpen(true)}
+                  title="Marcos, avatares e insignias"
+                  className="h-8 sm:h-10 px-3 sm:px-4 rounded-full bg-gradient-to-b from-[#e11d48] to-[#15803d] border-2 border-[#ffd84a] text-white font-black text-[0.6875rem] sm:text-sm tracking-wide flex items-center gap-1.5 hover:scale-105 active:scale-95 transition-transform cursor-pointer flex-shrink-0 shadow-[0_0_12px_rgba(225,29,72,0.6)]"
+                >
+                  <span className="material-symbols-outlined text-[16px] sm:text-[18px]">auto_awesome</span>
+                  COSMÉTICOS
+                </button>
+              )}
+              {isOwnProfile && (
+                <button
+                  type="button"
                   onClick={() => setIsSettingsOpen(true)}
                   title="Configuración de Perfil"
                   className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-black/50 backdrop-blur-sm border border-white/10 flex items-center justify-center text-on-surface-variant hover:text-primary hover:border-primary/40 transition-all cursor-pointer flex-shrink-0"
@@ -595,7 +617,7 @@ const Perfil = ({ isPublic = false }) => {
                   <AvatarImg
                     alt="Avatar de Usuario"
                     className="w-full h-full object-contain object-bottom"
-                    src={avatarSrc || user.image || null}
+                    src={avatarSrcWith(equipped, avatarSrc || user.image || null)}
                     fallback={
                       <div className="w-full h-full rounded-full royal-gold-gradient flex items-center justify-center text-surface-container-lowest text-2xl sm:text-4xl font-bold">
                         {getInitials(user.nick)}
@@ -603,6 +625,7 @@ const Perfil = ({ isPublic = false }) => {
                     }
                   />
                 )}
+                <CosmeticFrame equipped={equipped} />
                 {isOwnProfile && (
                   <button
                     type="button"
@@ -899,13 +922,61 @@ const Perfil = ({ isPublic = false }) => {
       {/* Trofeos de torneo — solo se muestra si hay alguno, o si es tu propio perfil (para que
           sepas que existe el espacio aunque todavía no ganaste ninguno). Mismo criterio que la
           bio de arriba. */}
-      {(trophies.length > 0 || isOwnProfile) && (
+      {commemorativeBadges.length > 0 && (
+        <section className="mb-10 text-left">
+          <h2 className="font-headline-sm text-headline-sm mb-4 flex items-center gap-2">
+            <span className="w-9 h-9 rounded-xl inline-flex items-center justify-center material-symbols-outlined text-[20px] text-white bg-gradient-to-br from-[#dc2626] to-[#facc15] shadow-[0_0_14px_rgba(250,204,21,0.5)]" style={{ fontVariationSettings: "'FILL' 1" }}>workspace_premium</span>
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ffe08f] via-[#fca5a5] to-[#86efac]">Insignias conmemorativas</span>
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {commemorativeBadges.map((badge) => (
+              <div
+                key={badge.id}
+                title={badge.description || badge.title}
+                className="relative rounded-xl p-4 flex items-center gap-4 border border-amber-300/50 bg-gradient-to-br from-[#3a1d10]/80 via-[#1a1426] to-[#0d0f1f] shadow-[0_0_18px_rgba(250,204,21,0.18)]"
+              >
+                {canManageTrophies && (
+                  <button
+                    type="button"
+                    onClick={() => removeTrophy(badge)}
+                    title="Quitar insignia"
+                    aria-label="Quitar insignia"
+                    className="absolute top-1.5 right-1.5 w-7 h-7 rounded-full bg-black/60 border border-red-400/60 text-red-300 hover:bg-red-600 hover:text-white flex items-center justify-center"
+                  >
+                    <span className="material-symbols-outlined text-[16px]">delete</span>
+                  </button>
+                )}
+                <BadgeImage
+                  badgeKey={badge.badgeKey}
+                  src={badge.imageUrl}
+                  alt={badge.title}
+                  className="w-20 h-20 shrink-0 object-contain drop-shadow-[0_0_12px_rgba(250,204,21,0.4)]"
+                />
+                <div className="min-w-0">
+                  <p className="text-sm font-bold text-white leading-tight">
+                    {badge.title} <span className="text-amber-300">{formatSerial(badge.serial)}</span>
+                  </p>
+                  <p className="text-xs text-on-surface-variant mt-1">Recibida el {formatBadgeDate(badge.createdAt)}</p>
+                  {badge.holders > 0 && (
+                    <p className="text-xs text-amber-200/80 mt-0.5">
+                      {badge.holders === 1 ? "Solo 1 jugador la tiene" : `${badge.holders.toLocaleString("es-AR")} jugadores la tienen`}
+                    </p>
+                  )}
+                  <p className="text-[11px] text-white/50 mt-1 italic">No se puede conseguir nunca más</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {(regularTrophies.length > 0 || isOwnProfile) && (
         <section className="mb-10 text-left">
           <h2 className="font-headline-sm text-headline-sm mb-4 flex items-center gap-2">
             <span className="w-9 h-9 rounded-xl inline-flex items-center justify-center material-symbols-outlined text-[20px] text-white bg-gradient-to-br from-[#facc15] to-[#f59e0b] shadow-[0_0_14px_rgba(250,204,21,0.5)]" style={{ fontVariationSettings: "'FILL' 1" }}>military_tech</span>
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ffe08f] via-[#f9a8d4] to-[#7dd3fc]">Trofeos</span>
           </h2>
-          {trophies.length === 0 ? (
+          {regularTrophies.length === 0 ? (
             <div className="rounded-xl p-6 text-center border border-dashed border-amber-400/40 bg-gradient-to-b from-[#2a2010]/60 to-[#0d0f1f]">
               <p className="text-on-surface-variant text-sm">
                 Todavía no ganaste ningún trofeo. Ganá un torneo y tu premio va a aparecer acá.
@@ -913,7 +984,7 @@ const Perfil = ({ isPublic = false }) => {
             </div>
           ) : (
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
-              {trophies.map((trophy) => (
+              {regularTrophies.map((trophy) => (
                 <div
                   key={trophy.id}
                   title={trophy.description || trophy.title}
@@ -1133,6 +1204,14 @@ const Perfil = ({ isPublic = false }) => {
             </div>
           </div>
         </div>
+      )}
+      {isOwnProfile && (
+        <CosmeticsModal
+          open={isCosmeticsOpen}
+          onClose={() => setIsCosmeticsOpen(false)}
+          userId={user.id}
+          avatarSrc={avatarSrc || user.image || null}
+        />
       )}
       {isOwnProfile && (
         <FondosShop

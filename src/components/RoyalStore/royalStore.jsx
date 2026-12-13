@@ -5,14 +5,16 @@ import axios from "axios";
 import API_URL from "../../api/rutaApi";
 import { tokenStore } from "../../api/tokenStore";
 
+// Build de prueba del vestidor (inventario en el servidor). Solo la ven admins y mods, los mismos
+// para los que el back activa el inventario con AVATAR_INVENTORY_MODE=admins. Sin la variable, todos
+// ven el build de siempre.
+const VESTIDOR_URL = "https://baazaar.s3.us-east-2.amazonaws.com/vestidor/index.html";
+const VESTIDOR_TEST_URL = (import.meta.env.VITE_VESTIDOR_TEST_URL || "").trim();
+
 const RoyalStore = () => {
   const currentUser = useSelector((state) => state.currentUser);
   const jugadorID = currentUser?.id || "default-id";
-  // El access token vive en memoria (tokenStore), no en localStorage — ver Tarea 10.
-  // TODO: si en algún momento se puede actualizar la app del RoyalStore (S3, fuera de este
-  // repo), migrar esto a un token corto scopeado vía POST /royalstore/session-token, igual
-  // que hace Diamantes/Minas con /games/mines/session-token.
-  const token = tokenStore.get() || "";
+  const isStaff = currentUser?.role === "admin" || currentUser?.role === "mod";
 
   // Token de juego: el servidor identifica al jugador al cobrar las compras por este token y no por
   // el jugadorID de la URL (igual que los juegos, ver GameFrame).
@@ -33,8 +35,11 @@ const RoyalStore = () => {
     };
   }, [currentUser?.id]);
 
-  // Build de Unity del Vestidor (va dentro de un iframe, no se ve en la barra de direcciones).
-  const royalStoreURL = `https://baazaar.s3.us-east-2.amazonaws.com/vestidor/index.html?jugadorID=${jugadorID}&token=${encodeURIComponent(token)}&gameToken=${encodeURIComponent(gameToken.value)}`;
+  // Build de Unity del Vestidor (va dentro de un iframe, no se ve en la barra de direcciones). Ya no
+  // lleva el JWT de la sesion (?token=): el vestidor no lo usa y el servidor lo identifica por el
+  // token de juego.
+  const baseURL = isStaff && VESTIDOR_TEST_URL ? VESTIDOR_TEST_URL : VESTIDOR_URL;
+  const royalStoreURL = `${baseURL}?jugadorID=${jugadorID}&gameToken=${encodeURIComponent(gameToken.value)}`;
 
   return (
     <Box

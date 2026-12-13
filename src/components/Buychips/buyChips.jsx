@@ -204,6 +204,7 @@ const HISTORY_TYPE_LABELS = {
   gift_received: "Regalo Recibido",
   mission: "Premio de Misión",
   free_recharge: "Primera recarga gratis",
+  event: "Premio de Navidad",
 };
 
 // Primera recarga gratis (backend: payments/free-recharge.service.ts): cuentas de hasta el 6/12/2026 que
@@ -1563,6 +1564,7 @@ export default function BuyChips() {
                               gift_sent: { icon: "card_giftcard", color: "text-error" },
                               gift_received: { icon: "card_giftcard", color: "text-green-400" },
                               mission: { icon: "flag", color: "text-primary" },
+                              event: { icon: "ac_unit", color: "text-primary" },
                             }[item.type] || {
                               icon: item.chips >= 0 ? "add_circle" : "remove_circle",
                               color: item.chips >= 0 ? "text-green-400" : "text-error",

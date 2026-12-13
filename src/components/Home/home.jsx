@@ -16,6 +16,7 @@ import GamesCatalog from "../GamesCatalog/gamesCatalog";
 import DailySpinModal from "../DailySpin/DailySpinModal";
 import DailyBonusModal from "../DailyBonus/DailyBonusModal";
 import MissionsCard from "../Missions/missionsCard";
+import ChristmasCard from "../ChristmasEvent/christmasCard";
 import EditableText from "../ui/EditableText";
 import EditableImage from "../ui/EditableImage";
 import BannerCarousel from "../ui/BannerCarousel";
@@ -555,6 +556,7 @@ export default function Home() {
                 </div>
               </div>
 
+              <ChristmasCard />
               <MissionsCard />
 
               {/* Tarjeta de Giro Diario VIP oculta a pedido (ver handleClaimDailySpin,

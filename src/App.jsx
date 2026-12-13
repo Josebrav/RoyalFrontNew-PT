@@ -11,6 +11,7 @@ import { AuthProvider } from './context/oauthContext';
 import MissionsTour from './components/Missions/missionsTour';
 import { SHOW_TUTORIALS } from './config/tutorials';
 import RankUpNotice from './components/RankUpNotice/rankUpNotice';
+import CommemorativeBadgeNotice from './components/CommemorativeBadges/commemorativeBadgeNotice';
 import OfferBanner from './components/OfferBanner/offerBanner';
 import AppDownloadGate from './components/AppDownloadGate/appDownloadGate';
 import FeaturedNews from './components/FeaturedNews/featuredNews';
@@ -39,6 +40,7 @@ const GameGrid = lazy(() => import('./components/Juegos/juegos'));
 const News = lazy(() => import('./components/News/news'));
 const RankSystem = lazy(() => import('./components/RankSystem/rankSystem'));
 const Missions = lazy(() => import('./components/Missions/missions'));
+const ChristmasEvent = lazy(() => import('./components/ChristmasEvent/christmasEvent'));
 const AdminOffers = lazy(() => import('./components/AdminPanel/Offers/offers'));
 const TermsAndConditions = lazy(() => import('./components/termsyConds/terminosYCondiciones'));
 const Diamantes = lazy(() => import('./components/Juegos/Diamantes/diamantes'));
@@ -322,6 +324,7 @@ function App() {
             <Route path="/noticias" element={<News />} />
             <Route path="/rangos" element={<RankSystem />} />
             <Route path="/misiones" element={<RequireAuth><Missions /></RequireAuth>} />
+            <Route path="/navidad" element={<RequireAuth><ChristmasEvent /></RequireAuth>} />
             <Route path="/about" element={<AboutUs />} />
             <Route path="/terminos-y-condiciones" element={<TermsAndConditions />} />
             <Route path="/privacidad" element={<Privacidad />} />
@@ -381,6 +384,7 @@ function App() {
         <GlobalChat />
         {SHOW_TUTORIALS.missions && <MissionsTour />}
         <RankUpNotice />
+        <CommemorativeBadgeNotice />
         <OfferBanner />
         <AppDownloadGate />
         <FeaturedNews />

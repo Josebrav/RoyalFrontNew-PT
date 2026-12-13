@@ -56,6 +56,8 @@ export const CATEGORY_ORDER = ["bingo", "casino", "cartas", "otros", "slots", "m
 const ALL_GAMES = [
   {
     slug: "royal-joker",
+    // Oculta de las listas (2026-12-13): se juega desde el lobby Royal Slots, que la desbloquea por nivel.
+    hidden: true,
     name: "Royal Joker",
     category: "slots",
     status: "active",
@@ -103,14 +105,13 @@ const ALL_GAMES = [
     players: 1650,
     playPath: "/game/royalslots",
     image: royalSlotsCover,
-    // Sigue activo y jugable (/juegos, GameDetail, etc.) — solo se lo saca de la grilla de
-    // "Juegos Populares" del Home para hacerle lugar a Domino y Gema of Gold (tope de 8 tarjetas).
-    showOnHome: false,
     description:
       "La tragamonedas clásica de RoyalGames: rodillos cargados de símbolos dorados, multiplicadores y la chance de llevarte el premio mayor en cualquier giro.",
   },
   {
     slug: "santawilds",
+    // Oculta de las listas (2026-12-13): se juega desde el lobby Royal Slots, que la desbloquea por nivel.
+    hidden: true,
     name: "Santa Wilds",
     category: "slots",
     status: "active",
@@ -123,6 +124,8 @@ const ALL_GAMES = [
   },
   {
     slug: "sugarcalavera",
+    // Oculta de las listas (2026-12-13): se juega desde el lobby Royal Slots, que la desbloquea por nivel.
+    hidden: true,
     name: "Sugar Calavera",
     category: "slots",
     status: "active",
@@ -135,6 +138,8 @@ const ALL_GAMES = [
   },
   {
     slug: "furiaolimpo",
+    // Oculta de las listas (2026-12-13): se juega desde el lobby Royal Slots, que la desbloquea por nivel.
+    hidden: true,
     name: "Furia del Olimpo",
     category: "slots",
     status: "active",
@@ -147,6 +152,8 @@ const ALL_GAMES = [
   },
   {
     slug: "gildedcobra",
+    // Oculta de las listas (2026-12-13): se juega desde el lobby Royal Slots, que la desbloquea por nivel.
+    hidden: true,
     name: "Gilded Cobra",
     category: "slots",
     status: "active",
@@ -182,6 +189,8 @@ const ALL_GAMES = [
   },
   {
     slug: "gomitas",
+    // Oculta de las listas (2026-12-13): se juega desde el lobby Royal Slots, que la desbloquea por nivel.
+    hidden: true,
     name: "Gomitas Espaciales",
     category: "slots",
     status: "active",
@@ -206,6 +215,8 @@ const ALL_GAMES = [
   },
   {
     slug: "gamerzone",
+    // Oculta de las listas (2026-12-13): se juega desde el lobby Royal Slots, que la desbloquea por nivel.
+    hidden: true,
     name: "Gamer Zone",
     category: "slots",
     status: "active",
@@ -354,6 +365,8 @@ const ALL_GAMES = [
   },
   {
     slug: "royalcats",
+    // Oculta de las listas (2026-12-13): se juega desde el lobby Royal Slots, que la desbloquea por nivel.
+    hidden: true,
     name: "Royal Cats",
     category: "slots",
     status: "active",
@@ -366,6 +379,8 @@ const ALL_GAMES = [
   },
   {
     slug: "sweetfuturist",
+    // Oculta de las listas (2026-12-13): se juega desde el lobby Royal Slots, que la desbloquea por nivel.
+    hidden: true,
     name: "Sweet Futurist",
     category: "slots",
     status: "active",
@@ -378,6 +393,8 @@ const ALL_GAMES = [
   },
   {
     slug: "chocolate",
+    // Oculta de las listas (2026-12-13): se juega desde el lobby Royal Slots, que la desbloquea por nivel.
+    hidden: true,
     name: "Chocolate Slot",
     category: "slots",
     status: "active",
@@ -402,6 +419,8 @@ const ALL_GAMES = [
   },
   {
     slug: "pearl-empires",
+    // Oculta de las listas (2026-12-13): se juega desde el lobby Royal Slots, que la desbloquea por nivel.
+    hidden: true,
     showOnHome: false,
     name: "Pearl Empires",
     category: "slots",
@@ -412,6 +431,8 @@ const ALL_GAMES = [
   },
   {
     slug: "royal-gods",
+    // Oculta de las listas (2026-12-13): se juega desde el lobby Royal Slots, que la desbloquea por nivel.
+    hidden: true,
     showOnHome: false,
     name: "RoyalGods",
     category: "slots",
@@ -422,6 +443,8 @@ const ALL_GAMES = [
   },
   {
     slug: "royal-futbol",
+    // Oculta de las listas (2026-12-13): se juega desde el lobby Royal Slots, que la desbloquea por nivel.
+    hidden: true,
     showOnHome: false,
     name: "RoyalFutbol",
     category: "slots",
@@ -432,6 +455,8 @@ const ALL_GAMES = [
   },
   {
     slug: "gema-of-gold",
+    // Oculta de las listas (2026-12-13): se juega desde el lobby Royal Slots, que la desbloquea por nivel.
+    hidden: true,
     name: "Gema of Gold",
     category: "slots",
     status: "active",
@@ -515,7 +540,7 @@ export const getGameByPlayPath = (rawPath) => {
 };
 
 export const getGamesByCategory = (category) =>
-  GAMES_CATALOG.filter((game) => game.category === category);
+  GAMES_CATALOG.filter((game) => game.category === category && !game.hidden);
 
 /**
  * Jugadores que se muestran en las tarjetas y en la página de cada juego. Los "players" del

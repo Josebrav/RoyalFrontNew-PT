@@ -65,7 +65,7 @@ const FAQ_JSONLD = JSON.stringify({
 // Texto de la portada para visitantes: le explica a Google (y a quien llega por primera vez) que
 // es el sitio y enlaza la ficha publica de cada juego (/juegos/:slug).
 export default function SeoIntro() {
-  const games = GAMES_CATALOG.filter((g) => g.status === "active");
+  const games = GAMES_CATALOG.filter((g) => g.status === "active" && !g.hidden);
   return (
     <section className="py-20 px-6 border-t border-white/5">
       <div className="max-w-4xl mx-auto">

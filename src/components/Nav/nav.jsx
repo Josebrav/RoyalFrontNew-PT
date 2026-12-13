@@ -1,6 +1,7 @@
 import logo from '../../assets/LogoOficial.PNG';
 import chips from '../../assets/chips.png';
 import AvatarImg from '../Avatar/avatarImg';
+import { CosmeticFrame, avatarSrcWith, useEquippedCosmetics } from '../../utils/cosmetics';
 import { useSelector, useDispatch } from "react-redux";
 import Login from "../Login/login";
 import RegistroForm from "../Register/register";
@@ -60,6 +61,8 @@ export default function Navbar() {
   const avatarSrc = currentUser?.id
     ? `${API_URL}/user/${currentUser.id}/avatar-image?v=${currentUser.lastSeen ? new Date(currentUser.lastSeen).getTime() : 0}`
     : "https://lh3.googleusercontent.com/aida-public/AB6AXuCpCcNDDLhupT0iOwy1efwVKGf6ATUKCy6U7q50kyjk86DZ0ESSWDYB3IrG_VbQ2nLajCDmLvXOct59w89ERq7kJydta4x2rtj18hF3ffoEPNHFxRiAJHXOp4-joRLAss2GIpXRWXEpfCcn17eLUjcdKtMQDo4p-lNCzppHIIyPmM_WXToorkNt3NbXKLAfPkWDm4ln0gxkOhUv8fxWHOTdBFnPxsnTABAi2RPFBg9hCCwRzQGJ6YIBJ6Bvk8_pA9vPVUZpUJk60PQ";
+  // Marco / avatar navideño puestos (ver utils/cosmetics). Con marco, el avatar pasa a cuadrado redondeado.
+  const equipped = useEquippedCosmetics(currentUser?.id);
 
   return (
     <header className="hud-nav sticky top-0 z-50 h-20 flex items-center">
@@ -146,16 +149,17 @@ export default function Navbar() {
           {currentUser?.id && (
             <div className="hud-chip-frame hidden sm:block max-w-[18rem]">
             <div className="hud-chip flex items-center gap-3 pl-2 pr-4 py-1 h-16">
+              <div className="relative w-12 h-12 flex-shrink-0">
               <button
                 type="button"
                 onClick={() => navigate('/royalstore')}
                 title={t("nav.cambiarAvatar")}
-                className="hud-avatar w-12 h-12 rounded-full overflow-hidden flex-shrink-0 bg-surface-container-lowest transition-transform hover:scale-105 focus:outline-none cursor-pointer p-0"
+                className={`hud-avatar w-12 h-12 ${equipped?.frame ? "rounded-[20%]" : "rounded-full"} overflow-hidden flex-shrink-0 bg-surface-container-lowest transition-transform hover:scale-105 focus:outline-none cursor-pointer p-0`}
               >
                 <AvatarImg
                   alt={t("nav.avatarAlt")}
                   className="w-full h-full object-cover object-top"
-                  src={avatarSrc}
+                  src={avatarSrcWith(equipped, avatarSrc)}
                   fallback={
                     <span className="w-full h-full royal-gold-gradient flex items-center justify-center text-surface-container-lowest font-bold text-sm">
                       {(currentUser?.nick || "RG").slice(0, 2).toUpperCase()}
@@ -163,6 +167,8 @@ export default function Navbar() {
                   }
                 />
               </button>
+              <CosmeticFrame equipped={equipped} />
+              </div>
               <button
                 type="button"
                 onClick={() => navigate(currentUser.nick ? `/perfil/${currentUser.nick}` : '/perfil')}

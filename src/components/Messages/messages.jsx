@@ -4,6 +4,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import axios from "axios";
 import API_URL from "../../api/rutaApi";
 import RankBadge from "../ui/RankBadge/rankBadge";
+import ChatBadges from "../CommemorativeBadges/chatBadges";
 import { useAuth } from "../../context/oauthContext";
 import { fetchConversations, fetchThread, sendMessage } from "../../redux/actions/index";
 
@@ -272,6 +273,7 @@ export default function Messages() {
                   <div className="flex items-center justify-between gap-2">
                     <span className="flex items-center gap-1.5 min-w-0">
                       <span className="text-white font-bold truncate">{c.partnerNick}</span>
+                      <ChatBadges badges={c.partnerBadges} />
                       {isAdminNick(c.partnerNick) && <AdminBadge />}
                     </span>
                     {c.unreadCount > 0 && (
@@ -309,6 +311,7 @@ export default function Messages() {
                   className="flex items-center gap-2 bg-transparent border-0 cursor-pointer text-left"
                 >
                   <span className="text-white font-bold">{activePartner.nick}</span>
+                  <ChatBadges badges={conversations.find((c) => c.partnerId === activePartner.id)?.partnerBadges} />
                   <RankBadge tier={activePartner.rank} size="sm" />
                   {isAdminNick(activePartner.nick) && <AdminBadge />}
                 </button>

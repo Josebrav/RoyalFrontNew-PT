@@ -1,6 +1,6 @@
 // Royal Slots: el lobby (/game/royalslots) no tiene los juegos adentro. Al elegir una slot, el
 // lobby (Unity) le pide a la pagina que muestre el build propio de esa slot en el mismo marco, sin
-// salir de /game/royalslots (queda ?juego=<slug> para que al recargar vuelva a la misma slot).
+// salir de /game/royalslots (el link no cambia; al recargar se vuelve al lobby).
 // Los slugs tienen que coincidir con SlotHub.Open(...) en RoyalSlots/Assets/Scripts/Open*.cs.
 
 const withPlayer = (base) => (jugadorID) => `${base}?jugadorID=${jugadorID}`;

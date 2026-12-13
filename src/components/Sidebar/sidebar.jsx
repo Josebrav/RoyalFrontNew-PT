@@ -6,6 +6,7 @@ import { NavLink, useLocation } from "react-router-dom";
 import { fetchConversations } from "../../redux/actions/index";
 import { t } from "../../i18n/strings";
 import useMissions from "../../utils/useMissions";
+import useChristmasEvent, { christmasVisible } from "../../utils/useChristmasEvent";
 
 export default function Sidebar() {
   const dispatch = useDispatch();
@@ -13,6 +14,8 @@ export default function Sidebar() {
   const location = useLocation();
   // Misiones cumplidas sin cobrar: globito en "Misiones" (se vuelve a mirar al cambiar de página).
   const { data: missions } = useMissions(currentUser?.id, location.pathname);
+  // Evento de Navidad: se muestra mientras dure (o se puedan reclamar premios), con casillas/misiones por cobrar.
+  const { data: xmas } = useChristmasEvent(currentUser?.id, location.pathname);
 
   // Mods ven el panel de admin igual que los admins (todo excepto gestión de roles).
   const canAccessAdminPanel = currentUser?.role === "admin" || currentUser?.role === "mod";
@@ -42,6 +45,9 @@ export default function Sidebar() {
     { to: "/chips", icon: "paid", label: t("sidebar.comprarFichas"), color: "#4caf7d" },
     { to: "/chips?tab=history", icon: "receipt_long", label: t("sidebar.historial"), color: "#4f8fe0" },
     { to: "/misiones", icon: "flag", label: t("sidebar.misiones"), badge: missions?.claimable || 0, color: "#e6c364" },
+    ...(christmasVisible(xmas)
+      ? [{ to: "/navidad", icon: "ac_unit", label: "Navidad", badge: (xmas.claimableSteps?.length || 0) + (xmas.claimableMissions || 0), color: "#e11d48" }]
+      : []),
   ];
 
   const socialItems = [

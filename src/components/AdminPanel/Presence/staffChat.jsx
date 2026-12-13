@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import axios from "axios";
 import API_URL from "../../../api/rutaApi";
 import { tokenStore } from "../../../api/tokenStore";
+import ChatBadges from "../../CommemorativeBadges/chatBadges";
 import Avatar from "./avatar";
 
 const WS_URL = `${API_URL.replace(/^http/, "ws")}/staff-chat/ws`;
@@ -178,6 +179,7 @@ const StaffChat = () => {
               <div className={`flex flex-col min-w-0 max-w-[85%] ${mine ? "items-end" : "items-start"}`}>
               <div className="flex items-baseline gap-1.5 text-[0.6875rem] text-on-surface-variant px-1">
                 {!mine && <span className="font-bold text-on-surface">{m.nick}</span>}
+                {!mine && <ChatBadges badges={m.badges} size="w-4 h-4 self-center" />}
                 {!mine && m.role === "admin" && <span className="uppercase text-[0.5625rem] font-bold text-primary">admin</span>}
                 <span>{hhmm(m.createdAt)}</span>
               </div>
