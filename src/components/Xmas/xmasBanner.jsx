@@ -25,7 +25,7 @@ function Unit({ value, label }) {
 }
 
 // Banner del inicio con cuenta regresiva a Navidad y después a Año Nuevo (hora Argentina).
-// Fondo: xmas_banner_home / xmas_banner_mobile en public/assets/xmas; sin imagen, un degradé en CSS.
+// Fondo: xmas_banner_home / xmas_banner_mobile en el bucket S3 (utils/assetUrl.js); sin imagen, un degradé en CSS.
 export default function XmasBanner() {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {

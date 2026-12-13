@@ -149,12 +149,14 @@ export default function Navbar() {
           {currentUser?.id && (
             <div className="hud-chip-frame hidden sm:block max-w-[18rem]">
             <div className="hud-chip flex items-center gap-3 pl-2 pr-4 py-1 h-16">
-              <div className="relative w-12 h-12 flex-shrink-0">
+              {/* Con marco, avatar de 40px y 4px más adentro: el marco (1,39x) entra entero en el chip, cuyo
+                  clip-path (bordes y esquinas cortadas) recortaba el marco con el avatar de 48px. */}
+              <div className={`relative flex-shrink-0 ${equipped?.frame ? "w-10 h-10 ml-1" : "w-12 h-12"}`}>
               <button
                 type="button"
                 onClick={() => navigate('/royalstore')}
                 title={t("nav.cambiarAvatar")}
-                className={`hud-avatar w-12 h-12 ${equipped?.frame ? "rounded-[20%]" : "rounded-full"} overflow-hidden flex-shrink-0 bg-surface-container-lowest transition-transform hover:scale-105 focus:outline-none cursor-pointer p-0`}
+                className={`hud-avatar w-full h-full ${equipped?.frame ? "rounded-[20%]" : "rounded-full"} overflow-hidden flex-shrink-0 bg-surface-container-lowest transition-transform hover:scale-105 focus:outline-none cursor-pointer p-0`}
               >
                 <AvatarImg
                   alt={t("nav.avatarAlt")}

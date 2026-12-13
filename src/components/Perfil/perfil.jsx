@@ -15,6 +15,7 @@ import AvatarImg from "../Avatar/avatarImg";
 import FondosShop from "./fondosShop";
 import CosmeticsModal from "../Cosmetics/cosmeticsModal";
 import { CosmeticFrame, avatarSrcWith, useEquippedCosmetics } from "../../utils/cosmetics";
+import { resolveAssetUrl } from "../../utils/assetUrl";
 import { profileBackgroundImage, profileBackgroundTheme } from "../../data/profileBackgrounds";
 import {
   viewedUserProfile,
@@ -171,7 +172,7 @@ const Perfil = ({ isPublic = false }) => {
       ...swalThemeConfig,
       title: "Editar trofeo",
       html: `
-        <img id="tr-prev" src="${esc(trophy.imageUrl)}" alt="" style="width:120px;height:120px;object-fit:contain;margin:0 auto 12px;display:block;border-radius:12px;background:#0d0f1f" />
+        <img id="tr-prev" src="${esc(resolveAssetUrl(trophy.imageUrl))}" alt="" style="width:120px;height:120px;object-fit:contain;margin:0 auto 12px;display:block;border-radius:12px;background:#0d0f1f" />
         <label style="${label}">Imagen nueva (JPG, PNG o WEBP; opcional)</label>
         <input id="tr-img" type="file" accept="image/png,image/jpeg,image/webp" style="${field}" />
         <label style="${label}">Nombre</label>
@@ -1013,7 +1014,7 @@ const Perfil = ({ isPublic = false }) => {
                     </div>
                   )}
                   <img
-                    src={trophy.imageUrl}
+                    src={resolveAssetUrl(trophy.imageUrl)}
                     alt={trophy.title}
                     className="w-full aspect-square object-contain"
                     onError={(e) => {

@@ -9,7 +9,6 @@ import { useSelector } from "react-redux";
 // Para probarlo antes de fecha: entrar con ?navidad=1 (y ?navidad=0 para volver a lo normal).
 
 export const XMAS_SITE_KEY = "xmas.theme";
-export const XMAS_ASSETS = "/assets/xmas"; // mismas imágenes que la rama del evento (public/assets/xmas/<id>.png)
 const AR_OFFSET_MS = -3 * 60 * 60 * 1000;
 const PREVIEW_KEY = "rg_xmas_preview";
 const SNOW_KEY = "rg_xmas_snow";

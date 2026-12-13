@@ -45,8 +45,8 @@ const RoyalSlots = () => {
     <GameFrame
       src={src}
       title={slot ? `Royal Slots · ${slot.title}` : ROYAL_SLOTS_LOBBY.title}
-      nativeWidth={1920}
-      nativeHeight={1080}
+      nativeWidth={(slot || ROYAL_SLOTS_LOBBY).nativeWidth}
+      nativeHeight={(slot || ROYAL_SLOTS_LOBBY).nativeHeight}
       onBack={slot ? () => setSlug(null) : undefined}
       backLabel="Lobby"
     />

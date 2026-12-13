@@ -7,13 +7,13 @@ import { getUserByEmail } from "../../redux/actions";
 import { playCoinSound } from "../../utils/coinSound";
 import { swalThemeConfig } from "../../utils/formatters";
 import { RARITY, cosmeticImage } from "../../utils/cosmetics";
+import { xmasAssetUrl } from "../../utils/assetUrl";
 import { timeLeft } from "../../utils/useMissions";
 import useChristmasEvent, { claimChristmasMission, claimChristmasSteps, formatNumber } from "../../utils/useChristmasEvent";
 
 const RED = "#e11d48";
 const GREEN = "#16a34a";
 const GOLD = "#facc15";
-const XMAS = "/assets/xmas";
 
 const TIER = {
   easy: { label: "Fácil", color: "#22c55e" },
@@ -25,7 +25,7 @@ const TYPE_LABEL = { frame: "Marco", accessory: "Prenda del avatar", avatar: "Av
 
 const dateFmt = new Intl.DateTimeFormat("es-AR", { day: "numeric", month: "long" });
 
-/** Imagen de public/assets/xmas con un ícono de respaldo mientras el archivo no existe. */
+/** Imagen navideña (bucket S3) con un ícono de respaldo mientras el archivo no existe. */
 function XmasImg({ src, icon = "redeem", className = "", iconClass = "text-[28px]", color = GOLD }) {
   const [failed, setFailed] = useState(false);
   useEffect(() => setFailed(false), [src]);
@@ -44,7 +44,7 @@ const itemIcon = (type) => ({ frame: "crop_square", accessory: "checkroom", avat
 /** Premio principal de la casilla (el primer cosmético que no sea insignia, o las fichas). */
 function StepPrize({ step, size = "w-12 h-12" }) {
   const item = step.items.find((i) => i.type !== "badge") || step.items[0];
-  if (!item) return <XmasImg src={`${XMAS}/xmas_icon_chips.png`} icon="toll" className={`${size} object-contain`} />;
+  if (!item) return <XmasImg src={xmasAssetUrl("xmas_icon_chips")} icon="toll" className={`${size} object-contain`} />;
   return <XmasImg src={cosmeticImage(item.id)} icon={itemIcon(item.type)} className={`${size} object-contain`} color={RARITY[item.rarity]?.color} />;
 }
 
@@ -63,7 +63,7 @@ function MissionRow({ mission, onClaim, busy }) {
       }}
     >
       <span className="w-11 h-11 rounded-xl flex-shrink-0 inline-flex items-center justify-center" style={{ background: `${tier.color}33` }}>
-        <XmasImg src={`${XMAS}/xmas_icon_mission.png`} icon="ac_unit" className="w-9 h-9 object-contain" iconClass="text-[24px]" color={tier.color} />
+        <XmasImg src={xmasAssetUrl("xmas_icon_mission")} icon="ac_unit" className="w-9 h-9 object-contain" iconClass="text-[24px]" color={tier.color} />
       </span>
       <div className="min-w-0 flex-1">
         <p className="text-sm font-bold text-white leading-snug">
@@ -217,7 +217,8 @@ export default function ChristmasEvent() {
       <div className="px-4 md:px-margin-desktop max-w-5xl mx-auto">
         {/* Cabecera */}
         <header className="relative rounded-2xl overflow-hidden border mb-6" style={{ borderColor: `${GOLD}55`, background: `linear-gradient(135deg, ${RED}55, #0d0f1f 55%, ${GREEN}55)` }}>
-          <XmasImg src={`${XMAS}/xmas_banner_home.png`} icon="" className="absolute inset-0 w-full h-full object-cover opacity-60" />
+          <XmasImg src={xmasAssetUrl("xmas_banner_home")} icon="" className="absolute inset-0 w-full h-full object-cover opacity-60 hidden md:block" />
+          <XmasImg src={xmasAssetUrl("xmas_banner_mobile")} icon="" className="absolute inset-0 w-full h-full object-cover opacity-60 md:hidden" />
           <div className="relative p-5 md:p-8">
             <h1 className="text-3xl md:text-4xl font-black tracking-tight flex items-center gap-3">
               <span className="material-symbols-outlined text-[36px]" style={{ color: "#e0f2fe", fontVariationSettings: "'FILL' 1" }}>ac_unit</span>
@@ -260,7 +261,7 @@ export default function ChristmasEvent() {
             {/* Copos y progreso */}
             <section className="rounded-2xl border p-5 mb-6 flex flex-col md:flex-row md:items-center gap-4" style={{ borderColor: "#7dd3fc55", background: "linear-gradient(180deg, rgba(125,211,252,0.10), rgba(13,15,31,0.6))" }}>
               <div className="flex items-center gap-3">
-                <XmasImg src={`${XMAS}/xmas_icon_xp.png`} icon="ac_unit" className="w-14 h-14 object-contain" iconClass="text-[40px]" color="#7dd3fc" />
+                <XmasImg src={xmasAssetUrl("xmas_icon_xp")} icon="ac_unit" className="w-14 h-14 object-contain" iconClass="text-[40px]" color="#7dd3fc" />
                 <div>
                   <p className="text-[0.6875rem] uppercase font-bold tracking-widest text-on-surface-variant">Tus copos</p>
                   <p className="text-3xl font-black text-white tabular-nums">{formatNumber(data.points)}</p>
@@ -320,7 +321,7 @@ export default function ChristmasEvent() {
             {/* Calendario */}
             <section className="rounded-2xl border p-5" style={{ borderColor: `${GREEN}55`, background: `linear-gradient(180deg, ${GREEN}1f, rgba(13,15,31,0.6) 45%)` }}>
               <h2 className="text-xl font-bold text-white flex items-center gap-2 mb-4">
-                <XmasImg src={`${XMAS}/xmas_icon_calendar.png`} icon="calendar_month" className="w-7 h-7 object-contain" iconClass="text-[24px]" color={GREEN} />
+                <XmasImg src={xmasAssetUrl("xmas_icon_calendar")} icon="calendar_month" className="w-7 h-7 object-contain" iconClass="text-[24px]" color={GREEN} />
                 Calendario de Adviento Royal
               </h2>
               <div className="grid grid-cols-4 sm:grid-cols-6 gap-2 sm:gap-3">

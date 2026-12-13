@@ -1,14 +1,15 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import API_URL from "../api/rutaApi";
+import { xmasAssetUrl } from "./assetUrl";
 
 /**
  * Cosméticos (marcos, avatares 2D, insignias y prendas). El back decide quién tiene qué (modulo
- * cosmetics); acá solo se piden y se dibujan. Las imágenes son archivos de public/: los navideños en
- * public/assets/xmas/<id>.png. Las prendas (accesorios) NO se dibujan en la web: se desbloquean en el
+ * cosmetics); acá solo se piden y se dibujan. Las imágenes navideñas salen del bucket S3
+ * (VITE_ASSETS_URL, ver utils/assetUrl.js). Las prendas (accesorios) NO se dibujan en la web: se desbloquean en el
  * inventario del RoyalStore (Unity) y el avatar las luce cuando el jugador se las pone ahí.
  */
-export const cosmeticImage = (id) => (id ? `/assets/xmas/${id}.png` : null);
+export const cosmeticImage = (id) => xmasAssetUrl(id);
 
 /** Tamaño del marco respecto del avatar: el hueco de los PNG ocupa el 72% central (1 / 0,72 ≈ 1,39). */
 export const FRAME_SCALE = 1.39;

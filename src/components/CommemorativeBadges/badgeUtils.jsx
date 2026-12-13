@@ -1,6 +1,8 @@
 // Insignias conmemorativas (Primera Navidad, Fundador): son trofeos con badgeKey y número de serie
-// (ver back modules/trophies/badges). El arte va en public/assets/xmas/<archivo>.png; mientras no
+// (ver back modules/trophies/badges). El arte está en el bucket S3 (ver utils/assetUrl.js); mientras no
 // exista se dibuja un reemplazo en SVG para que nada quede roto.
+
+import { resolveAssetUrl } from "../../utils/assetUrl";
 
 const svg = (body) =>
   "data:image/svg+xml;utf8," +
@@ -37,7 +39,7 @@ export function formatBadgeDate(date) {
 export function BadgeImage({ badgeKey, src, alt = "", className = "" }) {
   return (
     <img
-      src={src || badgeFallback(badgeKey)}
+      src={resolveAssetUrl(src) || badgeFallback(badgeKey)}
       alt={alt}
       className={className}
       draggable={false}

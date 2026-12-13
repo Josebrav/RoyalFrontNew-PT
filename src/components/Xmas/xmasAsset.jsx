@@ -1,14 +1,14 @@
 import { useState } from "react";
-import { XMAS_ASSETS } from "../../utils/xmasTheme";
+import { xmasAssetUrl } from "../../utils/assetUrl";
 
-// Imagen del tema navideño servida desde public/assets/xmas/<id>.png (Cloudinary está deshabilitado).
+// Imagen del tema navideño servida desde el bucket S3 (VITE_ASSETS_URL, ver utils/assetUrl.js).
 // Mientras la imagen no exista, se muestra `fallback` (un dibujo en CSS), así nada queda roto.
 export default function XmasAsset({ id, alt = "", className = "", fallback = null, ...rest }) {
   const [failed, setFailed] = useState(false);
   if (failed) return fallback;
   return (
     <img
-      src={`${XMAS_ASSETS}/${id}.png`}
+      src={xmasAssetUrl(id)}
       alt={alt}
       className={className}
       onError={() => setFailed(true)}
