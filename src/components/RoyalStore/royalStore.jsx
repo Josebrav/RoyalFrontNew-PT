@@ -39,7 +39,13 @@ const RoyalStore = () => {
   // lleva el JWT de la sesion (?token=): el vestidor no lo usa y el servidor lo identifica por el
   // token de juego.
   const baseURL = isStaff && VESTIDOR_TEST_URL ? VESTIDOR_TEST_URL : VESTIDOR_URL;
-  const royalStoreURL = `${baseURL}?jugadorID=${jugadorID}&gameToken=${encodeURIComponent(gameToken.value)}`;
+  // En desarrollo (back en localhost) el vestidor tiene que hablar con ese back y no con producción:
+  // el token de juego y las prendas reclamadas son de la base local. El vestidor solo acepta
+  // producción o localhost en ?api=.
+  const apiParam = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?\/?$/.test(API_URL)
+    ? `&api=${encodeURIComponent(API_URL.replace(/\/$/, ""))}`
+    : "";
+  const royalStoreURL = `${baseURL}?jugadorID=${jugadorID}&gameToken=${encodeURIComponent(gameToken.value)}${apiParam}`;
 
   return (
     <Box
