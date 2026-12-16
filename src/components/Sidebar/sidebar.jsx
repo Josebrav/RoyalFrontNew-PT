@@ -70,6 +70,7 @@ export default function Sidebar() {
     ...(currentUser?.role === "admin" ? [{ to: "/admin/game-stats", icon: "query_stats", label: t("sidebar.estadisticasJuegos"), color: "#e6c364" }] : []),
     ...(currentUser?.role === "admin" ? [{ to: "/admin/rtp", icon: "tune", label: t("sidebar.rtp"), color: "#e05252" }] : []),
     ...(currentUser?.role === "admin" ? [{ to: "/admin/push", icon: "notifications_active", label: t("sidebar.push"), color: "#f5b942" }] : []),
+    ...(currentUser?.role === "admin" ? [{ to: "/admin/campanas", icon: "forward_to_inbox", label: t("sidebar.campanas"), color: "#22d3ee" }] : []),
     ...(currentUser?.role === "admin" ? [{ to: "/admin/promos", icon: "campaign", label: t("sidebar.promociones"), color: "#2dd4bf" }] : []),
     ...(currentUser?.role === "admin" ? [{ to: "/admin/ofertas", icon: "sell", label: t("sidebar.ofertas"), color: "#e6c364" }] : []),
     { to: "/admin/prizes", icon: "emoji_events", label: t("sidebar.premios"), color: "#a855f7" },

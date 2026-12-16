@@ -29,7 +29,6 @@ import useSeo from './utils/useSeo';
 import ProtectedRoute from './components/ProtectedRoute/ProtectedRoute';
 import RequireAuth from './components/ProtectedRoute/RequireAuth';
 import GameDetail from './components/Juegos/GameDetail/gameDetail';
-import GlobalChat from './components/GlobalChat/globalChat';
 import XmasTheme from './components/Xmas/xmasTheme';
 
 // Paginas que se descargan recien cuando alguien las abre (admin, juegos, compra, perfil...): la
@@ -85,6 +84,7 @@ const AdminPromos = lazy(() => import('./components/AdminPanel/Promos/promos'));
 const AdminStaffChips = lazy(() => import('./components/AdminPanel/StaffChips/staffChips'));
 const RtpAdmin = lazy(() => import('./components/AdminPanel/Rtp/rtpAdmin'));
 const PushAdmin = lazy(() => import('./components/AdminPanel/Push/pushAdmin'));
+const CampaignsAdmin = lazy(() => import('./components/AdminPanel/Campaigns/campaignsAdmin'));
 const AdminReports = lazy(() => import('./components/AdminPanel/Reports/reports'));
 const BingoBots = lazy(() => import('./components/AdminPanel/BingoBots/bingoBots'));
 const MinesBots = lazy(() => import('./components/AdminPanel/MinesBots/minesBots'));
@@ -307,6 +307,7 @@ function App() {
             <Route path="/admin/staff-chips" element={<ProtectedRoute><AdminStaffChips /></ProtectedRoute>} />
             <Route path="/admin/rtp" element={<ProtectedRoute><RtpAdmin /></ProtectedRoute>} />
             <Route path="/admin/push" element={<ProtectedRoute><PushAdmin /></ProtectedRoute>} />
+            <Route path="/admin/campanas" element={<ProtectedRoute><CampaignsAdmin /></ProtectedRoute>} />
             <Route path="/admin/denuncias" element={<ProtectedRoute><AdminReports /></ProtectedRoute>} />
             <Route path="/admin/prizes" element={<ProtectedRoute><AdminPrizes /></ProtectedRoute>} />
             <Route path="/admin/referrals" element={<ProtectedRoute><AdminReferrals /></ProtectedRoute>} />
@@ -382,7 +383,6 @@ function App() {
           </div>
         </div>
         <XmasTheme />
-        <GlobalChat />
         {SHOW_TUTORIALS.missions && <MissionsTour />}
         {SHOW_TUTORIALS.christmas && <ChristmasTour />}
         <RankUpNotice />
