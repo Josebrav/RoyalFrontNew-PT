@@ -9,6 +9,7 @@ import Footer from './components/footer/footer';
 import Home from './components/Home/home';
 import { AuthProvider } from './context/oauthContext';
 import MissionsTour from './components/Missions/missionsTour';
+import ChristmasTour from './components/ChristmasEvent/christmasTour';
 import { SHOW_TUTORIALS } from './config/tutorials';
 import RankUpNotice from './components/RankUpNotice/rankUpNotice';
 import CommemorativeBadgeNotice from './components/CommemorativeBadges/commemorativeBadgeNotice';
@@ -383,6 +384,7 @@ function App() {
         <XmasTheme />
         <GlobalChat />
         {SHOW_TUTORIALS.missions && <MissionsTour />}
+        {SHOW_TUTORIALS.christmas && <ChristmasTour />}
         <RankUpNotice />
         <CommemorativeBadgeNotice />
         <OfferBanner />
