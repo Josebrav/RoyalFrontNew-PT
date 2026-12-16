@@ -13,4 +13,6 @@ export const SHOW_TUTORIALS = {
   globalChat: false,
   // Tour por pasos de las misiones (src/components/Missions/missionsTour.jsx, montado en App.jsx).
   missions: false,
+  // Aviso del evento de Navidad (src/components/ChristmasEvent/christmasTour.jsx). Solo sale con el evento activo.
+  christmas: true,
 };

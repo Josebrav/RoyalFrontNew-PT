@@ -20,7 +20,7 @@ import { t } from "../../i18n/strings";
  */
 const TOUR_KEY = "missions:tour:v1";
 const TOUR_DELAY_MS = 2600;
-const SPOT_PAD = 8;
+export const SPOT_PAD = 8;
 const TIP_GAP = 16;
 const TIP_MARGIN = 12;
 
@@ -74,7 +74,7 @@ const markTourSeen = () => {
 const clamp = (value, min, max) => Math.min(Math.max(value, min), Math.max(min, max));
 
 /** Mediodía: busca el elemento del paso y devuelve su rectángulo en pantalla. */
-function useTargetRect(selector, enabled) {
+export function useTargetRect(selector, enabled) {
   const [rect, setRect] = useState(null);
 
   useEffect(() => {
@@ -136,7 +136,7 @@ function useTargetRect(selector, enabled) {
   return rect;
 }
 
-function useIsDesktop() {
+export function useIsDesktop() {
   const [desktop, setDesktop] = useState(() =>
     typeof window === "undefined" ? true : window.matchMedia("(min-width: 768px)").matches
   );
@@ -152,7 +152,7 @@ function useIsDesktop() {
 }
 
 /** Ubica el globo al costado del elemento resaltado, o centrado si no hay elemento. */
-function computePlacement(rect, tipW, tipH) {
+export function computePlacement(rect, tipW, tipH) {
   const vw = window.innerWidth;
   const vh = window.innerHeight;
 
@@ -211,7 +211,7 @@ function computePlacement(rect, tipW, tipH) {
   };
 }
 
-function arrowStyle(side, rect, position, tipW, tipH) {
+export function arrowStyle(side, rect, position, tipW, tipH) {
   const SIZE = 8;
   const base = { width: 0, height: 0, borderStyle: "solid", borderWidth: SIZE, borderColor: "transparent" };
 
