@@ -82,7 +82,7 @@ export default function CosmeticsModal({ open, onClose, userId, avatarSrc }) {
         <div className="flex justify-center mb-5">
           <div className="relative w-24 h-24">
             <div className="w-full h-full overflow-hidden bg-surface-container-lowest" style={{ borderRadius: "20%" }}>
-              {previewSrc && <img src={previewSrc} alt="" className="w-full h-full object-cover object-top" />}
+              {previewSrc && <img src={previewSrc} alt="" className="w-full h-full object-contain object-bottom" />}
             </div>
             <CosmeticFrame equipped={preview} />
           </div>

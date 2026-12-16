@@ -5,7 +5,7 @@ import seoBuild from './seo-build.js'
 // Únicas variables de entorno que llegan al navegador. Vercel agrega solo muchas VITE_VERCEL_*
 // (usuario de GitHub, mensaje del commit, URL de preview...) y Vite metía TODAS las VITE_* en la
 // página publicada. Ahora ninguna se expone sola: solo estas, una por una.
-const PUBLIC_ENV_VARS = ['VITE_API_URL', 'VITE_GOOGLE_CLIENT_ID', 'VITE_PAYPAL_CLIENT_ID', 'VITE_SITE_LOCALE', 'VITE_ASSETS_URL', 'VITE_ASSETS_VERSION']
+const PUBLIC_ENV_VARS = ['VITE_API_URL', 'VITE_GOOGLE_CLIENT_ID', 'VITE_PAYPAL_CLIENT_ID', 'VITE_SITE_LOCALE', 'VITE_ASSETS_URL', 'VITE_ASSETS_VERSION', 'VITE_VESTIDOR_TEST_URL']
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {

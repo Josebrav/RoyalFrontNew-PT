@@ -11,9 +11,30 @@ import { xmasAssetUrl } from "./assetUrl";
  */
 export const cosmeticImage = (id) => xmasAssetUrl(id);
 
-/** Tamaño del marco respecto del avatar: el hueco de los PNG ocupa el 72% central (1 / 0,72 ≈ 1,39). */
+/**
+ * Dónde cae el avatar dentro de cada marco. Cada PNG (512x512, hecho con IA) tiene el hueco con otro
+ * tamaño y en otra posición, así que se midió uno por uno: `side` es el lado del cuadrado (en px del PNG)
+ * que ocupa el avatar y (cx, cy) su centro. Ese cuadrado tapa todo el hueco y sus bordes quedan bajo la
+ * banda del marco, sin asomar por fuera. Si se reemplaza la imagen de un marco hay que volver a medirlo.
+ */
+const FRAME_PX = 512;
+const fit = (side, cx, cy) => {
+  const pct = (v) => `${(v / side) * 100}%`;
+  return { width: pct(FRAME_PX), height: pct(FRAME_PX), left: pct(side / 2 - cx), top: pct(side / 2 - cy) };
+};
+const FRAME_FIT = {
+  xmas_frame_candycane: fit(406, 256, 238),
+  xmas_frame_wreath: fit(377, 256, 226),
+  xmas_frame_lights: fit(382, 256, 235),
+  xmas_frame_snowflake: fit(388, 256, 248),
+  xmas_frame_gifts: fit(380, 257, 225),
+  xmas_frame_reindeer: fit(373, 275, 277),
+  xmas_frame_goldstar: fit(377, 256, 253),
+  xmas_frame_royal: fit(347, 256, 260),
+};
+/** Marco sin medir: hueco centrado del 72% (1 / 0,72 ≈ 1,39). */
 export const FRAME_SCALE = 1.39;
-const FRAME_INSET = `${(-(FRAME_SCALE - 1) / 2) * 100}%`; // ≈ -19,5% por lado
+const DEFAULT_FIT = fit(FRAME_PX / FRAME_SCALE, FRAME_PX / 2, FRAME_PX / 2);
 
 // ---- Lo que tiene puesto cada jugador, pedido en tandas (GET /cosmetics/equipped?ids=...) ----
 
@@ -97,7 +118,7 @@ function LayerImg({ src, style, fallback = null }) {
 
 /**
  * Marco encima del avatar. Va dentro de un contenedor `relative` del mismo tamaño que el avatar y SIN
- * overflow-hidden (el marco sobresale ~19,5% por lado). Si la imagen del marco todavía no existe se
+ * overflow-hidden (el marco sobresale hasta ~25% por lado). Si la imagen del marco todavía no existe se
  * ve un borde navideño provisorio.
  */
 export function CosmeticFrame({ equipped, radius = "20%" }) {
@@ -107,7 +128,13 @@ export function CosmeticFrame({ equipped, radius = "20%" }) {
       {equipped.frame && (
         <LayerImg
           src={cosmeticImage(equipped.frame)}
-          style={{ inset: FRAME_INSET, width: `${FRAME_SCALE * 100}%`, height: `${FRAME_SCALE * 100}%`, zIndex: 3 }}
+          style={{
+            ...(FRAME_FIT[equipped.frame] || DEFAULT_FIT),
+            // El preflight de Tailwind pone `img { max-width: 100% }`: achicaba el marco al ancho del avatar.
+            maxWidth: "none",
+            maxHeight: "none",
+            zIndex: 3,
+          }}
           fallback={
             <span
               className="absolute pointer-events-none"

@@ -618,7 +618,7 @@ body, .bg-background:not(input):not(select):not(textarea) { background-color: tr
 }
 
 /* ===================== Tema navideño =====================
-   Se activa con la clase theme-xmas en <html> (ver utils/xmasTheme.js): del 15 dic al 6 ene,
+   Se activa con la clase theme-xmas en <html> (ver utils/xmasTheme.js): del 16 dic al 6 ene,
    o forzado desde el Panel de Operaciones. Todo lo de acá se apaga solo al quitar la clase. */
 
 /* Nieve: canvas fijo que no bloquea clics; por debajo de la barra, el chat y los modales */

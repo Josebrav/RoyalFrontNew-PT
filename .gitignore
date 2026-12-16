@@ -26,3 +26,6 @@ dist-ssr
 *.sln
 *.sw?
 .vercel
+
+# Build local del vestidor de Unity (solo para probar en desarrollo)
+public/vestidor-local/

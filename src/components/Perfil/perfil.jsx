@@ -614,7 +614,10 @@ const Perfil = ({ isPublic = false }) => {
               <div
                 className="relative aspect-square w-full flex items-center justify-center bg-transparent overflow-visible"
               >
-                {(
+                {/* Con o sin marco el avatar se ve igual: entero, del tamaño de la caja y sobre el fondo del
+                    perfil. El marco solo se dibuja alrededor (antes, con marco, se recortaba con object-cover
+                    sobre un cuadrado oscuro: parecía un zoom y tapaba el fondo). */}
+                <div className="w-full h-full">
                   <AvatarImg
                     alt="Avatar de Usuario"
                     className="w-full h-full object-contain object-bottom"
@@ -625,7 +628,7 @@ const Perfil = ({ isPublic = false }) => {
                       </div>
                     }
                   />
-                )}
+                </div>
                 <CosmeticFrame equipped={equipped} />
                 {isOwnProfile && (
                   <button
