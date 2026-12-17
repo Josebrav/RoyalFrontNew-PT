@@ -50,7 +50,7 @@ const RegistroForm = ({ className, children }) => {
         return renderGoogleButton(() => googleBtnRef.current, (response) => googleCallbackRef.current(response));
     }, [isRegisterOpen]);
     const [isTermsChecked, setIsTermsChecked] = useState(false);
-    const [isMarketingChecked, setIsMarketingChecked] = useState(false);
+    const [isMarketingChecked, setIsMarketingChecked] = useState(true);
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
@@ -444,7 +444,7 @@ const RegistroForm = ({ className, children }) => {
                                         </a>
                                     </span>
                                 </label>
-                                {/* Opcional: sin tildar se registra igual, solo no recibe mails de ofertas */}
+                                {/* Viene tildada (2026-12-16); si la destilda se registra igual, solo no recibe mails de ofertas */}
                                 <label className="flex items-start gap-2.5 cursor-pointer group mt-2">
                                     <div className="relative flex items-center pt-0.5">
                                         <input
