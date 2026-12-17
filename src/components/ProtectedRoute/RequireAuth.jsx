@@ -1,7 +1,8 @@
 import { useEffect } from 'react';
 import { useSelector } from 'react-redux';
-import { Navigate } from 'react-router-dom';
+import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/oauthContext';
+import { rememberAfterAuth } from '../../utils/afterAuth';
 
 // Gates any route behind login (used for the games catalog/detail/play pages) — guests get
 // bounced to the lobby with the registration modal auto-opened, reusing the same
@@ -13,12 +14,15 @@ export default function RequireAuth({ children }) {
   // even for someone who's actually logged in. Waiting for that restore to finish is what stops
   // a real session from getting bounced to the lobby by a false "not logged in" read.
   const { loading: authLoading } = useAuth();
+  const location = useLocation();
 
   useEffect(() => {
     if (!authLoading && !currentUser?.id) {
+      // al registrarse o entrar, vuelve directo a este juego (no al inicio)
+      rememberAfterAuth(location.pathname + location.search);
       window.dispatchEvent(new Event('open-register-modal'));
     }
-  }, [authLoading, currentUser?.id]);
+  }, [authLoading, currentUser?.id, location.pathname, location.search]);
 
   if (authLoading) {
     return (

@@ -9,6 +9,7 @@ import { validateNick, validateEmail, validatePassword } from "./validate";
 import logo from "../../assets/LogoOficial.PNG";
 import { t } from "../../i18n/strings";
 import { renderGoogleButton } from "../../utils/googleSignIn";
+import { takeAfterAuth } from "../../utils/afterAuth";
 
 const RegistroForm = ({ className, children }) => {
     const navigate = useNavigate();
@@ -38,7 +39,7 @@ const RegistroForm = ({ className, children }) => {
             Swal.fire({ title: t("login.googleLoadingTitle"), allowOutsideClick: false, didOpen: () => Swal.showLoading() });
             const result = await auth.loginWithGoogle(response.credential);
             setIsRegisterOpen(false);
-            navigate("/");
+            navigate(takeAfterAuth() || "/");
             if (result?.firstChipsReceived) Swal.fire(t("login.firstChipsTitle"), t("login.firstChipsText"), "success");
             else Swal.close();
         } catch (error) {
@@ -187,7 +188,7 @@ const RegistroForm = ({ className, children }) => {
             }
 
             setIsRegisterOpen(false);
-            navigate('/');
+            navigate(takeAfterAuth() || "/");
         } catch (error) {
             // authService.signup rechaza con el body de error del backend
             // ({ statusCode, message, error }), no con el error de axios crudo.

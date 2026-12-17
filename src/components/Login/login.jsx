@@ -9,6 +9,7 @@ import API_URL from "../../api/rutaApi";
 import { swalThemeConfig } from "../../utils/formatters";
 import { t } from "../../i18n/strings";
 import { renderGoogleButton } from "../../utils/googleSignIn";
+import { takeAfterAuth } from "../../utils/afterAuth";
 
 /**
  * Traduce el error de un intento de login a un mensaje entendible.
@@ -77,7 +78,7 @@ export default function Login({ className, children }) {
             await auth.login(input.email.trim(), input.password);
 
             setIsLoginOpen(false); // Cierra el modal
-            navigate('/');
+            navigate(takeAfterAuth() || "/");
 
         } catch (error) {
             console.error("Error al iniciar sesión:", error);
@@ -100,7 +101,7 @@ export default function Login({ className, children }) {
             Swal.fire({ title: t("login.googleLoadingTitle"), allowOutsideClick: false, didOpen: () => Swal.showLoading() });
             const result = await auth.loginWithGoogle(response.credential);
             setIsLoginOpen(false);
-            navigate('/');
+            navigate(takeAfterAuth() || "/");
             if (result?.firstChipsReceived) {
                 Swal.fire(t("login.firstChipsTitle"), t("login.firstChipsText"), "success");
             } else {
