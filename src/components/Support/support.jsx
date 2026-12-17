@@ -339,6 +339,13 @@ export default function Support() {
                 })}
               </div>
 
+              {/* Ticket de retiro cerrado automáticamente: sin opción de respuesta. */}
+              {ticketDetail.locked ? (
+                <div className="flex items-center justify-center gap-2 p-4 border-t border-outline-variant/10 text-on-surface-variant text-xs">
+                  <span className="material-symbols-outlined text-[16px]">lock</span>
+                  Este ticket está cerrado y no admite respuestas.
+                </div>
+              ) : (
               <form onSubmit={handleReply} className="flex items-center gap-3 p-4 border-t border-outline-variant/10">
                 <input
                   type="text"
@@ -355,6 +362,7 @@ export default function Support() {
                   <span className="material-symbols-outlined text-[20px]">send</span>
                 </button>
               </form>
+              )}
             </>
           ) : (
             <div className="flex-1 flex items-center justify-center text-on-surface-variant text-sm p-6 text-center">

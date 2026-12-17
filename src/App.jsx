@@ -85,6 +85,7 @@ const AdminStaffChips = lazy(() => import('./components/AdminPanel/StaffChips/st
 const RtpAdmin = lazy(() => import('./components/AdminPanel/Rtp/rtpAdmin'));
 const PushAdmin = lazy(() => import('./components/AdminPanel/Push/pushAdmin'));
 const CampaignsAdmin = lazy(() => import('./components/AdminPanel/Campaigns/campaignsAdmin'));
+const AnalyticsAdmin = lazy(() => import('./components/AdminPanel/Analytics/analyticsAdmin'));
 const AdminReports = lazy(() => import('./components/AdminPanel/Reports/reports'));
 const BingoBots = lazy(() => import('./components/AdminPanel/BingoBots/bingoBots'));
 const MinesBots = lazy(() => import('./components/AdminPanel/MinesBots/minesBots'));
@@ -308,6 +309,7 @@ function App() {
             <Route path="/admin/rtp" element={<ProtectedRoute><RtpAdmin /></ProtectedRoute>} />
             <Route path="/admin/push" element={<ProtectedRoute><PushAdmin /></ProtectedRoute>} />
             <Route path="/admin/campanas" element={<ProtectedRoute><CampaignsAdmin /></ProtectedRoute>} />
+            <Route path="/admin/estadisticas" element={<ProtectedRoute><AnalyticsAdmin /></ProtectedRoute>} />
             <Route path="/admin/denuncias" element={<ProtectedRoute><AdminReports /></ProtectedRoute>} />
             <Route path="/admin/prizes" element={<ProtectedRoute><AdminPrizes /></ProtectedRoute>} />
             <Route path="/admin/referrals" element={<ProtectedRoute><AdminReferrals /></ProtectedRoute>} />

@@ -62,6 +62,7 @@ export default function Sidebar() {
   const adminItems = [
     { to: "/admin/dashboard", icon: "dashboard", label: t("sidebar.panelAdmin"), color: "#4f8fe0" },
     { to: "/admin/online", icon: "radar", label: t("sidebar.enLinea"), color: "#4caf7d" },
+    { to: "/admin/estadisticas", icon: "monitoring", label: t("sidebar.estadisticas"), color: "#f5d980" },
     { to: "/admin/users", icon: "manage_accounts", label: t("sidebar.usuarios"), color: "#a855f7" },
     { to: "/admin/tickets", icon: "support_agent", label: t("sidebar.tickets"), color: "#2dd4bf" },
     { to: "/admin/denuncias", icon: "flag", label: t("sidebar.denuncias"), badge: pendingReports, color: "#e05252" },
