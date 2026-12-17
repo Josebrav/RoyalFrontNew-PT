@@ -343,7 +343,7 @@ export default function Support() {
               {ticketDetail.locked ? (
                 <div className="flex items-center justify-center gap-2 p-4 border-t border-outline-variant/10 text-on-surface-variant text-xs">
                   <span className="material-symbols-outlined text-[16px]">lock</span>
-                  Este ticket está cerrado y no admite respuestas.
+                  Este ticket está fechado e não aceita respostas.
                 </div>
               ) : (
               <form onSubmit={handleReply} className="flex items-center gap-3 p-4 border-t border-outline-variant/10">
