@@ -46,7 +46,8 @@ export default function Snowfall() {
       const dt = last ? Math.min((time - last) / 1000, 0.05) : 0;
       last = time;
       ctx.clearRect(0, 0, width, height);
-      ctx.fillStyle = "#ffffff";
+      // En modo claro un copo blanco sobre fondo blanco no se ve: va celeste hielo con el centro blanco
+      const light = document.documentElement.classList.contains("theme-light");
       for (const f of flakes) {
         f.phase += dt * 0.9;
         f.y += f.speed * dt;
@@ -54,10 +55,17 @@ export default function Snowfall() {
         if (f.y - f.r > height) Object.assign(f, makeFlake(true));
         if (f.x < -10) f.x = width + 10;
         if (f.x > width + 10) f.x = -10;
-        ctx.globalAlpha = f.alpha;
+        ctx.globalAlpha = light ? Math.min(1, f.alpha + 0.2) : f.alpha;
+        ctx.fillStyle = light ? "#9fc3ea" : "#ffffff";
         ctx.beginPath();
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.arc(f.x, f.y, light ? f.r + 0.8 : f.r, 0, Math.PI * 2);
         ctx.fill();
+        if (light) {
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath();
+          ctx.arc(f.x - f.r * 0.2, f.y - f.r * 0.2, (f.r + 0.8) * 0.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
       ctx.globalAlpha = 1;
       frame = requestAnimationFrame(draw);

@@ -65,14 +65,14 @@ export default class ErrorBoundary extends Component {
 
     if (!this.state.gaveUp) {
       return (
-        <div style={screen}>
+        <div className="keep-dark" style={screen}>
           <span style={{ opacity: 0.6, fontSize: 14 }}>Cargando…</span>
         </div>
       );
     }
 
     return (
-      <div style={screen}>
+      <div className="keep-dark" style={screen}>
         <p style={{ fontSize: 16, maxWidth: 420, margin: 0 }}>No pudimos cargar la página. Probá recargar.</p>
         <button
           type="button"

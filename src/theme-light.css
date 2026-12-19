@@ -1,0 +1,275 @@
+/* GENERADO por scripts/gen-theme-light.cjs - no editar a mano.
+   Modo claro: los componentes escritos para fondo oscuro (text-white, bg-white/5, tarjetas con
+   fondo #0d0f1f...) se pasan a tarjeta blanca y tinta oscura. Lo que tiene fondo de color sólido
+   (botones dorados, degradados, imagenes) conserva sus colores. El panel de admin no se toca. */
+
+html.theme-light {
+  --lt-white: var(--site-ink);
+  --lt-white-soft: rgb(92 86 71);
+  --lt-bg-white: rgba(60, 45, 0, 0.045);
+  --lt-border-white: rgba(60, 45, 0, 0.12);
+  --lt-grad-text: linear-gradient(90deg, #a86f00, #c2417a 50%, #0369a1);
+  --lt-2dd4bf: #16796c;
+  --lt-4ade80: #14803b;
+  --lt-4caf7d: #337b56;
+  --lt-67e8f9: #027888;
+  --lt-6ee7b7: #127d52;
+  --lt-7dd3fc: #0075ad;
+  --lt-F5D980: #876907;
+  --lt-a7f3d0: #0e7c49;
+  --lt-bbf7d0: #0c7e34;
+  --lt-c4b5fd: #3601fe;
+  --lt-c9a84c: #846b25;
+  --lt-d6d0e8: #6952ad;
+  --lt-ddd6fe: #2d00ff;
+  --lt-e0a84f: #966517;
+  --lt-f0d9c4: #9d5e24;
+  --lt-f5d980: #876907;
+  --lt-f7cd4f: #8c6a03;
+  --lt-f9a8d4: #d20976;
+  --lt-facc15: #856a00;
+  --lt-fbcfe8: #d40d7e;
+  --lt-ffd84a: #856800;
+  --lt-ffe08f: #8f6700;
+  --lt-ffe3e8: #db0027;
+  --lt-green-300: #0d7c36;
+  --lt-green-400: #14803b;
+  --lt-amber-50: #856a00;
+  --lt-amber-100: #856a00;
+  --lt-amber-200: #856a00;
+  --lt-amber-300: #8a6900;
+  --lt-amber-400: #8f6700;
+  --lt-yellow-200: #7a6c00;
+  --lt-yellow-300: #7f6b00;
+  --lt-yellow-400: #856a00;
+  --lt-emerald-200: #0e7c49;
+  --lt-emerald-300: #127d52;
+  --lt-emerald-400: #187c57;
+  --lt-sky-200: #0175b2;
+  --lt-sky-300: #0075ad;
+  --lt-red-300: #de0202;
+  --lt-red-400: #e00606;
+  --lt-cyan-300: #027888;
+  --lt-cyan-400: #077788;
+  --lt-purple-300: #7c00ff;
+  --lt-purple-400: #7f00ff;
+  --lt-pink-300: #d20976;
+  --lt-violet-300: #3601fe;
+  --lt-zinc-200: #6e6e7d;
+  --lt-zinc-300: #6d6d79;
+  --lt-gray-300: #647081;
+  --lt-blue-300: #006ae0;
+  --lt-orange-300: #a85600;
+  --lt-teal-300: #0d7c6b;
+}
+html.theme-light :is(.force-dark, .keep-dark, .gold-gradient, .royal-gold-gradient, .game-card-overlay, .xmas-banner, .rg-nav, .swal2-popup, [class*="bg-gradient-"]:not(.bg-clip-text):not(:is(.bg-black\/85, .bg-white\/5, .bg-\[\#16130d\]\/80, .bg-\[\#8b5cf6\]\/25, .bg-\[\#06b6d4\]\/20, .bg-\[\#ec4899\]\/10, .bg-\[\#0a0b18\]\/80, .from-\[\#8b5cf6\]\/30, .to-\[\#3b82f6\]\/25, .from-\[\#06b6d4\]\/15, .to-\[\#0a0b18\]\/60, .bg-\[\#06b6d4\]\/15, .bg-\[\#0a0b18\]\/60, .from-\[\#8b5cf6\]\/18, .from-\[\#10b981\]\/12, .from-\[\#10b981\]\/25, .to-\[\#064e3b\]\/30, .from-\[\#3b82f6\]\/25, .to-\[\#1e3a8a\]\/30, .from-\[\#16a34a\]\/35, .via-\[\#15803d\]\/25, .to-\[\#065f46\]\/30, .from-\[\#ec4899\]\/30, .via-\[\#8b5cf6\]\/25, .to-\[\#06b6d4\]\/20, .from-\[\#e6c364\]\/40, .via-\[\#e6c364\]\/10, .to-\[\#e6c364\]\/30, .from-\[\#e6c364\]\/80, .to-\[\#e6c364\]\/60, .bg-\[\#e6c364\]\/15, .to-\[\#0c4a6e\]\/60, .bg-green-500\/10, .bg-amber-500\/10, .bg-gray-500\/10, .bg-amber-400\/10, .bg-white\/10, .bg-black\/70, .bg-amber-900\/85, .bg-black\/50, .bg-black\/45, .bg-black\/40, .bg-black\/75, .bg-\[\#8b5cf6\]\/20, .bg-\[\#8b5cf6\]\/40, .bg-\[\#06b6d4\]\/40, .bg-\[\#0a0b18\]\/85, .bg-\[\#8b5cf6\]\/15, .bg-\[\#8b5cf6\]\/30, .bg-black\/25, .from-black\/80, .via-black\/10, .bg-black\/60, .bg-white\/\[0\.03\], .via-black\/70, .bg-\[\#a855f7\]\/10, .bg-green-400\/10, .bg-\[\#4f8fe0\]\/10, .from-\[\#ec4899\]\/20, .via-\[\#8b5cf6\]\/15, .to-\[\#06b6d4\]\/15, .bg-black\/30, .bg-\[\#0A0A0F\]\/80, .bg-\[\#0A0A0F\]\/60, .bg-red-500\/10, .bg-yellow-500\/10, .bg-white\/15, .bg-white\/25, .bg-\[\#2b0a63\]\/90, .bg-white\/20, .via-black\/30, .to-black\/75, .bg-\[\#0a0b18\]\/70, .from-\[\#3a1d10\]\/80, .from-\[\#2a2010\]\/60, .from-\[\#2a2010\]\/70, .bg-white\/40, .bg-\[\#c9a84c\]\/15, .bg-\[\#e05252\]\/15, .bg-\[\#4f8fe0\]\/15, .bg-\[\#4caf7d\]\/15, .bg-\[\#a855f7\]\/15, .bg-\[\#2dd4bf\]\/15)), [class*="bg-[#"]:not(:is(.bg-black\/85, .bg-white\/5, .bg-\[\#16130d\]\/80, .bg-\[\#8b5cf6\]\/25, .bg-\[\#06b6d4\]\/20, .bg-\[\#ec4899\]\/10, .bg-\[\#0a0b18\]\/80, .from-\[\#8b5cf6\]\/30, .to-\[\#3b82f6\]\/25, .from-\[\#06b6d4\]\/15, .to-\[\#0a0b18\]\/60, .bg-\[\#06b6d4\]\/15, .bg-\[\#0a0b18\]\/60, .from-\[\#8b5cf6\]\/18, .from-\[\#10b981\]\/12, .from-\[\#10b981\]\/25, .to-\[\#064e3b\]\/30, .from-\[\#3b82f6\]\/25, .to-\[\#1e3a8a\]\/30, .from-\[\#16a34a\]\/35, .via-\[\#15803d\]\/25, .to-\[\#065f46\]\/30, .from-\[\#ec4899\]\/30, .via-\[\#8b5cf6\]\/25, .to-\[\#06b6d4\]\/20, .from-\[\#e6c364\]\/40, .via-\[\#e6c364\]\/10, .to-\[\#e6c364\]\/30, .from-\[\#e6c364\]\/80, .to-\[\#e6c364\]\/60, .bg-\[\#e6c364\]\/15, .to-\[\#0c4a6e\]\/60, .bg-green-500\/10, .bg-amber-500\/10, .bg-gray-500\/10, .bg-amber-400\/10, .bg-white\/10, .bg-black\/70, .bg-amber-900\/85, .bg-black\/50, .bg-black\/45, .bg-black\/40, .bg-black\/75, .bg-\[\#8b5cf6\]\/20, .bg-\[\#8b5cf6\]\/40, .bg-\[\#06b6d4\]\/40, .bg-\[\#0a0b18\]\/85, .bg-\[\#8b5cf6\]\/15, .bg-\[\#8b5cf6\]\/30, .bg-black\/25, .from-black\/80, .via-black\/10, .bg-black\/60, .bg-white\/\[0\.03\], .via-black\/70, .bg-\[\#a855f7\]\/10, .bg-green-400\/10, .bg-\[\#4f8fe0\]\/10, .from-\[\#ec4899\]\/20, .via-\[\#8b5cf6\]\/15, .to-\[\#06b6d4\]\/15, .bg-black\/30, .bg-\[\#0A0A0F\]\/80, .bg-\[\#0A0A0F\]\/60, .bg-red-500\/10, .bg-yellow-500\/10, .bg-white\/15, .bg-white\/25, .bg-\[\#2b0a63\]\/90, .bg-white\/20, .via-black\/30, .to-black\/75, .bg-\[\#0a0b18\]\/70, .from-\[\#3a1d10\]\/80, .from-\[\#2a2010\]\/60, .from-\[\#2a2010\]\/70, .bg-white\/40, .bg-\[\#c9a84c\]\/15, .bg-\[\#e05252\]\/15, .bg-\[\#4f8fe0\]\/15, .bg-\[\#4caf7d\]\/15, .bg-\[\#a855f7\]\/15, .bg-\[\#2dd4bf\]\/15)), [class*="bg-black/"].absolute, [class*="bg-black/"].fixed, [class*="bg-black/"][class*="inset-"], [class*="bg-gradient-"].absolute[class*="from-black"], [class*="bg-gradient-"].absolute[class*="from-[#0"], [style*="background"]:not([style*="rgba("]), [class*="bg-primary"]:not([class*="bg-primary/"]), [class*="bg-error"]:not([class*="bg-error/"]), .bg-red-500, .bg-red-600, .bg-red-700, .bg-red-800, .bg-red-900, .bg-green-500, .bg-green-600, .bg-green-700, .bg-green-800, .bg-green-900, .bg-emerald-500, .bg-emerald-600, .bg-emerald-700, .bg-emerald-800, .bg-emerald-900, .bg-blue-500, .bg-blue-600, .bg-blue-700, .bg-blue-800, .bg-blue-900, .bg-sky-500, .bg-sky-600, .bg-sky-700, .bg-sky-800, .bg-sky-900, .bg-cyan-500, .bg-cyan-600, .bg-cyan-700, .bg-cyan-800, .bg-cyan-900, .bg-teal-500, .bg-teal-600, .bg-teal-700, .bg-teal-800, .bg-teal-900, .bg-purple-500, .bg-purple-600, .bg-purple-700, .bg-purple-800, .bg-purple-900, .bg-violet-500, .bg-violet-600, .bg-violet-700, .bg-violet-800, .bg-violet-900, .bg-fuchsia-500, .bg-fuchsia-600, .bg-fuchsia-700, .bg-fuchsia-800, .bg-fuchsia-900, .bg-pink-500, .bg-pink-600, .bg-pink-700, .bg-pink-800, .bg-pink-900, .bg-rose-500, .bg-rose-600, .bg-rose-700, .bg-rose-800, .bg-rose-900, .bg-amber-500, .bg-amber-600, .bg-amber-700, .bg-amber-800, .bg-amber-900, .bg-yellow-500, .bg-yellow-600, .bg-yellow-700, .bg-yellow-800, .bg-yellow-900, .bg-orange-500, .bg-orange-600, .bg-orange-700, .bg-orange-800, .bg-orange-900, .bg-indigo-500, .bg-indigo-600, .bg-indigo-700, .bg-indigo-800, .bg-indigo-900, .bg-lime-500, .bg-lime-600, .bg-lime-700, .bg-lime-800, .bg-lime-900):not(:is([class*="bg-[#1a1a1a]"], [class*="to-[#1a1a1a]"], [class*="via-[#1a1a1a]"], [class*="bg-[#1A1A1A]"], [class*="to-[#1A1A1A]"], [class*="via-[#1A1A1A]"], [style*="rgb(26, 26, 26)"], [class*="bg-[#1a1a26]"], [class*="to-[#1a1a26]"], [class*="via-[#1a1a26]"], [class*="bg-[#1A1A26]"], [class*="to-[#1A1A26]"], [class*="via-[#1A1A26]"], [style*="rgb(26, 26, 38)"], [class*="bg-[#0a0a0f]"], [class*="to-[#0a0a0f]"], [class*="via-[#0a0a0f]"], [class*="bg-[#0A0A0F]"], [class*="to-[#0A0A0F]"], [class*="via-[#0A0A0F]"], [style*="rgb(10, 10, 15)"], [class*="bg-[#24124f]"], [class*="to-[#24124f]"], [class*="via-[#24124f]"], [class*="bg-[#24124F]"], [class*="to-[#24124F]"], [class*="via-[#24124F]"], [style*="rgb(36, 18, 79)"], [class*="bg-[#130b33]"], [class*="to-[#130b33]"], [class*="via-[#130b33]"], [class*="bg-[#130B33]"], [class*="to-[#130B33]"], [class*="via-[#130B33]"], [style*="rgb(19, 11, 51)"], [class*="bg-[#0a0820]"], [class*="to-[#0a0820]"], [class*="via-[#0a0820]"], [class*="bg-[#0A0820]"], [class*="to-[#0A0820]"], [class*="via-[#0A0820]"], [style*="rgb(10, 8, 32)"], [class*="bg-[#1a1206]"], [class*="to-[#1a1206]"], [class*="via-[#1a1206]"], [class*="bg-[#1A1206]"], [class*="to-[#1A1206]"], [class*="via-[#1A1206]"], [style*="rgb(26, 18, 6)"], [class*="bg-[#200020]"], [class*="to-[#200020]"], [class*="via-[#200020]"], [class*="bg-[#200020]"], [class*="to-[#200020]"], [class*="via-[#200020]"], [style*="rgb(32, 0, 32)"], [class*="bg-[#000000]"], [class*="to-[#000000]"], [class*="via-[#000000]"], [class*="bg-[#000000]"], [class*="to-[#000000]"], [class*="via-[#000000]"], [style*="rgb(0, 0, 0)"], [class*="bg-[#2c2a29]"], [class*="to-[#2c2a29]"], [class*="via-[#2c2a29]"], [class*="bg-[#2C2A29]"], [class*="to-[#2C2A29]"], [class*="via-[#2C2A29]"], [style*="rgb(44, 42, 41)"], [class*="bg-[#1f1f1f]"], [class*="to-[#1f1f1f]"], [class*="via-[#1f1f1f]"], [class*="bg-[#1F1F1F]"], [class*="to-[#1F1F1F]"], [class*="via-[#1F1F1F]"], [style*="rgb(31, 31, 31)"], [class*="bg-[#1e293b]"], [class*="to-[#1e293b]"], [class*="via-[#1e293b]"], [class*="bg-[#1E293B]"], [class*="to-[#1E293B]"], [class*="via-[#1E293B]"], [style*="rgb(30, 41, 59)"], [class*="bg-[#0b051d]"], [class*="to-[#0b051d]"], [class*="via-[#0b051d]"], [class*="bg-[#0B051D]"], [class*="to-[#0B051D]"], [class*="via-[#0B051D]"], [style*="rgb(11, 5, 29)"], [class*="bg-[#16130d]"], [class*="to-[#16130d]"], [class*="via-[#16130d]"], [class*="bg-[#16130D]"], [class*="to-[#16130D]"], [class*="via-[#16130D]"], [style*="rgb(22, 19, 13)"], [class*="bg-[#0d0f1f]"], [class*="to-[#0d0f1f]"], [class*="via-[#0d0f1f]"], [class*="bg-[#0D0F1F]"], [class*="to-[#0D0F1F]"], [class*="via-[#0D0F1F]"], [style*="rgb(13, 15, 31)"], [class*="bg-[#0a0b18]"], [class*="to-[#0a0b18]"], [class*="via-[#0a0b18]"], [class*="bg-[#0A0B18]"], [class*="to-[#0A0B18]"], [class*="via-[#0A0B18]"], [style*="rgb(10, 11, 24)"], [class*="bg-[#04232a]"], [class*="to-[#04232a]"], [class*="via-[#04232a]"], [class*="bg-[#04232A]"], [class*="to-[#04232A]"], [class*="via-[#04232A]"], [style*="rgb(4, 35, 42)"], [class*="bg-[#1d1a2b]"], [class*="to-[#1d1a2b]"], [class*="via-[#1d1a2b]"], [class*="bg-[#1D1A2B]"], [class*="to-[#1D1A2B]"], [class*="via-[#1D1A2B]"], [style*="rgb(29, 26, 43)"], [class*="bg-[#0d0c14]"], [class*="to-[#0d0c14]"], [class*="via-[#0d0c14]"], [class*="bg-[#0D0C14]"], [class*="to-[#0D0C14]"], [class*="via-[#0D0C14]"], [style*="rgb(13, 12, 20)"], [class*="bg-[#1e1b4b]"], [class*="to-[#1e1b4b]"], [class*="via-[#1e1b4b]"], [class*="bg-[#1E1B4B]"], [class*="to-[#1E1B4B]"], [class*="via-[#1E1B4B]"], [style*="rgb(30, 27, 75)"], [class*="bg-[#151735]"], [class*="to-[#151735]"], [class*="via-[#151735]"], [class*="bg-[#151735]"], [class*="to-[#151735]"], [class*="via-[#151735]"], [style*="rgb(21, 23, 53)"], [class*="bg-[#12121a]"], [class*="to-[#12121a]"], [class*="via-[#12121a]"], [class*="bg-[#12121A]"], [class*="to-[#12121A]"], [class*="via-[#12121A]"], [style*="rgb(18, 18, 26)"], [class*="bg-[#1b1430]"], [class*="to-[#1b1430]"], [class*="via-[#1b1430]"], [class*="bg-[#1B1430]"], [class*="to-[#1B1430]"], [class*="via-[#1B1430]"], [style*="rgb(27, 20, 48)"], [class*="bg-[#1a0f1f]"], [class*="to-[#1a0f1f]"], [class*="via-[#1a0f1f]"], [class*="bg-[#1A0F1F]"], [class*="to-[#1A0F1F]"], [class*="via-[#1A0F1F]"], [style*="rgb(26, 15, 31)"], [class*="bg-[#1a1406]"], [class*="to-[#1a1406]"], [class*="via-[#1a1406]"], [class*="bg-[#1A1406]"], [class*="to-[#1A1406]"], [class*="via-[#1A1406]"], [style*="rgb(26, 20, 6)"], [class*="bg-[#13152a]"], [class*="to-[#13152a]"], [class*="via-[#13152a]"], [class*="bg-[#13152A]"], [class*="to-[#13152A]"], [class*="via-[#13152A]"], [style*="rgb(19, 21, 42)"], [class*="bg-[#0f2a2a]"], [class*="to-[#0f2a2a]"], [class*="via-[#0f2a2a]"], [class*="bg-[#0F2A2A]"], [class*="to-[#0F2A2A]"], [class*="via-[#0F2A2A]"], [style*="rgb(15, 42, 42)"], [class*="bg-[#1d1a26]"], [class*="to-[#1d1a26]"], [class*="via-[#1d1a26]"], [class*="bg-[#1D1A26]"], [class*="to-[#1D1A26]"], [class*="via-[#1D1A26]"], [style*="rgb(29, 26, 38)"], [class*="bg-[#131019]"], [class*="to-[#131019]"], [class*="via-[#131019]"], [class*="bg-[#131019]"], [class*="to-[#131019]"], [class*="via-[#131019]"], [style*="rgb(19, 16, 25)"], [class*="bg-[#0b0a10]"], [class*="to-[#0b0a10]"], [class*="via-[#0b0a10]"], [class*="bg-[#0B0A10]"], [class*="to-[#0B0A10]"], [class*="via-[#0B0A10]"], [style*="rgb(11, 10, 16)"], [class*="bg-[#0c2233]"], [class*="to-[#0c2233]"], [class*="via-[#0c2233]"], [class*="bg-[#0C2233]"], [class*="to-[#0C2233]"], [class*="via-[#0C2233]"], [style*="rgb(12, 34, 51)"], [class*="bg-[#2b0a63]"], [class*="to-[#2b0a63]"], [class*="via-[#2b0a63]"], [class*="bg-[#2B0A63]"], [class*="to-[#2B0A63]"], [class*="via-[#2B0A63]"], [style*="rgb(43, 10, 99)"], [class*="bg-[#4a1d00]"], [class*="to-[#4a1d00]"], [class*="via-[#4a1d00]"], [class*="bg-[#4A1D00]"], [class*="to-[#4A1D00]"], [class*="via-[#4A1D00]"], [style*="rgb(74, 29, 0)"], [class*="bg-[#1a0647]"], [class*="to-[#1a0647]"], [class*="via-[#1a0647]"], [class*="bg-[#1A0647]"], [class*="to-[#1A0647]"], [class*="via-[#1A0647]"], [style*="rgb(26, 6, 71)"], [class*="bg-[#1b1840]"], [class*="to-[#1b1840]"], [class*="via-[#1b1840]"], [class*="bg-[#1B1840]"], [class*="to-[#1B1840]"], [class*="via-[#1B1840]"], [style*="rgb(27, 24, 64)"], [class*="bg-[#2a1233]"], [class*="to-[#2a1233]"], [class*="via-[#2a1233]"], [class*="bg-[#2A1233]"], [class*="to-[#2A1233]"], [class*="via-[#2A1233]"], [style*="rgb(42, 18, 51)"], [class*="bg-[#2a2010]"], [class*="to-[#2a2010]"], [class*="via-[#2a2010]"], [class*="bg-[#2A2010]"], [class*="to-[#2A2010]"], [class*="via-[#2A2010]"], [style*="rgb(42, 32, 16)"], [class*="bg-[#0f2a24]"], [class*="to-[#0f2a24]"], [class*="via-[#0f2a24]"], [class*="bg-[#0F2A24]"], [class*="to-[#0F2A24]"], [class*="via-[#0F2A24]"], [style*="rgb(15, 42, 36)"], [class*="bg-[#3a1d10]"], [class*="to-[#3a1d10]"], [class*="via-[#3a1d10]"], [class*="bg-[#3A1D10]"], [class*="to-[#3A1D10]"], [class*="via-[#3A1D10]"], [style*="rgb(58, 29, 16)"], [class*="bg-[#1a1426]"], [class*="to-[#1a1426]"], [class*="via-[#1a1426]"], [class*="bg-[#1A1426]"], [class*="to-[#1A1426]"], [class*="via-[#1A1426]"], [style*="rgb(26, 20, 38)"], [class*="bg-[#2a2a36]"], [class*="to-[#2a2a36]"], [class*="via-[#2a2a36]"], [class*="bg-[#2A2A36]"], [class*="to-[#2A2A36]"], [class*="via-[#2A2A36]"], [style*="rgb(42, 42, 54)"], [class*="bg-[#2e2e2e]"], [class*="to-[#2e2e2e]"], [class*="via-[#2e2e2e]"], [class*="bg-[#2E2E2E]"], [class*="to-[#2E2E2E]"], [class*="via-[#2E2E2E]"], [style*="rgb(46, 46, 46)"], [class*="bg-[#1a1a1f]"], [class*="to-[#1a1a1f]"], [class*="via-[#1a1a1f]"], [class*="bg-[#1A1A1F]"], [class*="to-[#1A1A1F]"], [class*="via-[#1A1A1F]"], [style*="rgb(26, 26, 31)"], [class*="bg-[#0b0b10]"], [class*="to-[#0b0b10]"], [class*="via-[#0b0b10]"], [class*="bg-[#0B0B10]"], [class*="to-[#0B0B10]"], [class*="via-[#0B0B10]"], [style*="rgb(11, 11, 16)"], .glass-card, [class*="bg-black/"]:not(.absolute):not(.fixed), [class*="bg-[#0A0A0F]/"], [class*="bg-[#0a0b18]/"])) {
+  --lt-white: initial;
+  --lt-white-soft: initial;
+  --lt-bg-white: initial;
+  --lt-border-white: initial;
+  --lt-grad-text: initial;
+  --lt-2dd4bf: initial;
+  --lt-4ade80: initial;
+  --lt-4caf7d: initial;
+  --lt-67e8f9: initial;
+  --lt-6ee7b7: initial;
+  --lt-7dd3fc: initial;
+  --lt-F5D980: initial;
+  --lt-a7f3d0: initial;
+  --lt-bbf7d0: initial;
+  --lt-c4b5fd: initial;
+  --lt-c9a84c: initial;
+  --lt-d6d0e8: initial;
+  --lt-ddd6fe: initial;
+  --lt-e0a84f: initial;
+  --lt-f0d9c4: initial;
+  --lt-f5d980: initial;
+  --lt-f7cd4f: initial;
+  --lt-f9a8d4: initial;
+  --lt-facc15: initial;
+  --lt-fbcfe8: initial;
+  --lt-ffd84a: initial;
+  --lt-ffe08f: initial;
+  --lt-ffe3e8: initial;
+  --lt-green-300: initial;
+  --lt-green-400: initial;
+  --lt-amber-50: initial;
+  --lt-amber-100: initial;
+  --lt-amber-200: initial;
+  --lt-amber-300: initial;
+  --lt-amber-400: initial;
+  --lt-yellow-200: initial;
+  --lt-yellow-300: initial;
+  --lt-yellow-400: initial;
+  --lt-emerald-200: initial;
+  --lt-emerald-300: initial;
+  --lt-emerald-400: initial;
+  --lt-sky-200: initial;
+  --lt-sky-300: initial;
+  --lt-red-300: initial;
+  --lt-red-400: initial;
+  --lt-cyan-300: initial;
+  --lt-cyan-400: initial;
+  --lt-purple-300: initial;
+  --lt-purple-400: initial;
+  --lt-pink-300: initial;
+  --lt-violet-300: initial;
+  --lt-zinc-200: initial;
+  --lt-zinc-300: initial;
+  --lt-gray-300: initial;
+  --lt-blue-300: initial;
+  --lt-orange-300: initial;
+  --lt-teal-300: initial;
+}
+html.theme-light :is([class*="bg-[#1a1a1a]"], [class*="to-[#1a1a1a]"], [class*="via-[#1a1a1a]"], [class*="bg-[#1A1A1A]"], [class*="to-[#1A1A1A]"], [class*="via-[#1A1A1A]"], [style*="rgb(26, 26, 26)"], [class*="bg-[#1a1a26]"], [class*="to-[#1a1a26]"], [class*="via-[#1a1a26]"], [class*="bg-[#1A1A26]"], [class*="to-[#1A1A26]"], [class*="via-[#1A1A26]"], [style*="rgb(26, 26, 38)"], [class*="bg-[#0a0a0f]"], [class*="to-[#0a0a0f]"], [class*="via-[#0a0a0f]"], [class*="bg-[#0A0A0F]"], [class*="to-[#0A0A0F]"], [class*="via-[#0A0A0F]"], [style*="rgb(10, 10, 15)"], [class*="bg-[#24124f]"], [class*="to-[#24124f]"], [class*="via-[#24124f]"], [class*="bg-[#24124F]"], [class*="to-[#24124F]"], [class*="via-[#24124F]"], [style*="rgb(36, 18, 79)"], [class*="bg-[#130b33]"], [class*="to-[#130b33]"], [class*="via-[#130b33]"], [class*="bg-[#130B33]"], [class*="to-[#130B33]"], [class*="via-[#130B33]"], [style*="rgb(19, 11, 51)"], [class*="bg-[#0a0820]"], [class*="to-[#0a0820]"], [class*="via-[#0a0820]"], [class*="bg-[#0A0820]"], [class*="to-[#0A0820]"], [class*="via-[#0A0820]"], [style*="rgb(10, 8, 32)"], [class*="bg-[#1a1206]"], [class*="to-[#1a1206]"], [class*="via-[#1a1206]"], [class*="bg-[#1A1206]"], [class*="to-[#1A1206]"], [class*="via-[#1A1206]"], [style*="rgb(26, 18, 6)"], [class*="bg-[#200020]"], [class*="to-[#200020]"], [class*="via-[#200020]"], [class*="bg-[#200020]"], [class*="to-[#200020]"], [class*="via-[#200020]"], [style*="rgb(32, 0, 32)"], [class*="bg-[#000000]"], [class*="to-[#000000]"], [class*="via-[#000000]"], [class*="bg-[#000000]"], [class*="to-[#000000]"], [class*="via-[#000000]"], [style*="rgb(0, 0, 0)"], [class*="bg-[#2c2a29]"], [class*="to-[#2c2a29]"], [class*="via-[#2c2a29]"], [class*="bg-[#2C2A29]"], [class*="to-[#2C2A29]"], [class*="via-[#2C2A29]"], [style*="rgb(44, 42, 41)"], [class*="bg-[#1f1f1f]"], [class*="to-[#1f1f1f]"], [class*="via-[#1f1f1f]"], [class*="bg-[#1F1F1F]"], [class*="to-[#1F1F1F]"], [class*="via-[#1F1F1F]"], [style*="rgb(31, 31, 31)"], [class*="bg-[#1e293b]"], [class*="to-[#1e293b]"], [class*="via-[#1e293b]"], [class*="bg-[#1E293B]"], [class*="to-[#1E293B]"], [class*="via-[#1E293B]"], [style*="rgb(30, 41, 59)"], [class*="bg-[#0b051d]"], [class*="to-[#0b051d]"], [class*="via-[#0b051d]"], [class*="bg-[#0B051D]"], [class*="to-[#0B051D]"], [class*="via-[#0B051D]"], [style*="rgb(11, 5, 29)"], [class*="bg-[#16130d]"], [class*="to-[#16130d]"], [class*="via-[#16130d]"], [class*="bg-[#16130D]"], [class*="to-[#16130D]"], [class*="via-[#16130D]"], [style*="rgb(22, 19, 13)"], [class*="bg-[#0d0f1f]"], [class*="to-[#0d0f1f]"], [class*="via-[#0d0f1f]"], [class*="bg-[#0D0F1F]"], [class*="to-[#0D0F1F]"], [class*="via-[#0D0F1F]"], [style*="rgb(13, 15, 31)"], [class*="bg-[#0a0b18]"], [class*="to-[#0a0b18]"], [class*="via-[#0a0b18]"], [class*="bg-[#0A0B18]"], [class*="to-[#0A0B18]"], [class*="via-[#0A0B18]"], [style*="rgb(10, 11, 24)"], [class*="bg-[#04232a]"], [class*="to-[#04232a]"], [class*="via-[#04232a]"], [class*="bg-[#04232A]"], [class*="to-[#04232A]"], [class*="via-[#04232A]"], [style*="rgb(4, 35, 42)"], [class*="bg-[#1d1a2b]"], [class*="to-[#1d1a2b]"], [class*="via-[#1d1a2b]"], [class*="bg-[#1D1A2B]"], [class*="to-[#1D1A2B]"], [class*="via-[#1D1A2B]"], [style*="rgb(29, 26, 43)"], [class*="bg-[#0d0c14]"], [class*="to-[#0d0c14]"], [class*="via-[#0d0c14]"], [class*="bg-[#0D0C14]"], [class*="to-[#0D0C14]"], [class*="via-[#0D0C14]"], [style*="rgb(13, 12, 20)"], [class*="bg-[#1e1b4b]"], [class*="to-[#1e1b4b]"], [class*="via-[#1e1b4b]"], [class*="bg-[#1E1B4B]"], [class*="to-[#1E1B4B]"], [class*="via-[#1E1B4B]"], [style*="rgb(30, 27, 75)"], [class*="bg-[#151735]"], [class*="to-[#151735]"], [class*="via-[#151735]"], [class*="bg-[#151735]"], [class*="to-[#151735]"], [class*="via-[#151735]"], [style*="rgb(21, 23, 53)"], [class*="bg-[#12121a]"], [class*="to-[#12121a]"], [class*="via-[#12121a]"], [class*="bg-[#12121A]"], [class*="to-[#12121A]"], [class*="via-[#12121A]"], [style*="rgb(18, 18, 26)"], [class*="bg-[#1b1430]"], [class*="to-[#1b1430]"], [class*="via-[#1b1430]"], [class*="bg-[#1B1430]"], [class*="to-[#1B1430]"], [class*="via-[#1B1430]"], [style*="rgb(27, 20, 48)"], [class*="bg-[#1a0f1f]"], [class*="to-[#1a0f1f]"], [class*="via-[#1a0f1f]"], [class*="bg-[#1A0F1F]"], [class*="to-[#1A0F1F]"], [class*="via-[#1A0F1F]"], [style*="rgb(26, 15, 31)"], [class*="bg-[#1a1406]"], [class*="to-[#1a1406]"], [class*="via-[#1a1406]"], [class*="bg-[#1A1406]"], [class*="to-[#1A1406]"], [class*="via-[#1A1406]"], [style*="rgb(26, 20, 6)"], [class*="bg-[#13152a]"], [class*="to-[#13152a]"], [class*="via-[#13152a]"], [class*="bg-[#13152A]"], [class*="to-[#13152A]"], [class*="via-[#13152A]"], [style*="rgb(19, 21, 42)"], [class*="bg-[#0f2a2a]"], [class*="to-[#0f2a2a]"], [class*="via-[#0f2a2a]"], [class*="bg-[#0F2A2A]"], [class*="to-[#0F2A2A]"], [class*="via-[#0F2A2A]"], [style*="rgb(15, 42, 42)"], [class*="bg-[#1d1a26]"], [class*="to-[#1d1a26]"], [class*="via-[#1d1a26]"], [class*="bg-[#1D1A26]"], [class*="to-[#1D1A26]"], [class*="via-[#1D1A26]"], [style*="rgb(29, 26, 38)"], [class*="bg-[#131019]"], [class*="to-[#131019]"], [class*="via-[#131019]"], [class*="bg-[#131019]"], [class*="to-[#131019]"], [class*="via-[#131019]"], [style*="rgb(19, 16, 25)"], [class*="bg-[#0b0a10]"], [class*="to-[#0b0a10]"], [class*="via-[#0b0a10]"], [class*="bg-[#0B0A10]"], [class*="to-[#0B0A10]"], [class*="via-[#0B0A10]"], [style*="rgb(11, 10, 16)"], [class*="bg-[#0c2233]"], [class*="to-[#0c2233]"], [class*="via-[#0c2233]"], [class*="bg-[#0C2233]"], [class*="to-[#0C2233]"], [class*="via-[#0C2233]"], [style*="rgb(12, 34, 51)"], [class*="bg-[#2b0a63]"], [class*="to-[#2b0a63]"], [class*="via-[#2b0a63]"], [class*="bg-[#2B0A63]"], [class*="to-[#2B0A63]"], [class*="via-[#2B0A63]"], [style*="rgb(43, 10, 99)"], [class*="bg-[#4a1d00]"], [class*="to-[#4a1d00]"], [class*="via-[#4a1d00]"], [class*="bg-[#4A1D00]"], [class*="to-[#4A1D00]"], [class*="via-[#4A1D00]"], [style*="rgb(74, 29, 0)"], [class*="bg-[#1a0647]"], [class*="to-[#1a0647]"], [class*="via-[#1a0647]"], [class*="bg-[#1A0647]"], [class*="to-[#1A0647]"], [class*="via-[#1A0647]"], [style*="rgb(26, 6, 71)"], [class*="bg-[#1b1840]"], [class*="to-[#1b1840]"], [class*="via-[#1b1840]"], [class*="bg-[#1B1840]"], [class*="to-[#1B1840]"], [class*="via-[#1B1840]"], [style*="rgb(27, 24, 64)"], [class*="bg-[#2a1233]"], [class*="to-[#2a1233]"], [class*="via-[#2a1233]"], [class*="bg-[#2A1233]"], [class*="to-[#2A1233]"], [class*="via-[#2A1233]"], [style*="rgb(42, 18, 51)"], [class*="bg-[#2a2010]"], [class*="to-[#2a2010]"], [class*="via-[#2a2010]"], [class*="bg-[#2A2010]"], [class*="to-[#2A2010]"], [class*="via-[#2A2010]"], [style*="rgb(42, 32, 16)"], [class*="bg-[#0f2a24]"], [class*="to-[#0f2a24]"], [class*="via-[#0f2a24]"], [class*="bg-[#0F2A24]"], [class*="to-[#0F2A24]"], [class*="via-[#0F2A24]"], [style*="rgb(15, 42, 36)"], [class*="bg-[#3a1d10]"], [class*="to-[#3a1d10]"], [class*="via-[#3a1d10]"], [class*="bg-[#3A1D10]"], [class*="to-[#3A1D10]"], [class*="via-[#3A1D10]"], [style*="rgb(58, 29, 16)"], [class*="bg-[#1a1426]"], [class*="to-[#1a1426]"], [class*="via-[#1a1426]"], [class*="bg-[#1A1426]"], [class*="to-[#1A1426]"], [class*="via-[#1A1426]"], [style*="rgb(26, 20, 38)"], [class*="bg-[#2a2a36]"], [class*="to-[#2a2a36]"], [class*="via-[#2a2a36]"], [class*="bg-[#2A2A36]"], [class*="to-[#2A2A36]"], [class*="via-[#2A2A36]"], [style*="rgb(42, 42, 54)"], [class*="bg-[#2e2e2e]"], [class*="to-[#2e2e2e]"], [class*="via-[#2e2e2e]"], [class*="bg-[#2E2E2E]"], [class*="to-[#2E2E2E]"], [class*="via-[#2E2E2E]"], [style*="rgb(46, 46, 46)"], [class*="bg-[#1a1a1f]"], [class*="to-[#1a1a1f]"], [class*="via-[#1a1a1f]"], [class*="bg-[#1A1A1F]"], [class*="to-[#1A1A1F]"], [class*="via-[#1A1A1F]"], [style*="rgb(26, 26, 31)"], [class*="bg-[#0b0b10]"], [class*="to-[#0b0b10]"], [class*="via-[#0b0b10]"], [class*="bg-[#0B0B10]"], [class*="to-[#0B0B10]"], [class*="via-[#0B0B10]"], [style*="rgb(11, 11, 16)"], .glass-card, [class*="bg-black/"]:not(.absolute):not(.fixed), [class*="bg-[#0A0A0F]/"], [class*="bg-[#0a0b18]/"]):not(.force-dark):not(.force-dark *):not(.keep-dark):not(.keep-dark *) {
+  background: #ffffff !important;
+  border-top-color: #ece6d6 !important;
+  border-right-color: #ece6d6 !important;
+  border-bottom-color: #ece6d6 !important;
+  box-shadow: 0 6px 18px -12px rgba(120, 90, 0, 0.35) !important;
+  --lt-white: var(--site-ink);
+  --lt-white-soft: rgb(92 86 71);
+  --lt-bg-white: rgba(60, 45, 0, 0.045);
+  --lt-border-white: rgba(60, 45, 0, 0.12);
+  --lt-grad-text: linear-gradient(90deg, #a86f00, #c2417a 50%, #0369a1);
+  --lt-2dd4bf: #16796c;
+  --lt-4ade80: #14803b;
+  --lt-4caf7d: #337b56;
+  --lt-67e8f9: #027888;
+  --lt-6ee7b7: #127d52;
+  --lt-7dd3fc: #0075ad;
+  --lt-F5D980: #876907;
+  --lt-a7f3d0: #0e7c49;
+  --lt-bbf7d0: #0c7e34;
+  --lt-c4b5fd: #3601fe;
+  --lt-c9a84c: #846b25;
+  --lt-d6d0e8: #6952ad;
+  --lt-ddd6fe: #2d00ff;
+  --lt-e0a84f: #966517;
+  --lt-f0d9c4: #9d5e24;
+  --lt-f5d980: #876907;
+  --lt-f7cd4f: #8c6a03;
+  --lt-f9a8d4: #d20976;
+  --lt-facc15: #856a00;
+  --lt-fbcfe8: #d40d7e;
+  --lt-ffd84a: #856800;
+  --lt-ffe08f: #8f6700;
+  --lt-ffe3e8: #db0027;
+  --lt-green-300: #0d7c36;
+  --lt-green-400: #14803b;
+  --lt-amber-50: #856a00;
+  --lt-amber-100: #856a00;
+  --lt-amber-200: #856a00;
+  --lt-amber-300: #8a6900;
+  --lt-amber-400: #8f6700;
+  --lt-yellow-200: #7a6c00;
+  --lt-yellow-300: #7f6b00;
+  --lt-yellow-400: #856a00;
+  --lt-emerald-200: #0e7c49;
+  --lt-emerald-300: #127d52;
+  --lt-emerald-400: #187c57;
+  --lt-sky-200: #0175b2;
+  --lt-sky-300: #0075ad;
+  --lt-red-300: #de0202;
+  --lt-red-400: #e00606;
+  --lt-cyan-300: #027888;
+  --lt-cyan-400: #077788;
+  --lt-purple-300: #7c00ff;
+  --lt-purple-400: #7f00ff;
+  --lt-pink-300: #d20976;
+  --lt-violet-300: #3601fe;
+  --lt-zinc-200: #6e6e7d;
+  --lt-zinc-300: #6d6d79;
+  --lt-gray-300: #647081;
+  --lt-blue-300: #006ae0;
+  --lt-orange-300: #a85600;
+  --lt-teal-300: #0d7c6b;
+}
+
+html.theme-light :is([class*="bg-[#1a1a1a]"], [class*="to-[#1a1a1a]"], [class*="via-[#1a1a1a]"], [class*="bg-[#1A1A1A]"], [class*="to-[#1A1A1A]"], [class*="via-[#1A1A1A]"], [style*="rgb(26, 26, 26)"], [class*="bg-[#1a1a26]"], [class*="to-[#1a1a26]"], [class*="via-[#1a1a26]"], [class*="bg-[#1A1A26]"], [class*="to-[#1A1A26]"], [class*="via-[#1A1A26]"], [style*="rgb(26, 26, 38)"], [class*="bg-[#0a0a0f]"], [class*="to-[#0a0a0f]"], [class*="via-[#0a0a0f]"], [class*="bg-[#0A0A0F]"], [class*="to-[#0A0A0F]"], [class*="via-[#0A0A0F]"], [style*="rgb(10, 10, 15)"], [class*="bg-[#24124f]"], [class*="to-[#24124f]"], [class*="via-[#24124f]"], [class*="bg-[#24124F]"], [class*="to-[#24124F]"], [class*="via-[#24124F]"], [style*="rgb(36, 18, 79)"], [class*="bg-[#130b33]"], [class*="to-[#130b33]"], [class*="via-[#130b33]"], [class*="bg-[#130B33]"], [class*="to-[#130B33]"], [class*="via-[#130B33]"], [style*="rgb(19, 11, 51)"], [class*="bg-[#0a0820]"], [class*="to-[#0a0820]"], [class*="via-[#0a0820]"], [class*="bg-[#0A0820]"], [class*="to-[#0A0820]"], [class*="via-[#0A0820]"], [style*="rgb(10, 8, 32)"], [class*="bg-[#1a1206]"], [class*="to-[#1a1206]"], [class*="via-[#1a1206]"], [class*="bg-[#1A1206]"], [class*="to-[#1A1206]"], [class*="via-[#1A1206]"], [style*="rgb(26, 18, 6)"], [class*="bg-[#200020]"], [class*="to-[#200020]"], [class*="via-[#200020]"], [class*="bg-[#200020]"], [class*="to-[#200020]"], [class*="via-[#200020]"], [style*="rgb(32, 0, 32)"], [class*="bg-[#000000]"], [class*="to-[#000000]"], [class*="via-[#000000]"], [class*="bg-[#000000]"], [class*="to-[#000000]"], [class*="via-[#000000]"], [style*="rgb(0, 0, 0)"], [class*="bg-[#2c2a29]"], [class*="to-[#2c2a29]"], [class*="via-[#2c2a29]"], [class*="bg-[#2C2A29]"], [class*="to-[#2C2A29]"], [class*="via-[#2C2A29]"], [style*="rgb(44, 42, 41)"], [class*="bg-[#1f1f1f]"], [class*="to-[#1f1f1f]"], [class*="via-[#1f1f1f]"], [class*="bg-[#1F1F1F]"], [class*="to-[#1F1F1F]"], [class*="via-[#1F1F1F]"], [style*="rgb(31, 31, 31)"], [class*="bg-[#1e293b]"], [class*="to-[#1e293b]"], [class*="via-[#1e293b]"], [class*="bg-[#1E293B]"], [class*="to-[#1E293B]"], [class*="via-[#1E293B]"], [style*="rgb(30, 41, 59)"], [class*="bg-[#0b051d]"], [class*="to-[#0b051d]"], [class*="via-[#0b051d]"], [class*="bg-[#0B051D]"], [class*="to-[#0B051D]"], [class*="via-[#0B051D]"], [style*="rgb(11, 5, 29)"], [class*="bg-[#16130d]"], [class*="to-[#16130d]"], [class*="via-[#16130d]"], [class*="bg-[#16130D]"], [class*="to-[#16130D]"], [class*="via-[#16130D]"], [style*="rgb(22, 19, 13)"], [class*="bg-[#0d0f1f]"], [class*="to-[#0d0f1f]"], [class*="via-[#0d0f1f]"], [class*="bg-[#0D0F1F]"], [class*="to-[#0D0F1F]"], [class*="via-[#0D0F1F]"], [style*="rgb(13, 15, 31)"], [class*="bg-[#0a0b18]"], [class*="to-[#0a0b18]"], [class*="via-[#0a0b18]"], [class*="bg-[#0A0B18]"], [class*="to-[#0A0B18]"], [class*="via-[#0A0B18]"], [style*="rgb(10, 11, 24)"], [class*="bg-[#04232a]"], [class*="to-[#04232a]"], [class*="via-[#04232a]"], [class*="bg-[#04232A]"], [class*="to-[#04232A]"], [class*="via-[#04232A]"], [style*="rgb(4, 35, 42)"], [class*="bg-[#1d1a2b]"], [class*="to-[#1d1a2b]"], [class*="via-[#1d1a2b]"], [class*="bg-[#1D1A2B]"], [class*="to-[#1D1A2B]"], [class*="via-[#1D1A2B]"], [style*="rgb(29, 26, 43)"], [class*="bg-[#0d0c14]"], [class*="to-[#0d0c14]"], [class*="via-[#0d0c14]"], [class*="bg-[#0D0C14]"], [class*="to-[#0D0C14]"], [class*="via-[#0D0C14]"], [style*="rgb(13, 12, 20)"], [class*="bg-[#1e1b4b]"], [class*="to-[#1e1b4b]"], [class*="via-[#1e1b4b]"], [class*="bg-[#1E1B4B]"], [class*="to-[#1E1B4B]"], [class*="via-[#1E1B4B]"], [style*="rgb(30, 27, 75)"], [class*="bg-[#151735]"], [class*="to-[#151735]"], [class*="via-[#151735]"], [class*="bg-[#151735]"], [class*="to-[#151735]"], [class*="via-[#151735]"], [style*="rgb(21, 23, 53)"], [class*="bg-[#12121a]"], [class*="to-[#12121a]"], [class*="via-[#12121a]"], [class*="bg-[#12121A]"], [class*="to-[#12121A]"], [class*="via-[#12121A]"], [style*="rgb(18, 18, 26)"], [class*="bg-[#1b1430]"], [class*="to-[#1b1430]"], [class*="via-[#1b1430]"], [class*="bg-[#1B1430]"], [class*="to-[#1B1430]"], [class*="via-[#1B1430]"], [style*="rgb(27, 20, 48)"], [class*="bg-[#1a0f1f]"], [class*="to-[#1a0f1f]"], [class*="via-[#1a0f1f]"], [class*="bg-[#1A0F1F]"], [class*="to-[#1A0F1F]"], [class*="via-[#1A0F1F]"], [style*="rgb(26, 15, 31)"], [class*="bg-[#1a1406]"], [class*="to-[#1a1406]"], [class*="via-[#1a1406]"], [class*="bg-[#1A1406]"], [class*="to-[#1A1406]"], [class*="via-[#1A1406]"], [style*="rgb(26, 20, 6)"], [class*="bg-[#13152a]"], [class*="to-[#13152a]"], [class*="via-[#13152a]"], [class*="bg-[#13152A]"], [class*="to-[#13152A]"], [class*="via-[#13152A]"], [style*="rgb(19, 21, 42)"], [class*="bg-[#0f2a2a]"], [class*="to-[#0f2a2a]"], [class*="via-[#0f2a2a]"], [class*="bg-[#0F2A2A]"], [class*="to-[#0F2A2A]"], [class*="via-[#0F2A2A]"], [style*="rgb(15, 42, 42)"], [class*="bg-[#1d1a26]"], [class*="to-[#1d1a26]"], [class*="via-[#1d1a26]"], [class*="bg-[#1D1A26]"], [class*="to-[#1D1A26]"], [class*="via-[#1D1A26]"], [style*="rgb(29, 26, 38)"], [class*="bg-[#131019]"], [class*="to-[#131019]"], [class*="via-[#131019]"], [class*="bg-[#131019]"], [class*="to-[#131019]"], [class*="via-[#131019]"], [style*="rgb(19, 16, 25)"], [class*="bg-[#0b0a10]"], [class*="to-[#0b0a10]"], [class*="via-[#0b0a10]"], [class*="bg-[#0B0A10]"], [class*="to-[#0B0A10]"], [class*="via-[#0B0A10]"], [style*="rgb(11, 10, 16)"], [class*="bg-[#0c2233]"], [class*="to-[#0c2233]"], [class*="via-[#0c2233]"], [class*="bg-[#0C2233]"], [class*="to-[#0C2233]"], [class*="via-[#0C2233]"], [style*="rgb(12, 34, 51)"], [class*="bg-[#2b0a63]"], [class*="to-[#2b0a63]"], [class*="via-[#2b0a63]"], [class*="bg-[#2B0A63]"], [class*="to-[#2B0A63]"], [class*="via-[#2B0A63]"], [style*="rgb(43, 10, 99)"], [class*="bg-[#4a1d00]"], [class*="to-[#4a1d00]"], [class*="via-[#4a1d00]"], [class*="bg-[#4A1D00]"], [class*="to-[#4A1D00]"], [class*="via-[#4A1D00]"], [style*="rgb(74, 29, 0)"], [class*="bg-[#1a0647]"], [class*="to-[#1a0647]"], [class*="via-[#1a0647]"], [class*="bg-[#1A0647]"], [class*="to-[#1A0647]"], [class*="via-[#1A0647]"], [style*="rgb(26, 6, 71)"], [class*="bg-[#1b1840]"], [class*="to-[#1b1840]"], [class*="via-[#1b1840]"], [class*="bg-[#1B1840]"], [class*="to-[#1B1840]"], [class*="via-[#1B1840]"], [style*="rgb(27, 24, 64)"], [class*="bg-[#2a1233]"], [class*="to-[#2a1233]"], [class*="via-[#2a1233]"], [class*="bg-[#2A1233]"], [class*="to-[#2A1233]"], [class*="via-[#2A1233]"], [style*="rgb(42, 18, 51)"], [class*="bg-[#2a2010]"], [class*="to-[#2a2010]"], [class*="via-[#2a2010]"], [class*="bg-[#2A2010]"], [class*="to-[#2A2010]"], [class*="via-[#2A2010]"], [style*="rgb(42, 32, 16)"], [class*="bg-[#0f2a24]"], [class*="to-[#0f2a24]"], [class*="via-[#0f2a24]"], [class*="bg-[#0F2A24]"], [class*="to-[#0F2A24]"], [class*="via-[#0F2A24]"], [style*="rgb(15, 42, 36)"], [class*="bg-[#3a1d10]"], [class*="to-[#3a1d10]"], [class*="via-[#3a1d10]"], [class*="bg-[#3A1D10]"], [class*="to-[#3A1D10]"], [class*="via-[#3A1D10]"], [style*="rgb(58, 29, 16)"], [class*="bg-[#1a1426]"], [class*="to-[#1a1426]"], [class*="via-[#1a1426]"], [class*="bg-[#1A1426]"], [class*="to-[#1A1426]"], [class*="via-[#1A1426]"], [style*="rgb(26, 20, 38)"], [class*="bg-[#2a2a36]"], [class*="to-[#2a2a36]"], [class*="via-[#2a2a36]"], [class*="bg-[#2A2A36]"], [class*="to-[#2A2A36]"], [class*="via-[#2A2A36]"], [style*="rgb(42, 42, 54)"], [class*="bg-[#2e2e2e]"], [class*="to-[#2e2e2e]"], [class*="via-[#2e2e2e]"], [class*="bg-[#2E2E2E]"], [class*="to-[#2E2E2E]"], [class*="via-[#2E2E2E]"], [style*="rgb(46, 46, 46)"], [class*="bg-[#1a1a1f]"], [class*="to-[#1a1a1f]"], [class*="via-[#1a1a1f]"], [class*="bg-[#1A1A1F]"], [class*="to-[#1A1A1F]"], [class*="via-[#1A1A1F]"], [style*="rgb(26, 26, 31)"], [class*="bg-[#0b0b10]"], [class*="to-[#0b0b10]"], [class*="via-[#0b0b10]"], [class*="bg-[#0B0B10]"], [class*="to-[#0B0B10]"], [class*="via-[#0B0B10]"], [style*="rgb(11, 11, 16)"], .glass-card, [class*="bg-black/"]:not(.absolute):not(.fixed), [class*="bg-[#0A0A0F]/"], [class*="bg-[#0a0b18]/"]):not([class*="border-l-"]):not([style*="border-left"]):not(.force-dark):not(.force-dark *):not(.keep-dark):not(.keep-dark *) { border-left-color: #ece6d6 !important; }
+html.theme-light .text-white { color: var(--lt-white, #fff); }
+html.theme-light .text-white\/85 { color: var(--lt-white-soft, rgb(255 255 255 / 0.85)); }
+html.theme-light .text-white\/80 { color: var(--lt-white-soft, rgb(255 255 255 / 0.8)); }
+html.theme-light .text-white\/70 { color: var(--lt-white-soft, rgb(255 255 255 / 0.7)); }
+html.theme-light .text-white\/60 { color: var(--lt-white-soft, rgb(255 255 255 / 0.6)); }
+html.theme-light .text-white\/50 { color: var(--lt-white-soft, rgb(255 255 255 / 0.5)); }
+html.theme-light .bg-white\/5 { background-color: var(--lt-bg-white, rgb(255 255 255 / 0.05)); }
+html.theme-light .bg-white\/10 { background-color: var(--lt-bg-white, rgb(255 255 255 / 0.1)); }
+html.theme-light .bg-white\/\[0\.03\] { background-color: var(--lt-bg-white, rgb(255 255 255 / 0.03)); }
+html.theme-light .bg-white\/15 { background-color: var(--lt-bg-white, rgb(255 255 255 / 0.15)); }
+html.theme-light .bg-white\/25 { background-color: var(--lt-bg-white, rgb(255 255 255 / 0.25)); }
+html.theme-light .bg-white\/20 { background-color: var(--lt-bg-white, rgb(255 255 255 / 0.2)); }
+html.theme-light .bg-white\/40 { background-color: var(--lt-bg-white, rgb(255 255 255 / 0.4)); }
+html.theme-light .border-white\/10 { border-color: var(--lt-border-white, rgb(255 255 255 / 0.1)); }
+html.theme-light .border-white\/5 { border-color: var(--lt-border-white, rgb(255 255 255 / 0.05)); }
+html.theme-light .border-white\/20 { border-color: var(--lt-border-white, rgb(255 255 255 / 0.2)); }
+html.theme-light .border-white\/15 { border-color: var(--lt-border-white, rgb(255 255 255 / 0.15)); }
+html.theme-light .border-white\/80 { border-color: var(--lt-border-white, rgb(255 255 255 / 0.8)); }
+html.theme-light .border-white\/40 { border-color: var(--lt-border-white, rgb(255 255 255 / 0.4)); }
+html.theme-light .border-white\/30 { border-color: var(--lt-border-white, rgb(255 255 255 / 0.3)); }
+html.theme-light .border-white\/25 { border-color: var(--lt-border-white, rgb(255 255 255 / 0.25)); }
+html.theme-light .bg-clip-text.text-transparent.bg-gradient-to-r { background-image: var(--lt-grad-text, linear-gradient(to right, var(--tw-gradient-stops))); }
+html.theme-light .bg-clip-text.text-transparent.bg-gradient-to-l { background-image: var(--lt-grad-text, linear-gradient(to left, var(--tw-gradient-stops))); }
+html.theme-light .bg-clip-text.text-transparent.bg-gradient-to-t { background-image: var(--lt-grad-text, linear-gradient(to top, var(--tw-gradient-stops))); }
+html.theme-light .bg-clip-text.text-transparent.bg-gradient-to-b { background-image: var(--lt-grad-text, linear-gradient(to bottom, var(--tw-gradient-stops))); }
+html.theme-light .bg-clip-text.text-transparent.bg-gradient-to-tr { background-image: var(--lt-grad-text, linear-gradient(to top right, var(--tw-gradient-stops))); }
+html.theme-light .bg-clip-text.text-transparent.bg-gradient-to-tl { background-image: var(--lt-grad-text, linear-gradient(to top left, var(--tw-gradient-stops))); }
+html.theme-light .bg-clip-text.text-transparent.bg-gradient-to-br { background-image: var(--lt-grad-text, linear-gradient(to bottom right, var(--tw-gradient-stops))); }
+html.theme-light .bg-clip-text.text-transparent.bg-gradient-to-bl { background-image: var(--lt-grad-text, linear-gradient(to bottom left, var(--tw-gradient-stops))); }
+html.theme-light footer img.grayscale { filter: none !important; }
+html.theme-light .watermark-bg { color: rgba(168, 117, 0, 0.05); }
+
+html.theme-light .text-\[\#2dd4bf\] { color: var(--lt-2dd4bf, #2dd4bf); }
+html.theme-light .text-\[\#4ade80\] { color: var(--lt-4ade80, #4ade80); }
+html.theme-light .text-\[\#4caf7d\] { color: var(--lt-4caf7d, #4caf7d); }
+html.theme-light .text-\[\#67e8f9\] { color: var(--lt-67e8f9, #67e8f9); }
+html.theme-light .text-\[\#6ee7b7\] { color: var(--lt-6ee7b7, #6ee7b7); }
+html.theme-light .text-\[\#7dd3fc\] { color: var(--lt-7dd3fc, #7dd3fc); }
+html.theme-light .text-\[\#F5D980\] { color: var(--lt-F5D980, #f5d980); }
+html.theme-light .text-\[\#a7f3d0\] { color: var(--lt-a7f3d0, #a7f3d0); }
+html.theme-light .text-\[\#bbf7d0\] { color: var(--lt-bbf7d0, #bbf7d0); }
+html.theme-light .text-\[\#c4b5fd\] { color: var(--lt-c4b5fd, #c4b5fd); }
+html.theme-light .text-\[\#c9a84c\] { color: var(--lt-c9a84c, #c9a84c); }
+html.theme-light .text-\[\#d6d0e8\] { color: var(--lt-d6d0e8, #d6d0e8); }
+html.theme-light .text-\[\#ddd6fe\] { color: var(--lt-ddd6fe, #ddd6fe); }
+html.theme-light .text-\[\#e0a84f\] { color: var(--lt-e0a84f, #e0a84f); }
+html.theme-light .text-\[\#f0d9c4\] { color: var(--lt-f0d9c4, #f0d9c4); }
+html.theme-light .text-\[\#f5d980\] { color: var(--lt-f5d980, #f5d980); }
+html.theme-light .text-\[\#f7cd4f\] { color: var(--lt-f7cd4f, #f7cd4f); }
+html.theme-light .text-\[\#f9a8d4\] { color: var(--lt-f9a8d4, #f9a8d4); }
+html.theme-light .text-\[\#facc15\] { color: var(--lt-facc15, #facc15); }
+html.theme-light .text-\[\#fbcfe8\] { color: var(--lt-fbcfe8, #fbcfe8); }
+html.theme-light .text-\[\#ffd84a\] { color: var(--lt-ffd84a, #ffd84a); }
+html.theme-light .text-\[\#ffe08f\] { color: var(--lt-ffe08f, #ffe08f); }
+html.theme-light .text-\[\#ffe3e8\] { color: var(--lt-ffe3e8, #ffe3e8); }
+html.theme-light .text-green-300 { color: var(--lt-green-300, #86efac); }
+html.theme-light .text-green-400 { color: var(--lt-green-400, #4ade80); }
+html.theme-light .text-amber-50 { color: var(--lt-amber-50, #fffbeb); }
+html.theme-light .text-amber-100 { color: var(--lt-amber-100, #fef3c7); }
+html.theme-light .text-amber-200 { color: var(--lt-amber-200, #fde68a); }
+html.theme-light .text-amber-300 { color: var(--lt-amber-300, #fcd34d); }
+html.theme-light .text-amber-400 { color: var(--lt-amber-400, #fbbf24); }
+html.theme-light .text-yellow-200 { color: var(--lt-yellow-200, #fef08a); }
+html.theme-light .text-yellow-300 { color: var(--lt-yellow-300, #fde047); }
+html.theme-light .text-yellow-400 { color: var(--lt-yellow-400, #facc15); }
+html.theme-light .text-emerald-200 { color: var(--lt-emerald-200, #a7f3d0); }
+html.theme-light .text-emerald-300 { color: var(--lt-emerald-300, #6ee7b7); }
+html.theme-light .text-emerald-400 { color: var(--lt-emerald-400, #34d399); }
+html.theme-light .text-sky-200 { color: var(--lt-sky-200, #bae6fd); }
+html.theme-light .text-sky-300 { color: var(--lt-sky-300, #7dd3fc); }
+html.theme-light .text-red-300 { color: var(--lt-red-300, #fca5a5); }
+html.theme-light .text-red-400 { color: var(--lt-red-400, #f87171); }
+html.theme-light .text-cyan-300 { color: var(--lt-cyan-300, #67e8f9); }
+html.theme-light .text-cyan-400 { color: var(--lt-cyan-400, #22d3ee); }
+html.theme-light .text-purple-300 { color: var(--lt-purple-300, #d8b4fe); }
+html.theme-light .text-purple-400 { color: var(--lt-purple-400, #c084fc); }
+html.theme-light .text-pink-300 { color: var(--lt-pink-300, #f9a8d4); }
+html.theme-light .text-violet-300 { color: var(--lt-violet-300, #c4b5fd); }
+html.theme-light .text-zinc-200 { color: var(--lt-zinc-200, #e4e4e7); }
+html.theme-light .text-zinc-300 { color: var(--lt-zinc-300, #d4d4d8); }
+html.theme-light .text-gray-300 { color: var(--lt-gray-300, #d1d5db); }
+html.theme-light .text-blue-300 { color: var(--lt-blue-300, #93c5fd); }
+html.theme-light .text-orange-300 { color: var(--lt-orange-300, #fdba74); }
+html.theme-light .text-teal-300 { color: var(--lt-teal-300, #5eead4); }
+html.theme-light .text-emerald-300\/70 { color: var(--lt-emerald-300, rgb(110 231 183 / 0.7)); }
+html.theme-light .text-amber-200\/80 { color: var(--lt-amber-200, rgb(253 230 138 / 0.8)); }

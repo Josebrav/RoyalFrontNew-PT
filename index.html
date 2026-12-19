@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" class="dark">
+<html lang="es" class="theme-light">
   <head>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6569283873873097"
      crossorigin="anonymous"></script>
@@ -12,7 +12,22 @@
          antes que el shell de React, dejando una franja blanca arriba justo donde deberia estar
          el Nav — el mismo tipo de "invisible en cold load" ya visto en Home.jsx, pero por CSS en
          vez de por una animacion trabada. -->
-    <style>html, body { background: #303030; }</style>
+    <style>html, body { background: #f6f5f1; } html.theme-dark, html.theme-dark body { background: #303030; }</style>
+    <script>
+      // Tema guardado (ver src/utils/siteTheme.js): se aplica antes de pintar para que no parpadee.
+      // Primera vez con el diseño nuevo: si el navegador ya tenía datos del sitio es alguien que ya había
+      // entrado (venía usando el oscuro): sigue en oscuro y se le pregunta con un cartel (rg_theme_ask).
+      // Si no tenía nada es nuevo: queda en claro directamente.
+      try {
+        var rgTheme = localStorage.getItem("rg_theme");
+        if (!rgTheme) {
+          rgTheme = localStorage.length > 0 ? "dark" : "light";
+          if (rgTheme === "dark") localStorage.setItem("rg_theme_ask", "1");
+          localStorage.setItem("rg_theme", rgTheme);
+        }
+        if (rgTheme === "dark") document.documentElement.className = "theme-dark dark";
+      } catch (e) {}
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>

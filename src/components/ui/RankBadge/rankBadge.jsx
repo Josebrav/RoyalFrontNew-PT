@@ -15,7 +15,7 @@ export default function RankBadge({ tier, size = "md", className = "" }) {
 
   return (
     <div
-      className={`inline-flex items-center rounded-full bg-gradient-to-r border border-white/10 font-bold shadow-sm ${SIZE_CLASSES[size]} ${meta.className} ${className}`}
+      className={`rank-badge inline-flex items-center rounded-full bg-gradient-to-r border border-white/10 font-bold shadow-sm ${SIZE_CLASSES[size]} ${meta.className} ${className}`}
     >
       <span
         className={`material-symbols-outlined ${ICON_SIZE_CLASSES[size]}`}

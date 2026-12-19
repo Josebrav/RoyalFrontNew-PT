@@ -23,6 +23,17 @@ const STRINGS = {
     "xmas.snowOff": "Apagar la nieve",
     "nav.juegos": "Juegos",
     "nav.noticias": "Noticias",
+
+    "nav.soporte": "Soporte",
+
+    "nav.modoOscuro": "Modo oscuro",
+
+    "nav.modoClaro": "Modo claro",
+    "tema.titulo": "¡Estrenamos diseño!",
+    "tema.texto": "Ahora la página también tiene un modo claro, blanco y amarillo. ¿Querés probarlo o preferís quedarte con el oscuro de siempre?",
+    "tema.claro": "Probar el modo claro",
+    "tema.oscuro": "Quedarme en el oscuro",
+    "tema.nota": "Podés cambiarlo cuando quieras con el botón de la luna / el sol, arriba.",
     "nav.entrar": "Entrar",
     "nav.registrarse": "Registrarse",
     "nav.cambiarAvatar": "Cambiar avatar",
@@ -294,6 +305,17 @@ const STRINGS = {
     "xmas.snowOff": "Turn snow off",
     "nav.juegos": "Games",
     "nav.noticias": "News",
+
+    "nav.soporte": "Support",
+
+    "nav.modoOscuro": "Dark mode",
+
+    "nav.modoClaro": "Light mode",
+    "tema.titulo": "We have a new look!",
+    "tema.texto": "The site now also has a light mode, white and yellow. Want to try it, or would you rather keep the usual dark one?",
+    "tema.claro": "Try light mode",
+    "tema.oscuro": "Keep dark mode",
+    "tema.nota": "You can switch anytime with the moon / sun button at the top.",
     "nav.entrar": "Log In",
     "nav.registrarse": "Sign Up",
     "nav.cambiarAvatar": "Change avatar",
@@ -565,6 +587,17 @@ const STRINGS = {
     "xmas.snowOff": "Desligar a neve",
     "nav.juegos": "Jogos",
     "nav.noticias": "Notícias",
+
+    "nav.soporte": "Suporte",
+
+    "nav.modoOscuro": "Modo escuro",
+
+    "nav.modoClaro": "Modo claro",
+    "tema.titulo": "Estreamos visual novo!",
+    "tema.texto": "Agora o site também tem um modo claro, branco e amarelo. Quer experimentar ou prefere ficar com o escuro de sempre?",
+    "tema.claro": "Experimentar o modo claro",
+    "tema.oscuro": "Ficar no escuro",
+    "tema.nota": "Você pode mudar quando quiser no botão da lua / sol, lá em cima.",
     "nav.entrar": "Entrar",
     "nav.registrarse": "Cadastre-se",
     "nav.cambiarAvatar": "Trocar avatar",

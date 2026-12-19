@@ -670,7 +670,7 @@ const Perfil = ({ isPublic = false }) => {
             </div>
 
             {/* Identity + Bio */}
-            <div className="absolute inset-y-0 flex flex-col justify-center gap-1 sm:gap-2 text-left" style={{ left: "37%", right: "4%" }}>
+            <div className="keep-dark absolute inset-y-0 flex flex-col justify-center gap-1 sm:gap-2 text-left" style={{ left: "37%", right: "4%" }}>
               <div className="flex items-center gap-2 min-w-0">
                 <h1 className="font-headline-sm sm:font-headline-md text-headline-sm sm:text-headline-md text-white truncate">{capitalize(user.nick)}</h1>
                 {roleInsignia && (

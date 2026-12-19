@@ -1,3 +1,4 @@
+import ThemeChoice from "./components/ThemeChoice/themeChoice";
 import { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { createPortal } from 'react-dom';
 import { Container } from '@chakra-ui/react';
@@ -271,9 +272,9 @@ function App() {
 
   return (
     <Container
-      bg="#303030"
-      color="#e9e1d7"
-      className="bg-background text-on-background"
+      bg="transparent"
+      color="var(--site-ink)"
+      className="site-shell bg-background text-on-background"
       maxW="100%"
       w="100%"
       mt={0}
@@ -286,8 +287,9 @@ function App() {
         <div className="flex flex-col flex-1">
           <Nav />
           <Sidebar />
+          <ThemeChoice />
           <div
-            className={`transition-all duration-300 flex flex-col flex-1 ${
+            className={`transition-all duration-300 flex flex-col flex-1 ${location.pathname.startsWith('/admin') ? 'force-dark' : ''} ${
               currentUser?.id && !location.pathname.includes('/game') ? 'md:pl-16 lg:pl-56' : ''
             }`}
           >

@@ -1,0 +1,475 @@
+/* ===================== Temas del sitio: claro (por defecto) y oscuro =====================
+   Los colores de Tailwind (primary, surface, on-surface...) leen estas variables (ver
+   tailwind.config.js). <html> lleva theme-light o theme-dark (utils/siteTheme.js + index.html).
+   El panel de admin queda siempre oscuro (.force-dark en su contenedor, ver App.jsx). */
+
+:root,
+html.theme-light {
+  --c-primary: 168 117 0;
+  --c-primary-container: 212 160 23;
+  --c-secondary: 160 120 10;
+  --c-secondary-container: 255 233 160;
+  --c-tertiary: 168 120 0;
+  --c-background: 246 245 241;
+  --c-surface: 246 245 241;
+  --c-surface-container: 255 255 255;
+  --c-surface-container-low: 251 250 247;
+  --c-surface-container-high: 241 239 233;
+  --c-surface-container-highest: 233 230 222;
+  --c-surface-container-lowest: 255 255 255;
+  --c-surface-variant: 236 233 225;
+  --c-surface-bright: 255 255 255;
+  --c-surface-dim: 238 236 230;
+  --c-on-primary: 255 255 255;
+  --c-on-secondary: 59 47 0;
+  --c-on-tertiary: 255 255 255;
+  --c-on-background: 29 27 22;
+  --c-on-surface: 29 27 22;
+  --c-on-surface-variant: 92 86 71;
+  --c-outline: 140 132 115;
+  --c-outline-variant: 222 215 199;
+  --c-error: 186 26 26;
+  --c-error-container: 255 218 214;
+  --c-inverse-surface: 50 48 42;
+  --c-inverse-on-surface: 245 240 230;
+  --c-on-error: 255 255 255;
+  --c-on-error-container: 65 0 2;
+  --c-surface-tint: 168 117 0;
+  --site-ink: #1d1b16;
+}
+
+html.theme-dark,
+.force-dark,
+.keep-dark {
+  --c-primary: 230 195 100;
+  --c-primary-container: 201 168 76;
+  --c-secondary: 224 197 110;
+  --c-secondary-container: 100 81 0;
+  --c-tertiary: 228 196 106;
+  --c-background: 48 48 48;
+  --c-surface: 48 48 48;
+  --c-surface-container: 56 56 56;
+  --c-surface-container-low: 52 52 52;
+  --c-surface-container-high: 66 66 66;
+  --c-surface-container-highest: 77 77 77;
+  --c-surface-container-lowest: 38 38 38;
+  --c-surface-variant: 77 77 77;
+  --c-surface-bright: 84 84 84;
+  --c-surface-dim: 48 48 48;
+  --c-on-primary: 61 46 0;
+  --c-on-secondary: 59 47 0;
+  --c-on-tertiary: 61 47 0;
+  --c-on-background: 233 225 215;
+  --c-on-surface: 233 225 215;
+  --c-on-surface-variant: 208 197 178;
+  --c-outline: 153 144 126;
+  --c-outline-variant: 77 70 55;
+  --c-error: 255 180 171;
+  --c-error-container: 147 0 10;
+  --c-inverse-surface: 233 225 215;
+  --c-inverse-on-surface: 52 48 41;
+  --c-on-error: 105 0 5;
+  --c-on-error-container: 255 218 214;
+  --c-surface-tint: 230 195 100;
+  --site-ink: #e9e1d7;
+}
+.force-dark, .keep-dark { color: var(--site-ink); }
+
+/* ===================== Barra superior amarilla (los dos temas) ===================== */
+.rg-nav-wrap {
+  padding: 0 10px;
+  background: transparent;
+}
+.rg-nav {
+  border-radius: 18px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 38%),
+    linear-gradient(180deg, #ffe25a 0%, #ffd21f 55%, #f6b90c 100%);
+  border: 1px solid #e0a800;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -2px 0 rgba(176, 116, 0, 0.35),
+    0 8px 22px -10px rgba(120, 80, 0, 0.55);
+  color: #1a1400;
+}
+html.theme-dark .rg-nav {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -2px 0 rgba(176, 116, 0, 0.35),
+    0 10px 26px -10px rgba(0, 0, 0, 0.9);
+}
+.rg-nav-logo { filter: drop-shadow(0 2px 2px rgba(90, 55, 0, 0.35)); }
+.rg-nav-divider {
+  width: 2px;
+  height: 34px;
+  border-radius: 2px;
+  background: rgba(60, 40, 0, 0.28);
+}
+.rg-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 2px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #2b2100;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+.rg-nav-link-icon { font-size: 24px !important; }
+.rg-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 3px;
+  border-radius: 3px;
+  background: #1a1400;
+  transform: scaleX(0);
+  transition: transform 0.2s ease;
+}
+.rg-nav-link:hover { color: #000; }
+.rg-nav-link:hover::after { transform: scaleX(0.5); }
+.rg-nav-link.is-active { color: #000; font-weight: 800; }
+.rg-nav-link.is-active .rg-nav-link-icon { font-variation-settings: 'FILL' 0, 'wght' 600, 'GRAD' 0, 'opsz' 48; }
+.rg-nav-link.is-active::after { transform: scaleX(1); }
+
+/* Botones redondos de la barra (modo oscuro, nieve, salir) */
+.rg-nav-icon-btn,
+.rg-nav .xmas-snow-toggle {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 9999px;
+  border: 1px solid rgba(60, 40, 0, 0.25);
+  background: rgba(255, 255, 255, 0.45);
+  color: #2b2100;
+  clip-path: none;
+  filter: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s, color 0.2s;
+}
+.rg-nav-icon-btn:hover,
+.rg-nav .xmas-snow-toggle:hover { background: rgba(255, 255, 255, 0.8); transform: translateY(-1px); filter: none; }
+.rg-nav .xmas-snow-toggle .hud-btn-inner { background: none; clip-path: none; color: #2b2100; text-shadow: none; }
+.rg-nav .xmas-snow-toggle.is-on .hud-btn-inner { color: #0369a1; text-shadow: none; }
+.rg-nav-logout:hover { color: #b91c1c; }
+
+/* Recuadro del perfil: tarjeta blanca */
+.rg-nav .rg-chip-frame {
+  --cut: 0px;
+  padding: 0;
+  clip-path: none;
+  border-radius: 12px;
+  background: transparent;
+  filter: none;
+}
+.rg-nav .rg-chip {
+  clip-path: none;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(160, 110, 0, 0.35);
+  box-shadow: 0 2px 6px -2px rgba(120, 80, 0, 0.35);
+}
+.rg-nav .rg-chip-nick { color: #1a1400; }
+.rg-nav .rg-chip-chips { color: #8a5d00; }
+.rg-nav .hud-avatar { box-shadow: 0 0 0 2px #fff, 0 0 0 3px #e0a800; }
+html.theme-xmas .rg-nav .hud-chip-frame { background: transparent; filter: none; }
+
+/* Comprar fichas: boton oscuro con letras doradas */
+.rg-nav .rg-buy-chips {
+  --cut: 0px;
+  clip-path: none;
+  border-radius: 12px;
+  padding: 0;
+  background: #1a1400;
+  filter: drop-shadow(0 2px 4px rgba(90, 55, 0, 0.35));
+}
+.rg-nav .rg-buy-chips .hud-btn-inner {
+  clip-path: none;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #2e2400, #140f00);
+  color: #ffd84a;
+  text-shadow: none;
+}
+
+/* Entrar / Registrarse (sin sesion) */
+.rg-nav-login {
+  border-radius: 12px;
+  border: 2px solid #1a1400;
+  color: #1a1400;
+  background: rgba(255, 255, 255, 0.35);
+}
+.rg-nav-login:hover { background: rgba(255, 255, 255, 0.7); }
+.rg-nav-register {
+  border-radius: 12px;
+  background: #1a1400;
+  color: #ffd84a;
+}
+.rg-nav-register:hover { background: #000; }
+
+/* Guirnalda y gorrito dentro de la barra amarilla */
+.rg-nav .xmas-garland { bottom: -12px; }
+
+/* ===================== Modo claro: fondo blanco ===================== */
+/* (index.css ya pone la imagen difuminada de fondo; en claro se reemplaza por blanco) */
+html.theme-light { background: #f6f5f1 !important; color-scheme: light; }
+html.theme-light::before {
+  background:
+    radial-gradient(60% 40% at 10% 0%, rgba(255, 214, 40, 0.16), transparent 70%),
+    radial-gradient(50% 35% at 95% 10%, rgba(255, 190, 0, 0.10), transparent 70%),
+    #f6f5f1 !important;
+}
+html.theme-light .site-shell { color: var(--site-ink) !important; }
+
+/* ===================== Modo claro: barra lateral blanca ===================== */
+html.theme-light .hud-side {
+  background: #ffffff;
+  border-image: none;
+  border-right: 1px solid #ece6d6;
+  box-shadow: 4px 0 18px -12px rgba(120, 90, 0, 0.35);
+}
+html.theme-light .hud-side-label::after { background: linear-gradient(90deg, rgba(168, 117, 0, 0.35), transparent); }
+html.theme-light .hud-side-link.is-active,
+html.theme-light .hud-side-link:not(.is-active):hover { color: #1d1b16 !important; }
+
+/* Las reglas de modo claro para colores puestos a mano están en theme-light.css (generado por scripts/gen-theme-light.cjs). */
+
+/* Nieve: le gana al marco navideño de los botones viejos */
+html .rg-nav .hud-btn.xmas-snow-toggle,
+html.theme-xmas .rg-nav .hud-btn.xmas-snow-toggle { background: rgba(255, 255, 255, 0.45); filter: none; clip-path: none; }
+html.theme-xmas .rg-nav .hud-btn.xmas-snow-toggle:hover { background: rgba(255, 255, 255, 0.8); filter: none; }
+html.theme-xmas .rg-nav .hud-btn.rg-buy-chips { background: #1a1400; }
+
+/* La franja de arriba de la barra no deja ver el contenido que pasa por detrás */
+html.theme-light .rg-nav-wrap { background: linear-gradient(180deg, #f6f5f1 0 45%, rgba(246, 245, 241, 0) 100%); }
+html.theme-dark .rg-nav-wrap { background: linear-gradient(180deg, rgba(10, 10, 18, 0.92) 0 45%, rgba(10, 10, 18, 0) 100%); }
+
+/* Celular: barra compacta para que entren todos los botones */
+@media (max-width: 639px) {
+  .rg-nav-wrap { padding: 0 6px; }
+  .rg-nav { gap: 6px; padding-right: 8px; border-radius: 14px; }
+  .rg-nav-logo { height: 2.1rem !important; }
+  .rg-nav a:first-child { padding-left: 10px !important; }
+  .rg-nav-icon-btn,
+  .rg-nav .xmas-snow-toggle { width: 32px; height: 32px; }
+  .rg-nav-icon-btn .material-symbols-outlined { font-size: 18px !important; }
+  .rg-nav .rg-buy-chips { height: 32px; }
+  .rg-nav-login,
+  .rg-nav-register { padding: 7px 9px !important; font-size: 10px; letter-spacing: 0.06em; border-radius: 10px; }
+  .rg-nav-login { border-width: 1.5px; }
+}
+@media (max-width: 379px) {
+  .rg-nav .xmas-snow-toggle { display: none; }
+  .rg-nav-login, .rg-nav-register { padding: 7px 7px !important; }
+}
+
+/* Panel de admin: siempre oscuro, también el fondo de su área */
+html.theme-light .force-dark {
+  background: linear-gradient(180deg, #1b1b22, #14141a);
+  min-height: calc(100vh - 80px);
+}
+
+/* ===================== Modo oscuro: barra negra con detalles amarillos ===================== */
+html.theme-dark .rg-nav {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0) 42%),
+    linear-gradient(180deg, #1d1d22 0%, #0c0c0f 100%);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 10px 26px -10px rgba(0, 0, 0, 0.95);
+  color: #f2f2f2;
+}
+html.theme-dark .rg-nav-logo { filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6)); }
+html.theme-dark .rg-nav-divider { background: #ffd21f; opacity: 0.85; }
+html.theme-dark .rg-nav-link { color: #ececec; }
+html.theme-dark .rg-nav-link::after { background: #ffd21f; }
+html.theme-dark .rg-nav-link:hover { color: #fff; }
+html.theme-dark .rg-nav-link.is-active { color: #ffd21f; }
+html.theme-dark .rg-nav-icon-btn,
+html.theme-dark .rg-nav .hud-btn.xmas-snow-toggle {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #ececec;
+}
+html.theme-dark .rg-nav-icon-btn:hover,
+html.theme-dark .rg-nav .hud-btn.xmas-snow-toggle:hover { background: rgba(255, 255, 255, 0.16); }
+html.theme-dark .rg-nav .xmas-snow-toggle .hud-btn-inner { color: #ececec; }
+html.theme-dark .rg-nav .xmas-snow-toggle.is-on .hud-btn-inner { color: #7dd3fc; }
+html.theme-dark .rg-nav-logout:hover { color: #fb7185; }
+html.theme-dark .rg-nav .rg-chip {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 210, 31, 0.35);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+html.theme-dark .rg-nav .rg-chip-nick { color: #f2f2f2; }
+html.theme-dark .rg-nav .rg-chip-chips { color: #ffd21f; }
+html.theme-dark .rg-nav .hud-avatar { box-shadow: 0 0 0 2px #0c0c0f, 0 0 0 3px #ffd21f; }
+html.theme-dark .rg-nav .rg-buy-chips,
+html.theme-dark.theme-xmas .rg-nav .hud-btn.rg-buy-chips { background: #ffd21f; }
+html.theme-dark .rg-nav .rg-buy-chips .hud-btn-inner { background: linear-gradient(180deg, #ffe25a, #f6b90c); color: #1a1400; }
+html.theme-dark .rg-nav-login { border-color: #ffd21f; color: #ffd21f; background: transparent; }
+html.theme-dark .rg-nav-login:hover { background: rgba(255, 210, 31, 0.12); }
+html.theme-dark .rg-nav-register { background: #ffd21f; color: #1a1400; }
+html.theme-dark .rg-nav-register:hover { background: #ffe25a; }
+
+/* Etiquetas sobre imagen con fondo negro translúcido (ej. "Próximamente"): texto claro */
+html.theme-light [class*="bg-black/"].absolute:is(.text-on-surface-variant, .text-on-surface),
+html.theme-light [class*="bg-black/"].absolute :is(.text-on-surface-variant, .text-on-surface) { color: rgb(233 225 215); }
+
+/* ===================== Modo claro: barra lateral con más contraste ===================== */
+html.theme-light .hud-side {
+  background: linear-gradient(180deg, #fff7d9 0%, #fdefc2 100%);
+  border-right: 1px solid #ecd58a;
+  box-shadow: 4px 0 18px -12px rgba(140, 100, 0, 0.45);
+  overflow-x: hidden;
+}
+html.theme-light .hud-side-label { color: #8a6400 !important; opacity: 1; }
+html.theme-light .hud-side-label::after { background: linear-gradient(90deg, rgba(160, 110, 0, 0.45), transparent); }
+html.theme-light .hud-side-link {
+  color: #2b2100 !important;
+  font-weight: 600;
+}
+html.theme-light .hud-side-link > span:not(.hud-side-icon) { overflow: hidden; text-overflow: ellipsis; }
+html.theme-light .hud-side-icon {
+  background: var(--c, #a78bfa);
+  box-shadow: 0 2px 6px -2px color-mix(in srgb, var(--c, #a78bfa) 80%, transparent);
+}
+html.theme-light .hud-side-icon > .material-symbols-outlined { color: #fff !important; }
+html.theme-light .hud-side-link:not(.is-active):hover {
+  background: rgba(255, 255, 255, 0.6);
+  color: #000 !important;
+}
+html.theme-light .hud-side-link.is-active {
+  background: #ffffff;
+  box-shadow: 0 2px 10px -4px rgba(140, 100, 0, 0.45), inset 0 0 0 1px color-mix(in srgb, var(--c, #a78bfa) 55%, transparent);
+  color: #000 !important;
+}
+html.theme-light .hud-side-link.is-active .hud-side-icon,
+html.theme-light .hud-side-link:hover .hud-side-icon { box-shadow: 0 0 0 2px #fff, 0 0 10px color-mix(in srgb, var(--c, #a78bfa) 70%, transparent); }
+html.theme-light .hud-side::-webkit-scrollbar { width: 6px; }
+html.theme-light .hud-side::-webkit-scrollbar-thumb { background: rgba(140, 100, 0, 0.35); border-radius: 6px; }
+html.theme-light .hud-side::-webkit-scrollbar-track { background: transparent; }
+
+/* Recuadro del perfil: píldora crema "hundida" en la barra amarilla, sin salirse del borde */
+html.theme-light .rg-nav .rg-chip {
+  background: linear-gradient(180deg, #fff3c4 0%, #fffaf0 100%);
+  border: 1px solid rgba(140, 95, 0, 0.30);
+  box-shadow: inset 0 1px 3px rgba(120, 80, 0, 0.22);
+}
+html.theme-light .rg-nav .rg-chip-nick { color: #1f1700; }
+html.theme-light .rg-nav .rg-chip-chips { color: #7a4f00; }
+html.theme-light .rg-nav .hud-avatar { box-shadow: 0 0 0 2px #fffaf0, 0 0 0 3px #d9a400; }
+html.theme-light .rg-nav .rg-chip-rank { box-shadow: none; border-color: rgba(0, 0, 0, 0.15) !important; }
+
+/* ===================== Botón Comprar fichas (los dos modos) ===================== */
+html .rg-nav .hud-btn.rg-buy-chips,
+html.theme-dark .rg-nav .hud-btn.rg-buy-chips,
+html.theme-xmas .rg-nav .hud-btn.rg-buy-chips,
+html.theme-dark.theme-xmas .rg-nav .hud-btn.rg-buy-chips {
+  --cut: 0px;
+  height: 42px;
+  padding: 2px;
+  border-radius: 9999px;
+  clip-path: none;
+  background: linear-gradient(180deg, #0f5c2e, #0a3d1f);
+  filter: drop-shadow(0 3px 6px rgba(10, 70, 30, 0.45));
+}
+html .rg-nav .hud-btn.rg-buy-chips:hover { filter: drop-shadow(0 4px 12px rgba(34, 197, 94, 0.55)); transform: translateY(-1px); }
+html .rg-nav .rg-buy-chips .hud-btn-inner,
+html.theme-dark .rg-nav .rg-buy-chips .hud-btn-inner {
+  clip-path: none;
+  border-radius: 9999px;
+  padding: 0 18px 0 5px;
+  gap: 9px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0) 48%),
+    linear-gradient(180deg, #34d36e 0%, #16a34a 55%, #12873d 100%);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 900;
+  letter-spacing: 0.07em;
+  text-shadow: 0 1px 1px rgba(0, 60, 20, 0.65);
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.18);
+}
+/* Moneda dorada con el "+" */
+html .rg-nav .rg-buy-chips .buy-chips-coin {
+  width: 30px;
+  height: 30px;
+  background: radial-gradient(circle at 35% 30%, #fff3b0 0%, #ffd21f 45%, #d49a00 100%);
+  box-shadow: 0 0 0 2px #a86f00, 0 2px 4px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.7);
+}
+html .rg-nav .rg-buy-chips .buy-chips-coin::before { border-color: rgba(140, 90, 0, 0.55); }
+html .rg-nav .rg-buy-chips .buy-chips-coin .material-symbols-outlined { color: #7a4a00; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6); font-weight: 900; }
+html .rg-nav .rg-buy-chips .hud-btn-inner::after { background: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, 0.35) 50%, transparent 100%); }
+@media (max-width: 639px) {
+  html .rg-nav .hud-btn.rg-buy-chips { height: 34px; }
+  html .rg-nav .rg-buy-chips .hud-btn-inner { padding: 0 3px; }
+  html .rg-nav .rg-buy-chips .buy-chips-coin { width: 26px; height: 26px; }
+}
+
+/* Insignias de rango sobre fondo claro: borde y sombra para que no se laven */
+html.theme-light .rank-badge { border-color: rgba(0, 0, 0, 0.18) !important; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18); }
+
+/* Tarjetas "Próximamente" en claro: más visibles (fondo crema, borde punteado) */
+html.theme-light .rg-soon-card { opacity: .9; background: #fbf6e7; border: 1.5px dashed #e3d3a3; }
+html.theme-light .rg-soon-card:hover { opacity: 1; }
+html.theme-light .rg-soon-card > div:first-child { background: #f3ead0 !important; filter: none; }
+html.theme-light .rg-soon-card > div:first-child .material-symbols-outlined { color: #b08a2a !important; }
+
+/* ===================== Cartel "¿modo claro u oscuro?" (ver ThemeChoice) ===================== */
+.tc-overlay {
+  position: fixed; inset: 0; z-index: 2000;
+  display: flex; align-items: center; justify-content: center; padding: 16px;
+  background: rgba(8, 8, 12, 0.72); backdrop-filter: blur(4px);
+}
+.tc-card {
+  width: 100%; max-width: 520px; border-radius: 20px; padding: 26px 24px 20px;
+  background: #ffffff; color: #1d1b16; text-align: center;
+  border: 2px solid #ffd21f; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+.tc-title { font-size: 24px; font-weight: 900; color: #1a1400; margin: 0 0 8px; }
+.tc-text { font-size: 15px; line-height: 1.45; color: #4a4536; margin: 0 0 18px; }
+.tc-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tc-option {
+  display: flex; flex-direction: column; gap: 10px; padding: 10px; border-radius: 14px; cursor: pointer;
+  border: 2px solid transparent; transition: transform 0.15s, box-shadow 0.15s;
+}
+.tc-option:hover { transform: translateY(-2px); }
+.tc-option-light { background: #fff8d6; border-color: #f2c200; }
+.tc-option-light:hover { box-shadow: 0 6px 18px rgba(242, 194, 0, 0.45); }
+.tc-option-dark { background: #1c1c22; border-color: #3a3a44; }
+.tc-option-dark:hover { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45); }
+.tc-option-label { display: flex; align-items: center; justify-content: center; gap: 6px; font-weight: 800; font-size: 14px; }
+.tc-option-light .tc-option-label { color: #1a1400; }
+.tc-option-dark .tc-option-label { color: #ffd21f; }
+.tc-option-label .material-symbols-outlined { font-size: 20px; }
+.tc-note { margin: 14px 0 0; font-size: 12px; color: #7a7363; }
+/* mini vista previa de cada modo */
+.tc-prev { border-radius: 10px; overflow: hidden; height: 92px; display: flex; flex-direction: column; }
+.tc-prev-nav { height: 22px; display: flex; align-items: center; gap: 6px; padding: 0 8px; }
+.tc-prev-logo { width: 22px; height: 8px; border-radius: 3px; }
+.tc-prev-link { width: 16px; height: 5px; border-radius: 3px; }
+.tc-prev-btn { margin-left: auto; width: 20px; height: 9px; border-radius: 4px; background: #22a352; }
+.tc-prev-body { flex: 1; display: flex; gap: 6px; padding: 8px; }
+.tc-prev-card { flex: 1; border-radius: 6px; }
+.tc-prev-light { background: #f6f5f1; border: 1px solid #ebe3c9; }
+.tc-prev-light .tc-prev-nav { background: linear-gradient(180deg, #ffe35a, #f5bd00); }
+.tc-prev-light .tc-prev-logo { background: #b86b00; }
+.tc-prev-light .tc-prev-link { background: #3a2c00; opacity: 0.6; }
+.tc-prev-light .tc-prev-card { background: #ffffff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); }
+.tc-prev-dark { background: #26262c; border: 1px solid #3a3a44; }
+.tc-prev-dark .tc-prev-nav { background: linear-gradient(180deg, #1d1d22, #0c0c0f); }
+.tc-prev-dark .tc-prev-logo { background: #ffd21f; }
+.tc-prev-dark .tc-prev-link { background: #e5e5e5; opacity: 0.6; }
+.tc-prev-dark .tc-prev-card { background: linear-gradient(180deg, #3b2f6b, #1b1840); }
+@media (max-width: 420px) {
+  .tc-card { padding: 20px 14px 16px; }
+  .tc-title { font-size: 20px; }
+  .tc-prev { height: 70px; }
+}

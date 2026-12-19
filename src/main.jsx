@@ -12,6 +12,8 @@ import { setupAxiosInterceptors } from './api/axiosInterceptors.js';
 import ErrorBoundary from './components/ErrorBoundary/errorBoundary.jsx';
 
 import './index.css'
+import './theme.css'
+import './theme-light.css'
 
 // Registra el interceptor global de axios: ante un 401 en una sesión activa,
 // limpia el token y avisa a la app (evento `auth:session-expired`).

@@ -9,6 +9,7 @@ import { swalThemeConfig } from "../../utils/formatters";
 import { RARITY, cosmeticImage } from "../../utils/cosmetics";
 import { xmasAssetUrl } from "../../utils/assetUrl";
 import { timeLeft } from "../../utils/useMissions";
+import { useSiteTheme } from "../../utils/siteTheme";
 import useChristmasEvent, { claimChristmasMission, claimChristmasSteps, formatNumber } from "../../utils/useChristmasEvent";
 
 const RED = "#e11d48";
@@ -20,6 +21,11 @@ const TIER = {
   medium: { label: "Media", color: "#38bdf8" },
   hard: { label: "Difícil", color: "#f43f5e" },
 };
+// En modo claro las etiquetas de dificultad van más oscuras para leerse sobre blanco
+const TIER_TEXT_LIGHT = { easy: "#15803d", medium: "#0369a1", hard: "#be123c" };
+// Fondo de cada recuadro grande: en claro, blanco con un toque del color arriba
+const sectionBg = (light, color) =>
+  light ? `linear-gradient(180deg, ${color}1a, #ffffff 120px)` : `linear-gradient(180deg, ${color}1f, rgba(13,15,31,0.6) 45%)`;
 
 const TYPE_LABEL = { frame: "Marco", accessory: "Prenda del avatar", avatar: "Avatar", badge: "Insignia" };
 
@@ -54,12 +60,16 @@ function MissionRow({ mission, onClaim, busy }) {
   const tier = TIER[mission.tier] || TIER.easy;
   const game = mission.gameSlug ? getGameBySlug(mission.gameSlug) : null;
   const ready = mission.completed && !mission.claimed;
+  const light = useSiteTheme() === "light";
   return (
     <div
       className={`flex items-center gap-3 p-3 rounded-xl border ${mission.claimed ? "opacity-60" : ""}`}
       style={{
         borderColor: ready ? "rgba(34,197,94,0.6)" : `${tier.color}44`,
-        background: ready ? "linear-gradient(90deg, rgba(34,197,94,0.16), rgba(250,204,21,0.06))" : `linear-gradient(90deg, ${tier.color}14, rgba(255,255,255,0.01))`,
+        background: light
+          ? (ready ? "linear-gradient(90deg, #e9f9ee, #fffbe6)" : `linear-gradient(90deg, ${tier.color}12, #ffffff 60%)`)
+          : ready ? "linear-gradient(90deg, rgba(34,197,94,0.16), rgba(250,204,21,0.06))" : `linear-gradient(90deg, ${tier.color}14, rgba(255,255,255,0.01))`,
+        boxShadow: light ? "0 1px 3px rgba(60,40,0,0.08)" : "none",
       }}
     >
       <span className="w-11 h-11 rounded-xl flex-shrink-0 inline-flex items-center justify-center" style={{ background: `${tier.color}33` }}>
@@ -67,21 +77,21 @@ function MissionRow({ mission, onClaim, busy }) {
       </span>
       <div className="min-w-0 flex-1">
         <p className="text-sm font-bold text-white leading-snug">
-          <span className="text-[0.625rem] uppercase font-black mr-1.5 px-1.5 py-[1px] rounded" style={{ background: `${tier.color}33`, color: tier.color }}>
+          <span className="text-[0.625rem] uppercase font-black mr-1.5 px-1.5 py-[1px] rounded" style={{ background: `${tier.color}33`, color: light ? TIER_TEXT_LIGHT[mission.tier] || tier.color : tier.color }}>
             {tier.label}
           </span>
           {mission.title}
         </p>
-        <div className="mt-1.5 h-2 w-full bg-[#0a0b18] rounded-full overflow-hidden border border-white/5">
+        <div className={`mt-1.5 h-2 w-full ${light ? "bg-[#ece6d6]" : "bg-[#0a0b18] border border-white/5"} rounded-full overflow-hidden`}>
           <div className="h-full rounded-full" style={{ width: `${pct}%`, background: `linear-gradient(90deg, ${RED}, ${GOLD})` }} />
         </div>
         <p className="mt-1 text-[0.6875rem] text-on-surface-variant tabular-nums">
           {formatNumber(mission.progress)} / {formatNumber(mission.target)}
-          <span className="text-sky-200 font-bold"> · +{formatNumber(mission.reward)} copos</span>
+          <span className={`${light ? "text-sky-700" : "text-sky-200"} font-bold`}> · +{formatNumber(mission.reward)} copos</span>
         </p>
       </div>
       {mission.claimed ? (
-        <span className="text-[0.6875rem] font-bold uppercase text-green-400 flex-shrink-0">Cobrada</span>
+        <span className={`text-[0.6875rem] font-bold uppercase ${light ? "text-green-700" : "text-green-400"} flex-shrink-0`}>Cobrada</span>
       ) : ready ? (
         <button
           type="button"
@@ -107,6 +117,7 @@ function MissionRow({ mission, onClaim, busy }) {
 function StepCell({ step, state, onClaim, busy }) {
   const claimable = state === "open";
   const claimed = state === "claimed";
+  const light = useSiteTheme() === "light";
   return (
     <button
       type="button"
@@ -115,24 +126,30 @@ function StepCell({ step, state, onClaim, busy }) {
       title={step.items.map((i) => `${TYPE_LABEL[i.type]}: ${i.name}`).concat(`${formatNumber(step.chips)} fichas`).join(" · ")}
       className={`relative aspect-square rounded-xl border-2 flex flex-col items-center justify-center gap-1 p-1.5 transition-transform ${claimable ? "cursor-pointer hover:scale-105 animate-pulse" : "cursor-default"}`}
       style={{
-        borderColor: claimed ? `${GREEN}aa` : claimable ? GOLD : "rgba(255,255,255,0.12)",
-        background: claimed
-          ? "linear-gradient(180deg, rgba(22,163,74,0.25), rgba(13,15,31,0.8))"
-          : claimable
-            ? "linear-gradient(180deg, rgba(250,204,21,0.25), rgba(225,29,72,0.25))"
-            : "linear-gradient(180deg, rgba(255,255,255,0.04), rgba(13,15,31,0.8))",
+        borderColor: claimed ? `${GREEN}aa` : claimable ? GOLD : light ? "rgba(120,90,20,0.18)" : "rgba(255,255,255,0.12)",
+        background: light
+          ? claimed
+            ? "linear-gradient(180deg, #dcfce7, #ffffff)"
+            : claimable
+              ? "linear-gradient(180deg, #fef3c7, #ffe4e6)"
+              : "linear-gradient(180deg, #ffffff, #f4efe2)"
+          : claimed
+            ? "linear-gradient(180deg, rgba(22,163,74,0.25), rgba(13,15,31,0.8))"
+            : claimable
+              ? "linear-gradient(180deg, rgba(250,204,21,0.25), rgba(225,29,72,0.25))"
+              : "linear-gradient(180deg, rgba(255,255,255,0.04), rgba(13,15,31,0.8))",
         boxShadow: claimable ? `0 0 18px ${GOLD}88` : "none",
       }}
     >
-      <span className="absolute top-1 left-1.5 text-[0.625rem] font-black text-white/80">{step.step}</span>
+      <span className={`absolute top-1 left-1.5 text-[0.625rem] font-black ${light ? "text-[#6b5a2e]" : "text-white/80"}`}>{step.step}</span>
       {step.trophy && <span className="absolute top-1 right-1.5 material-symbols-outlined text-[14px]" style={{ color: GOLD, fontVariationSettings: "'FILL' 1" }}>emoji_events</span>}
       <div className={state === "locked" ? "opacity-40 grayscale" : ""}>
         <StepPrize step={step} size="w-10 h-10 sm:w-12 sm:h-12" />
       </div>
       {claimed ? (
-        <span className="material-symbols-outlined text-[16px] text-green-400" style={{ fontVariationSettings: "'FILL' 1" }}>check_circle</span>
+        <span className={`material-symbols-outlined text-[16px] ${light ? "text-green-600" : "text-green-400"}`} style={{ fontVariationSettings: "'FILL' 1" }}>check_circle</span>
       ) : (
-        <span className="text-[0.625rem] font-bold tabular-nums" style={{ color: claimable ? GOLD : "#94a3b8" }}>
+        <span className="text-[0.625rem] font-bold tabular-nums" style={{ color: claimable ? (light ? "#b45309" : GOLD) : light ? "#64748b" : "#94a3b8" }}>
           {claimable ? "¡Abrir!" : `${formatNumber(step.points)} ❄`}
         </span>
       )}
@@ -147,6 +164,7 @@ export default function ChristmasEvent() {
   const { currentUser } = useSelector((state) => state);
   const { data, error } = useChristmasEvent(currentUser?.id);
   const [busy, setBusy] = useState(false);
+  const light = useSiteTheme() === "light";
   const [now, setNow] = useState(Date.now());
   useEffect(() => {
     const t = setInterval(() => setNow(Date.now()), 30000);
@@ -259,7 +277,7 @@ export default function ChristmasEvent() {
         {data && (
           <>
             {/* Copos y progreso */}
-            <section className="rounded-2xl border p-5 mb-6 flex flex-col md:flex-row md:items-center gap-4" style={{ borderColor: "#7dd3fc55", background: "linear-gradient(180deg, rgba(125,211,252,0.10), rgba(13,15,31,0.6))" }}>
+            <section className="rounded-2xl border p-5 mb-6 flex flex-col md:flex-row md:items-center gap-4" style={{ borderColor: "#7dd3fc55", background: light ? "linear-gradient(180deg, #e0f2fe, #ffffff)" : "linear-gradient(180deg, rgba(125,211,252,0.10), rgba(13,15,31,0.6))" }}>
               <div className="flex items-center gap-3">
                 <XmasImg src={xmasAssetUrl("xmas_icon_xp")} icon="ac_unit" className="w-14 h-14 object-contain" iconClass="text-[40px]" color="#7dd3fc" />
                 <div>
@@ -273,8 +291,8 @@ export default function ChristmasEvent() {
                     <p className="text-sm text-white mb-1">
                       Próxima casilla: <b>{data.nextStep.step}</b> · te faltan <b>{formatNumber(data.nextStep.points - data.points)}</b> copos
                     </p>
-                    <div className="h-3 w-full bg-[#0a0b18] rounded-full overflow-hidden border border-white/10">
-                      <div className="h-full rounded-full" style={{ width: `${pct}%`, background: "linear-gradient(90deg, #7dd3fc, #e0f2fe)" }} />
+                    <div className={`h-3 w-full ${light ? "bg-[#e2e8f0]" : "bg-[#0a0b18] border border-white/10"} rounded-full overflow-hidden`}>
+                      <div className="h-full rounded-full" style={{ width: `${pct}%`, background: light ? "linear-gradient(90deg, #38bdf8, #7dd3fc)" : "linear-gradient(90deg, #7dd3fc, #e0f2fe)" }} />
                     </div>
                   </>
                 ) : (
@@ -295,7 +313,7 @@ export default function ChristmasEvent() {
             </section>
 
             {/* Misiones navideñas */}
-            <section className="rounded-2xl border p-5 mb-6" style={{ borderColor: `${RED}55`, background: `linear-gradient(180deg, ${RED}1f, rgba(13,15,31,0.6) 45%)` }}>
+            <section className="rounded-2xl border p-5 mb-6" style={{ borderColor: `${RED}55`, background: sectionBg(light, RED) }}>
               <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                 <h2 className="text-xl font-bold text-white flex items-center gap-2">
                   <span className="material-symbols-outlined text-[24px]" style={{ color: RED, fontVariationSettings: "'FILL' 1" }}>redeem</span>
@@ -319,7 +337,7 @@ export default function ChristmasEvent() {
             </section>
 
             {/* Calendario */}
-            <section className="rounded-2xl border p-5" style={{ borderColor: `${GREEN}55`, background: `linear-gradient(180deg, ${GREEN}1f, rgba(13,15,31,0.6) 45%)` }}>
+            <section className="rounded-2xl border p-5" style={{ borderColor: `${GREEN}55`, background: sectionBg(light, GREEN) }}>
               <h2 className="text-xl font-bold text-white flex items-center gap-2 mb-4">
                 <XmasImg src={xmasAssetUrl("xmas_icon_calendar")} icon="calendar_month" className="w-7 h-7 object-contain" iconClass="text-[24px]" color={GREEN} />
                 Calendario de Adviento Royal
@@ -333,14 +351,14 @@ export default function ChristmasEvent() {
                 <button
                   type="button"
                   onClick={() => navigate(currentUser?.nick ? `/perfil/${currentUser.nick}` : "/perfil")}
-                  className="px-4 py-2 rounded-lg text-xs font-bold uppercase text-white border border-white/20 bg-white/5 cursor-pointer hover:bg-white/10"
+                  className={`px-4 py-2 rounded-lg text-xs font-bold uppercase cursor-pointer ${light ? "text-[#14532d] border border-[#16a34a55] bg-[#f0fdf4] hover:bg-[#dcfce7]" : "text-white border border-white/20 bg-white/5 hover:bg-white/10"}`}
                 >
                   Ponerme marcos y avatares
                 </button>
                 <button
                   type="button"
                   onClick={() => navigate("/royalstore")}
-                  className="px-4 py-2 rounded-lg text-xs font-bold uppercase text-white border border-white/20 bg-white/5 cursor-pointer hover:bg-white/10"
+                  className={`px-4 py-2 rounded-lg text-xs font-bold uppercase cursor-pointer ${light ? "text-[#14532d] border border-[#16a34a55] bg-[#f0fdf4] hover:bg-[#dcfce7]" : "text-white border border-white/20 bg-white/5 hover:bg-white/10"}`}
                 >
                   Probarme las prendas (RoyalStore)
                 </button>

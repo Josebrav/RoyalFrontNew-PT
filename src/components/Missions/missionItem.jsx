@@ -6,6 +6,7 @@ import { getGameBySlug } from "../../data/gamesCatalog";
 import { getUserByEmail } from "../../redux/actions";
 import { playCoinSound } from "../../utils/coinSound";
 import { swalThemeConfig } from "../../utils/formatters";
+import { useSiteTheme } from "../../utils/siteTheme";
 import { claimMission, formatNumber, missionTitle } from "../../utils/useMissions";
 
 const METRIC_ICON = {
@@ -55,6 +56,7 @@ export default function MissionItem({ mission, compact = false, grow = false }) 
   const dispatch = useDispatch();
   const { currentUser } = useSelector((state) => state);
   const [claiming, setClaiming] = useState(false);
+  const light = useSiteTheme() === "light";
   const pct = Math.min(100, Math.round((mission.progress / mission.target) * 100));
   const game = mission.gameSlug ? getGameBySlug(mission.gameSlug) : null;
   const ready = mission.completed && !mission.claimed;
@@ -88,11 +90,13 @@ export default function MissionItem({ mission, compact = false, grow = false }) 
     <div
       className={`flex items-center rounded-xl border ${grow ? "xl:flex-[1_0_auto]" : ""} ${compact ? "gap-2 px-2.5 py-1.5" : "gap-3 p-3"} ${mission.claimed ? "opacity-60" : ""}`}
       style={{
-        borderColor: ready ? "rgba(34,197,94,0.6)" : `${color}33`,
-        background: ready
-          ? "linear-gradient(90deg, rgba(34,197,94,0.16), rgba(250,204,21,0.06))"
-          : `linear-gradient(90deg, ${color}14, rgba(255,255,255,0.01))`,
-        boxShadow: ready ? "0 0 16px rgba(34,197,94,0.25)" : "none",
+        borderColor: ready ? "rgba(34,197,94,0.6)" : light ? `${color}40` : `${color}33`,
+        background: light
+          ? (ready ? "linear-gradient(90deg, #e9f9ee, #fffbe6)" : `linear-gradient(90deg, ${color}12, #ffffff 60%)`)
+          : ready
+            ? "linear-gradient(90deg, rgba(34,197,94,0.16), rgba(250,204,21,0.06))"
+            : `linear-gradient(90deg, ${color}14, rgba(255,255,255,0.01))`,
+        boxShadow: ready ? "0 0 16px rgba(34,197,94,0.25)" : light ? "0 1px 3px rgba(60,40,0,0.08)" : "none",
       }}
     >
       <span
@@ -109,7 +113,7 @@ export default function MissionItem({ mission, compact = false, grow = false }) 
       </span>
       <div className="min-w-0 flex-1">
         <p className={`font-bold text-white ${compact ? "text-xs" : "text-sm"} leading-snug`}>{missionTitle(mission)}</p>
-        <div className={`${compact ? "mt-1 h-1.5" : "mt-1.5 h-2"} w-full bg-[#0a0b18] rounded-full overflow-hidden border border-white/5`}>
+        <div className={`${compact ? "mt-1 h-1.5" : "mt-1.5 h-2"} w-full ${light ? "bg-[#ece6d6]" : "bg-[#0a0b18] border border-white/5"} rounded-full overflow-hidden`}>
           <div
             className="h-full rounded-full"
             style={{
@@ -121,11 +125,11 @@ export default function MissionItem({ mission, compact = false, grow = false }) 
         </div>
         <p className={`${compact ? "mt-0.5 text-[0.625rem]" : "mt-1 text-[0.6875rem]"} text-on-surface-variant tabular-nums`}>
           {formatNumber(mission.progress)} / {formatNumber(mission.target)}
-          <span className="text-amber-300 font-bold"> · +{formatNumber(mission.reward)} fichas</span>
+          <span className={`${light ? "text-[#a16207]" : "text-amber-300"} font-bold`}> · +{formatNumber(mission.reward)} fichas</span>
         </p>
       </div>
       {mission.claimed ? (
-        <span className="text-[0.6875rem] font-bold uppercase text-green-400 flex-shrink-0">Cobrada</span>
+        <span className={`text-[0.6875rem] font-bold uppercase ${light ? "text-green-700" : "text-green-400"} flex-shrink-0`}>Cobrada</span>
       ) : mission.completed ? (
         <button
           type="button"

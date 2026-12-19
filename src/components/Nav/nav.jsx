@@ -16,6 +16,15 @@ import { t } from "../../i18n/strings";
 import { useXmasActive } from "../../utils/xmasTheme";
 import SantaHat from "../Xmas/santaHat";
 import SnowToggle from "../Xmas/snowToggle";
+import { setSiteTheme, useSiteTheme } from "../../utils/siteTheme";
+
+// Links de la barra (icono + texto), con el estilo de la barra amarilla.
+const NAV_LINKS = [
+  { to: "/", end: true, icon: "home", label: "nav.inicio" },
+  { to: "/juegos", icon: "sports_esports", label: "nav.juegos" },
+  { to: "/noticias", icon: "newspaper", label: "nav.noticias" },
+  { to: "/ayuda", icon: "support_agent", label: "nav.soporte" },
+];
 
 export default function Navbar() {
   const { currentUser } = useSelector((state) => state);
@@ -24,6 +33,8 @@ export default function Navbar() {
   const auth = useAuth();
   // Tema navideño (16 dic a 6 ene): gorrito en el logo, guirnalda de luces y botón de la nieve.
   const xmas = useXmasActive();
+  const theme = useSiteTheme();
+  const isDark = theme === "dark";
 
   const handleLogOut = async () => {
     try {
@@ -64,94 +75,41 @@ export default function Navbar() {
   const equipped = useEquippedCosmetics(currentUser?.id);
 
   return (
-    <header className="hud-nav sticky top-0 z-50 h-20 flex items-center">
-      <div className="relative grid grid-cols-[1fr_auto_1fr] items-center h-16 pl-0 pr-4 md:pr-margin-desktop w-full gap-2">
-        {/* Left Section: Logo & Nav Links */}
-        <div className="flex items-center gap-6 justify-self-start min-w-0">
-          <Link to="/" className="flex items-center pl-4 md:pl-6">
+    <header className="rg-nav-wrap sticky top-0 z-50 h-20 flex items-center">
+      <div className="rg-nav relative flex items-center h-16 pl-0 pr-3 md:pr-4 w-full gap-3">
+        {/* Izquierda: logo, separador y links con icono */}
+        <div className="flex items-center gap-4 lg:gap-5 min-w-0 flex-shrink-0">
+          <Link to="/" className="flex items-center flex-shrink-0 pl-4 md:pl-6">
             <span className="relative inline-flex">
-              <img src={logo} className="h-12 md:h-14 w-auto object-contain" alt="RGAMES" />
+              <img src={logo} className="rg-nav-logo h-12 md:h-14 w-auto object-contain" alt="RGAMES" />
               {xmas && <SantaHat className="xmas-logo-hat" />}
             </span>
           </Link>
-           
-          {currentUser?.id ? (
-            <>
-              <nav className="hidden lg:flex gap-6 items-center">
-               
-                <NavLink
-                  to="/"
-                  end
-                  className={({ isActive }) =>
-                    `hud-link font-body-md text-body-md ${isActive ? "is-active" : ""}`
-                  }
-                >
-                  {t("nav.inicio")}
-                </NavLink>
-
-                <NavLink
-                  to="/juegos"
-                  className={({ isActive }) =>
-                    `hud-link font-body-md text-body-md ${isActive ? "is-active" : ""}`
-                  }
-                >
-                  {t("nav.juegos")}
-                </NavLink>
-
-                <NavLink
-                  to="/noticias"
-                  className={({ isActive }) =>
-                    `hud-link font-body-md text-body-md ${isActive ? "is-active" : ""}`
-                  }
-                >
-                  {t("nav.noticias")}
-                </NavLink>
-              </nav>
-            </>
-          ) : (
-            <>
-              <nav className="hidden md:flex gap-6 items-center">
-                <NavLink
-                  to="/"
-                  end
-                  className={({ isActive }) =>
-                    `hud-link font-label-lg text-label-lg ${isActive ? "is-active" : ""}`
-                  }
-                >
-                  {t("nav.inicio")}
-                </NavLink>
-
-                <NavLink
-                  to="/juegos"
-                  className={({ isActive }) =>
-                    `hud-link font-label-lg text-label-lg ${isActive ? "is-active" : ""}`
-                  }
-                >
-                  {t("nav.juegos")}
-                </NavLink>
-
-                <NavLink
-                  to="/noticias"
-                  className={({ isActive }) =>
-                    `hud-link font-label-lg text-label-lg ${isActive ? "is-active" : ""}`
-                  }
-                >
-                  {t("nav.noticias")}
-                </NavLink>
-              </nav>
-            </>
-          )}
+          <span className="rg-nav-divider hidden md:block" aria-hidden="true" />
+          <nav className={`${currentUser?.id ? "hidden lg:flex" : "hidden md:flex"} gap-4 xl:gap-5 items-center`}>
+            {NAV_LINKS.map((link) => (
+              <NavLink
+                key={link.to}
+                to={link.to}
+                end={link.end}
+                className={({ isActive }) => `rg-nav-link ${isActive ? "is-active" : ""}`}
+              >
+                <span className="material-symbols-outlined rg-nav-link-icon" title={t(link.label)}>{link.icon}</span>
+                <span className={currentUser?.id ? "hidden xl:inline" : ""}>{t(link.label)}</span>
+              </NavLink>
+            ))}
+          </nav>
         </div>
 
         {/* Center Section: User chip (avatar + nick/rank + fichas), centered on the whole bar */}
-        <div className="flex items-center justify-self-center">
+        <div className="flex items-center ml-auto min-w-0">
           {currentUser?.id && (
-            <div className="relative hidden sm:block max-w-[18rem]">
-            <div className="hud-chip-frame">
-            <div className="hud-chip flex items-center gap-3 pl-2 pr-4 py-1 h-16">
+            <div className="relative hidden sm:block max-w-[19rem]">
+            <div className="hud-chip-frame rg-chip-frame">
+            <div className="hud-chip rg-chip flex items-center gap-3 pl-2.5 pr-4 py-1.5 h-[52px]">
               {/* Con marco, avatar de 40px y 4px más adentro. El marco se dibuja afuera del chip (abajo), porque
                   el clip-path del chip (esquinas cortadas) le recortaba la punta de arriba (gorro, estrella...). */}
-              <div className={`relative flex-shrink-0 ${equipped?.frame ? "w-10 h-10 ml-1" : "w-12 h-12"}`}>
+              <div className={`relative flex-shrink-0 ${equipped?.frame ? "w-8 h-8 ml-1" : "w-9 h-9"}`}>
               <button
                 type="button"
                 onClick={() => navigate('/royalstore')}
@@ -176,21 +134,21 @@ export default function Navbar() {
                 className="flex flex-col items-start min-w-0 flex-1 bg-transparent border-0 cursor-pointer p-0 text-left"
               >
                 <span className="flex items-center gap-2 min-w-0 max-w-full">
-                  <span className="text-on-surface font-bold text-base truncate">
+                  <span className="rg-chip-nick font-bold text-[15px] leading-tight truncate">
                     {currentUser.nick ? currentUser.nick.charAt(0).toUpperCase() + currentUser.nick.slice(1) : t("nav.usuario")}
                   </span>
-                  <RankBadge tier={currentUser.rank} size="md" />
+                  <RankBadge tier={currentUser.rank} size="sm" className="rg-chip-rank flex-shrink-0" />
                 </span>
-                <span id="nav-chips-target" className="flex items-center gap-1.5 text-primary text-sm font-bold tracking-wide mt-1">
+                <span id="nav-chips-target" className="rg-chip-chips flex items-center gap-1 text-[13px] font-bold tracking-wide leading-none mt-0.5">
                   <img src={chips} alt={t("nav.fichas")} className="w-4 h-4" />
                   {formattedChips}
                 </span>
               </button>
             </div>
             </div>
-            {/* Mismo lugar que el avatar: 1px del borde + pl-2 (8px) + ml-1 (4px); (64px - 40px) / 2 + 1px arriba. */}
+            {/* Mismo lugar que el avatar: 1px del borde + pl-2.5 (10px) + ml-1 (4px); (52px - 32px) / 2 arriba. */}
             {equipped?.frame && (
-              <div className="absolute pointer-events-none" style={{ left: 13, top: 13, width: 40, height: 40, zIndex: 5 }}>
+              <div className="absolute pointer-events-none" style={{ left: 15, top: 10, width: 32, height: 32, zIndex: 5 }}>
                 <CosmeticFrame equipped={equipped} />
               </div>
             )}
@@ -199,7 +157,16 @@ export default function Navbar() {
         </div>
 
         {/* Right Section: Logout / Login-Registrarse */}
-        <div className="flex items-center gap-2 sm:gap-3 justify-self-end">
+        <div className="flex items-center gap-2 flex-shrink-0">
+          <button
+            type="button"
+            onClick={() => setSiteTheme(isDark ? "light" : "dark")}
+            title={isDark ? t("nav.modoClaro") : t("nav.modoOscuro")}
+            aria-label={isDark ? t("nav.modoClaro") : t("nav.modoOscuro")}
+            className="rg-nav-icon-btn flex-shrink-0"
+          >
+            <span className="material-symbols-outlined text-[20px]">{isDark ? "light_mode" : "dark_mode"}</span>
+          </button>
           <SnowToggle />
           {currentUser?.id ? (
             <>
@@ -207,7 +174,7 @@ export default function Navbar() {
               type="button"
               onClick={() => navigate("/chips")}
               title={t("sidebar.comprarFichas")}
-              className="hud-btn buy-chips-btn flex-shrink-0"
+              className="hud-btn buy-chips-btn rg-buy-chips flex-shrink-0"
             >
               <span className="hud-btn-inner">
                 <span className="buy-chips-coin" aria-hidden="true">
@@ -220,19 +187,17 @@ export default function Navbar() {
               type="button"
               onClick={handleLogOut}
               title={t("nav.cerrarSesion")}
-              className="hud-btn hud-btn-logout flex-shrink-0"
+              className="rg-nav-icon-btn rg-nav-logout flex-shrink-0"
             >
-              <span className="hud-btn-inner">
-                <span className="material-symbols-outlined text-[20px]">logout</span>
-              </span>
+              <span className="material-symbols-outlined text-[20px]">logout</span>
             </button>
             </>
           ) : (
             <div className="flex gap-3">
-              <Login className="px-6 py-2.5 rounded-sm border border-primary/40 text-primary text-xs font-bold uppercase tracking-widest hover:bg-primary/10 transition-all btn-hover-glow cursor-pointer bg-transparent">
+              <Login className="rg-nav-login px-4 sm:px-6 py-2.5 text-xs font-bold uppercase tracking-widest transition-all cursor-pointer">
                 {t("nav.entrar")}
               </Login>
-              <RegistroForm className="px-6 py-2.5 rounded-sm gold-gradient text-black text-xs font-bold uppercase tracking-widest transition-all btn-hover-glow cursor-pointer border-0">
+              <RegistroForm className="rg-nav-register px-4 sm:px-6 py-2.5 text-xs font-bold uppercase tracking-widest transition-all cursor-pointer border-0">
                 {t("nav.registrarse")}
               </RegistroForm>
             </div>

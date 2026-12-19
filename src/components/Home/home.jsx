@@ -31,6 +31,7 @@ import { LOCALE } from "../../i18n/locale";
 import SeoIntro from "./seoIntro";
 import XmasBanner from "../Xmas/xmasBanner";
 import { useXmasBannerVisible } from "../../utils/xmasTheme";
+import { useSiteTheme } from "../../utils/siteTheme";
 import { POINTS_AND_TOURNAMENTS_NEWS_ID, newsArticlePath } from "../../data/newsLinks";
 
 // Colores del podio (1, 2, 3) y del resto de la lista de Top Ganadores.
@@ -40,12 +41,22 @@ const PODIUM = [
   { c: "#f59e0b", bg: "linear-gradient(90deg, rgba(217,119,66,0.26), rgba(217,119,66,0.05))" },
 ];
 const PODIUM_REST = { c: "#a78bfa", bg: "linear-gradient(90deg, rgba(139,92,246,0.16), rgba(139,92,246,0.03))" };
+// Modo claro: mismos colores del podio pero oscurecidos para que se lean sobre blanco.
+const PODIUM_LIGHT = [
+  { c: "#b08300", bg: "linear-gradient(90deg, rgba(250,204,21,0.30), rgba(250,204,21,0.08))" },
+  { c: "#5b6b80", bg: "linear-gradient(90deg, rgba(148,163,184,0.28), rgba(148,163,184,0.08))" },
+  { c: "#c2560c", bg: "linear-gradient(90deg, rgba(234,120,40,0.26), rgba(234,120,40,0.07))" },
+];
+const PODIUM_REST_LIGHT = { c: "#7c3aed", bg: "linear-gradient(90deg, rgba(139,92,246,0.16), rgba(139,92,246,0.04))" };
 
 export default function Home() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { currentUser } = useSelector((state) => state);
   const xmasActive = useXmasBannerVisible();
+  const isLightTheme = useSiteTheme() === "light";
+  const podium = isLightTheme ? PODIUM_LIGHT : PODIUM;
+  const podiumRest = isLightTheme ? PODIUM_REST_LIGHT : PODIUM_REST;
   // Sin miniatura propia, las tarjetas usan la portada que ya se habia subido (games.<slug>.cover).
   const siteContent = useSelector((state) => state.siteContent);
   const cardFallback = (game) => {
@@ -474,7 +485,7 @@ export default function Home() {
                   <div
                     key={game.slug}
                     onClick={() => navigate(`/juegos/${game.slug}`)}
-                    className="order-1 xl:order-none relative bg-surface-container-high/60 rounded-xl overflow-hidden border border-outline-variant/20 opacity-60 hover:opacity-80 transition-opacity cursor-pointer"
+                    className="order-1 xl:order-none relative bg-surface-container-high/60 rounded-xl overflow-hidden border border-outline-variant/20 opacity-60 hover:opacity-80 transition-opacity cursor-pointer rg-soon-card"
                   >
                     <div className="aspect-[3/4] overflow-hidden grayscale bg-surface-container flex items-center justify-center">
                       <EditableImage
@@ -522,12 +533,12 @@ export default function Home() {
                       <div
                         key={player.id}
                         className="flex items-center justify-between px-3 py-2 rounded-lg border-l-4 xl:flex-[1_0_auto]"
-                        style={{ background: (PODIUM[index] || PODIUM_REST).bg, borderLeftColor: (PODIUM[index] || PODIUM_REST).c }}
+                        style={{ background: (podium[index] || podiumRest).bg, borderLeftColor: (podium[index] || podiumRest).c }}
                       >
                         <div className="flex items-center gap-3 min-w-0">
                           <span
                             className="w-7 h-7 rounded-full flex items-center justify-center font-black text-xs flex-shrink-0 text-[#0a0b18]"
-                            style={{ background: (PODIUM[index] || PODIUM_REST).c, boxShadow: `0 0 10px ${(PODIUM[index] || PODIUM_REST).c}99` }}
+                            style={{ background: (podium[index] || podiumRest).c, boxShadow: `0 0 10px ${(podium[index] || podiumRest).c}99` }}
                           >
                             {index + 1}
                           </span>
@@ -539,7 +550,7 @@ export default function Home() {
                             {player.nick}
                           </button>
                         </div>
-                        <span className="font-black flex-shrink-0" style={{ color: (PODIUM[index] || PODIUM_REST).c }}>
+                        <span className="font-black flex-shrink-0" style={{ color: (podium[index] || podiumRest).c }}>
                           {new Intl.NumberFormat('es-ES').format(player.totalWon)}
                         </span>
                       </div>

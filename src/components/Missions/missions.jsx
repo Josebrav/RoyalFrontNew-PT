@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import useMissions, { resetDate, timeLeft } from "../../utils/useMissions";
 import MissionItem from "./missionItem";
+import { useSiteTheme } from "../../utils/siteTheme";
 
 // Color de cada seccion: diarias turquesa/azul, semanales violeta/fucsia.
 const SECTION_THEME = {
@@ -12,11 +13,14 @@ const SECTION_THEME = {
 function Section({ title, icon, period, now, theme, tourId }) {
   if (!period) return null;
   const c = SECTION_THEME[theme];
+  const light = useSiteTheme() === "light";
   return (
     <section
       data-tour={tourId}
       className="rounded-2xl border p-5 mb-6"
-      style={{ borderColor: `${c.from}55`, background: c.bg, boxShadow: `0 0 26px ${c.glow}` }}
+      style={light
+        ? { borderColor: `${c.from}40`, background: `linear-gradient(180deg, ${c.from}1a, #ffffff 120px)`, boxShadow: `0 6px 20px -8px ${c.from}55` }
+        : { borderColor: `${c.from}55`, background: c.bg, boxShadow: `0 0 26px ${c.glow}` }}
     >
       <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
         <h2 className="text-xl font-bold text-white flex items-center gap-2">
