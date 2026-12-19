@@ -56,6 +56,19 @@ function expireSession() {
   }, 3000);
 }
 
+// Acceso bloqueado por IP (el backend responde 401 con code IP_BLOCKED): se borra la sesión y la
+// página entera se reemplaza por un error genérico, sin dejar ver nada del sitio.
+function showBlockedScreen() {
+  try { authService.clearSession(); } catch { /* sin sesión */ }
+  try { localStorage.clear(); sessionStorage.clear(); } catch { /* sin storage */ }
+  document.title = '503 Service Unavailable';
+  document.body.innerHTML =
+    '<div style="position:fixed;inset:0;background:#fff;color:#222;font-family:Arial,sans-serif;' +
+    'display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2147483647">' +
+    '<h1 style="font-size:28px;margin:0 0 12px">503 Service Unavailable</h1>' +
+    '<p style="margin:0;color:#666">The server is temporarily unable to service your request.</p></div>';
+}
+
 export function setupAxiosInterceptors() {
   // Necesario para que la cookie httpOnly del refresh token viaje en las llamadas a
   // /auth/refresh y /auth/logout (está scopeada a path=/auth, así que en el resto de
@@ -80,6 +93,11 @@ export function setupAxiosInterceptors() {
       const config = error?.config || {};
       const url = config.url || '';
       const hadSession = !!tokenStore.get();
+
+      if (status === 401 && error?.response?.data?.code === 'IP_BLOCKED') {
+        showBlockedScreen();
+        return new Promise(() => {});
+      }
 
       if (status === 401 && hadSession && !isIgnoredAuthEndpoint(url) && !config._retriedAfterRefresh) {
         try {
