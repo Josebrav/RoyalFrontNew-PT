@@ -54,6 +54,7 @@ export default function Sidebar() {
     { to: "/amigos", icon: "group", label: t("sidebar.amigos"), color: "#a855f7" },
     { to: "/mensajes", icon: "forum", label: t("sidebar.mensajes"), badge: unreadTotal, color: "#2dd4bf" },
     { to: "/ayuda", icon: "support_agent", label: t("sidebar.ayuda"), color: "#4caf7d" },
+    { to: "/configuracion", icon: "settings", label: t("sidebar.configuracion"), color: "#94a3b8" },
   ];
 
   // "Cargas" es el listado global de depósitos de toda la plataforma (un resumen de dinero) —

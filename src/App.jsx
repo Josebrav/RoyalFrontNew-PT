@@ -29,6 +29,7 @@ import { capturePromoFromUrl, getPendingPromo, clearPendingPromo } from './utils
 import useSeo from './utils/useSeo';
 import ProtectedRoute from './components/ProtectedRoute/ProtectedRoute';
 import RequireAuth from './components/ProtectedRoute/RequireAuth';
+import Configuracion from './components/Configuracion/configuracion';
 import GameDetail from './components/Juegos/GameDetail/gameDetail';
 import XmasTheme from './components/Xmas/xmasTheme';
 
@@ -330,6 +331,7 @@ function App() {
             <Route path="/noticias" element={<News />} />
             <Route path="/rangos" element={<RankSystem />} />
             <Route path="/misiones" element={<RequireAuth><Missions /></RequireAuth>} />
+            <Route path="/configuracion" element={<RequireAuth><Configuracion /></RequireAuth>} />
             <Route path="/navidad" element={<RequireAuth><ChristmasEvent /></RequireAuth>} />
             <Route path="/about" element={<AboutUs />} />
             <Route path="/terminos-y-condiciones" element={<TermsAndConditions />} />
