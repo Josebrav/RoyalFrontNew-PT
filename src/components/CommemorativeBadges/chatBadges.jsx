@@ -4,8 +4,9 @@ import { xmasAssetUrl } from "../../utils/assetUrl";
 // Insignias conmemorativas del autor junto a su nick en los chats (el back las manda en
 // cada mensaje como badges: [{ key, serial }], Fundador primero).
 const BADGE_META = {
-  founder: { title: "Fundador" },
-  first_christmas_2026: { title: "Primera Navidad" },
+  founder: { title: "Fundador", image: "badge_founder" },
+  first_christmas_2026: { title: "Primera Navidad", image: "badge_first_christmas_2026" },
+  christmas_2026: { title: "Navidad 2026", image: "badge_christmas_2026" },
 };
 
 export default function ChatBadges({ badges, size = "w-[18px] h-[18px]" }) {
@@ -19,7 +20,7 @@ export default function ChatBadges({ badges, size = "w-[18px] h-[18px]" }) {
           <span key={b.key} title={title} className="inline-flex shrink-0">
             <BadgeImage
               badgeKey={b.key}
-              src={xmasAssetUrl(b.key === "founder" ? "badge_founder" : "badge_first_christmas_2026")}
+              src={xmasAssetUrl(meta.image)}
               alt={title}
               className={`${size} inline-block object-contain`}
             />

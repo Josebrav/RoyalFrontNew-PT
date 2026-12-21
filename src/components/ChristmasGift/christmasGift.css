@@ -1,0 +1,30 @@
+/* Caja de Navidad: animación de apertura (ver christmasGiftNotice.jsx). */
+@keyframes cg-float { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-6px) } }
+@keyframes cg-shake {
+  0%, 100% { transform: rotate(0) scale(1) }
+  15% { transform: rotate(-9deg) scale(1.05) }
+  30% { transform: rotate(9deg) scale(1.08) }
+  45% { transform: rotate(-11deg) scale(1.1) }
+  60% { transform: rotate(11deg) scale(1.14) }
+  80% { transform: rotate(0) scale(1.3); opacity: 1 }
+  100% { transform: scale(1.6); opacity: 0 }
+}
+@keyframes cg-burst { 0% { transform: scale(.2) rotate(0); opacity: 0 } 40% { opacity: 1 } 100% { transform: scale(1.15) rotate(40deg); opacity: .9 } }
+@keyframes cg-spin { to { transform: rotate(360deg) } }
+@keyframes cg-pop { 0% { transform: translateY(14px) scale(.9); opacity: 0 } 100% { transform: none; opacity: 1 } }
+
+.cg-float { animation: cg-float 2.4s ease-in-out infinite }
+.cg-shake { animation: cg-shake 1.4s ease-in forwards }
+.cg-burst { animation: cg-burst .9s ease-out forwards, cg-spin 18s linear .9s infinite }
+.cg-pop { animation: cg-pop .45s ease-out both }
+.cg-burst-css {
+  display: block;
+  border-radius: 9999px;
+  background: repeating-conic-gradient(from 0deg, rgba(252, 211, 77, .55) 0 10deg, transparent 10deg 24deg);
+  -webkit-mask: radial-gradient(circle, #000 35%, transparent 70%);
+  mask: radial-gradient(circle, #000 35%, transparent 70%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cg-float, .cg-burst { animation: none }
+  .cg-shake { animation-duration: .01s }
+}

@@ -31,6 +31,8 @@ const FRAME_FIT = {
   xmas_frame_reindeer: fit(373, 275, 277),
   xmas_frame_goldstar: fit(377, 256, 253),
   xmas_frame_royal: fit(347, 256, 260),
+  // Caja de Navidad (25 dic).
+  xmas_frame_royalgift: fit(368, 256, 270),
 };
 /** Marco sin medir: hueco centrado del 72% (1 / 0,72 ≈ 1,39). */
 export const FRAME_SCALE = 1.39;

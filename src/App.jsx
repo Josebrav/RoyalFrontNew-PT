@@ -14,6 +14,7 @@ import ChristmasTour from './components/ChristmasEvent/christmasTour';
 import { SHOW_TUTORIALS } from './config/tutorials';
 import RankUpNotice from './components/RankUpNotice/rankUpNotice';
 import CommemorativeBadgeNotice from './components/CommemorativeBadges/commemorativeBadgeNotice';
+import ChristmasGiftNotice from './components/ChristmasGift/christmasGiftNotice';
 import OfferBanner from './components/OfferBanner/offerBanner';
 import AppDownloadGate from './components/AppDownloadGate/appDownloadGate';
 import FeaturedNews from './components/FeaturedNews/featuredNews';
@@ -393,6 +394,7 @@ function App() {
         {SHOW_TUTORIALS.christmas && <ChristmasTour />}
         <RankUpNotice />
         <CommemorativeBadgeNotice />
+        <ChristmasGiftNotice />
         <OfferBanner />
         <AppDownloadGate />
         <FeaturedNews />

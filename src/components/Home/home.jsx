@@ -30,6 +30,7 @@ import { t } from "../../i18n/strings";
 import { LOCALE } from "../../i18n/locale";
 import SeoIntro from "./seoIntro";
 import XmasBanner from "../Xmas/xmasBanner";
+import ChristmasGiftCard from "../ChristmasGift/christmasGiftCard";
 import { useXmasBannerVisible } from "../../utils/xmasTheme";
 import { useSiteTheme } from "../../utils/siteTheme";
 import { POINTS_AND_TOURNAMENTS_NEWS_ID, newsArticlePath } from "../../data/newsLinks";
@@ -376,6 +377,8 @@ export default function Home() {
 
           {/* Navidad: banner con cuenta regresiva debajo del carrusel (solo en temporada, ver utils/xmasTheme) */}
           {xmasActive && <XmasBanner />}
+          {/* Caja de Navidad: solo mientras el back la dé como disponible para este jugador */}
+          <ChristmasGiftCard />
 
           {/* Juegos + Top Ganadores/Conectados: una sola grilla. En pantallas grandes el panel de la
               derecha ocupa las 2 ultimas columnas de las primeras filas y las tarjetas siguen por debajo
