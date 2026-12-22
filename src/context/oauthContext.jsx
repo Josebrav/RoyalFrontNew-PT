@@ -151,6 +151,14 @@ export function AuthProvider({ children }) {
         });
     }, [dispatch]);
 
+    // Ya se sabe si hay sesion (y el usuario esta cargado): se saca la pantalla de carga de index.html.
+    // Dos cuadros despues, para que React ya haya pintado la nav con el usuario.
+    useEffect(() => {
+        if (loading) return;
+        const id = requestAnimationFrame(() => requestAnimationFrame(() => window.rgBootDone?.()));
+        return () => cancelAnimationFrame(id);
+    }, [loading]);
+
     /**
      * Registra un nuevo usuario
      */

@@ -1,5 +1,4 @@
 import XmasAsset from "../Xmas/xmasAsset";
-import { t } from "../../i18n/strings";
 
 // Arte de la Caja de Navidad desde el bucket S3 (xmas_icon_gift, xmas_reward_burst); si no carga,
 // un dibujo en SVG/CSS para que nada quede roto.
@@ -38,7 +37,7 @@ export function giftItemIconId(itemId, sexo) {
 }
 
 export function GiftBox({ className = "w-32 h-32" }) {
-  return <XmasAsset id="xmas_icon_gift" alt={t("xmasGift.kicker")} className={`${className} object-contain`} fallback={<GiftSvg className={className} />} />;
+  return <XmasAsset id="xmas_icon_gift" alt="Caja de Navidad" className={`${className} object-contain`} fallback={<GiftSvg className={className} />} />;
 }
 
 export function RewardBurst({ className = "" }) {

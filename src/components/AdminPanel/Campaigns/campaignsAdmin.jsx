@@ -268,31 +268,37 @@ export default function CampaignsAdmin() {
           </div>
         </div>
 
-        {/* Estado de Amazon SES */}
+        {/* Estado del envío (Brevo o Amazon SES) */}
         {loadError && <p className="text-error text-sm mb-4">{loadError}</p>}
         {status && (
           <div className={`${GLASS} p-4 mb-5 flex flex-wrap items-center gap-x-6 gap-y-3`}>
             {!status.configured ? (
               <p className="text-sm text-[#f5b942] flex items-center gap-2">
                 <span className="material-symbols-outlined">warning</span>
-                Amazon SES todavía no está conectado en el servidor (faltan las claves). Podés armar el mail y ver la vista previa, pero no enviar.
+                No hay con qué mandar mails: faltan las claves de Brevo (BREVO_API_KEY) o de Amazon SES en el servidor. Podés armar el mail y ver la vista previa, pero no enviar.
               </p>
             ) : status.error ? (
               <p className="text-sm text-error flex items-center gap-2">
                 <span className="material-symbols-outlined">error</span>
-                No se pudo consultar Amazon SES: {status.error}
+                No se pudo consultar {status.provider === "brevo" ? "Brevo" : "Amazon SES"}: {status.error}
               </p>
             ) : (
               <>
                 <span className="inline-flex items-center gap-2 text-sm text-green-300">
-                  <span className="w-2 h-2 rounded-full bg-green-400" /> Amazon SES conectado
+                  <span className="w-2 h-2 rounded-full bg-green-400" /> {status.provider === "brevo" ? `Brevo conectado${acc?.plan ? ` (plan ${acc.plan})` : ""}` : "Amazon SES conectado"}
                 </span>
                 <span className="text-sm text-on-surface-variant">
                   Envía desde <b className="text-on-surface">{status.from}</b>
                 </span>
                 {acc && (
                   <span className="text-sm text-on-surface-variant">
-                    Cupo de hoy: <b className="text-on-surface">{fmt(acc.sentLast24h)}</b> / {fmt(acc.max24h)} · {acc.maxRate} por segundo
+                    {status.provider === "brevo" ? "Cupo de campañas hoy" : "Cupo de hoy"}: <b className="text-on-surface">{fmt(acc.sentLast24h)}</b> / {fmt(acc.max24h)}
+                    {status.provider === "brevo" ? " (el resto queda para los mails de la página)" : ` · ${acc.maxRate} por segundo`}
+                  </span>
+                )}
+                {status.provider === "brevo" && (
+                  <span className="px-2.5 py-1 rounded-full bg-[#22d3ee]/10 border border-[#22d3ee]/30 text-[#7dd3fc] text-xs font-bold">
+                    Si una campaña no entra en el día sigue sola al otro día. Primero van los que más abren y cliquean, los que entraron hace poco y los que cargan.
                   </span>
                 )}
                 {acc?.sandbox && (

@@ -1,11 +1,8 @@
 import { useSelector } from "react-redux";
 import { t } from "../../i18n/strings";
-import { LOCALE } from "../../i18n/locale";
 import { GiftBox } from "./giftArt";
 import useChristmasGift, { openChristmasGiftModal } from "./useChristmasGift";
 import "./christmasGift.css";
-
-const NUMBER_LOCALE = LOCALE === "pt" ? "pt-BR" : LOCALE === "en" ? "en-US" : "es-AR";
 
 /** Regalo en el home (debajo del banner navideño) mientras la Caja de Navidad esté disponible. */
 export default function ChristmasGiftCard() {
@@ -13,7 +10,7 @@ export default function ChristmasGiftCard() {
   const { data } = useChristmasGift(currentUser);
   if (data?.state !== "available") return null;
 
-  const chips = Number(data.chips || 0).toLocaleString(NUMBER_LOCALE);
+  const chips = Number(data.chips || 0).toLocaleString("es-AR");
   return (
     <button
       type="button"

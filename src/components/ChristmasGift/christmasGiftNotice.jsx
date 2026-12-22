@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { t } from "../../i18n/strings";
-import { LOCALE } from "../../i18n/locale";
 import { getUserByEmail } from "../../redux/actions";
 import { RARITY } from "../../utils/cosmetics";
 import XmasAsset from "../Xmas/xmasAsset";
@@ -11,10 +10,8 @@ import { GiftBox, RewardBurst, giftItemIconId } from "./giftArt";
 import useChristmasGift, { OPEN_CHRISTMAS_GIFT, claimChristmasGift } from "./useChristmasGift";
 import "./christmasGift.css";
 
-const NUMBER_LOCALE = LOCALE === "pt" ? "pt-BR" : LOCALE === "en" ? "en-US" : "es-AR";
-
 const OPEN_ANIMATION_MS = 1400;
-const formatChips = (n) => Number(n || 0).toLocaleString(NUMBER_LOCALE);
+const formatChips = (n) => Number(n || 0).toLocaleString("es-AR");
 
 /**
  * Caja de Navidad (25 dic): aviso al entrar con el regalo y botón "Abrir" (una vez por sesión), y el
@@ -175,10 +172,10 @@ function GiftResult({ gift, sexo, onClose }) {
         >
           <BadgeImage badgeKey={gift.badge?.key || "christmas_2026"} src={gift.badge?.imageUrl} alt={gift.badge?.title} className="w-14 h-14 object-contain" />
         </Prize>
-        <Prize delay={300} title={`${t("xmasGift.frame")} ${gift.frame?.name || t("xmasGift.frameName")}`} subtitle={t("xmasGift.frameNote")}>
+        <Prize delay={300} title={`${t("xmasGift.frame")} ${gift.frame?.name || "Regalo Real"}`} subtitle={t("xmasGift.frameNote")}>
           <XmasAsset
             id="xmas_frame_royalgift"
-            alt={gift.frame?.name || t("xmasGift.frameName")}
+            alt={gift.frame?.name || "Regalo Real"}
             className="w-14 h-14 object-contain"
             fallback={<span className="block w-12 h-12 rounded-full border-4 border-amber-400 shadow-[0_0_12px_rgba(250,204,21,0.6)]" />}
           />
