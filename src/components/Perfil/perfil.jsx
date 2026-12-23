@@ -587,8 +587,8 @@ const Perfil = ({ isPublic = false }) => {
               )} 
             </div>
 
-            {/* Fondo comprado: marco para el avatar (el clasico ya lo trae dibujado), en el mismo lugar */}
-            {backgroundTheme && (
+            {/* Fondo comprado: marco para el avatar (el clasico ya lo trae dibujado), en el mismo lugar. Con un marco cosmético puesto no se dibuja: chocaban. */}
+            {backgroundTheme && !equipped?.frame && (
               <div
                 className="absolute aspect-square rounded-2xl pointer-events-none"
                 style={{
@@ -630,42 +630,6 @@ const Perfil = ({ isPublic = false }) => {
                   />
                 </div>
                 <CosmeticFrame equipped={equipped} />
-                {isOwnProfile && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      Swal.fire({
-                        title: "Cambiar Foto de Perfil",
-                        input: "text",
-                        inputLabel: "Pega la URL de tu nueva imagen de perfil:",
-                        inputValue: formData.image,
-                        showCancelButton: true,
-                        confirmButtonColor: "#C9A84C",
-                        confirmButtonText: "Guardar",
-                        cancelButtonText: "Cancelar",
-                        inputValidator: (value) => {
-                          if (!value) {
-                            return "¡Debes escribir una URL!";
-                          }
-                        }
-                      }).then((result) => {
-                        if (result.isConfirmed) {
-                          const updatedData = { ...formData, image: result.value };
-                          setFormData(updatedData);
-                          dispatch(updateUserProfile(user.id, updatedData));
-                          Swal.fire({
-                            icon: "success",
-                            title: "¡Imagen actualizada!",
-                            confirmButtonColor: "#C9A84C",
-                          });
-                        }
-                      });
-                    }}
-                    className="absolute bottom-0 right-0 bg-surface-container-highest border border-outline-variant w-6 h-6 sm:w-9 sm:h-9 rounded-full flex items-center justify-center hover:bg-primary hover:text-surface-container-lowest transition-all group-hover:scale-110 cursor-pointer"
-                  >
-                    <span className="material-symbols-outlined text-[12px] sm:text-[16px]">edit</span>
-                  </button>
-                )}
               </div>
             </div>
 

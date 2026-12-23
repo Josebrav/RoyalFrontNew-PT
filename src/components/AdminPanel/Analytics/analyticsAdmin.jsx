@@ -5,6 +5,7 @@ import API_URL from "../../../api/rutaApi";
 import { getGameBySlug } from "../../../data/gamesCatalog";
 import { RANK_META } from "../../../utils/rank";
 import { timeAgo } from "../../../utils/activityLabel";
+import OnlineTimeCard from "./onlineTimeCard";
 import { HBars, Heatmap, Legend, LineChart, SERIES, SplitBar, StackedBars, fmt, fmtShort, seqColor } from "./charts";
 
 const GLASS = "rounded-2xl border border-white/10 bg-[#16151c]/80 backdrop-blur-md shadow-[0_10px_40px_rgba(0,0,0,0.35)]";
@@ -310,14 +311,14 @@ export default function AnalyticsAdmin() {
 
             {/* Retención y fichas */}
             <div className="grid gap-5 xl:grid-cols-2">
-              <Card title="¿Vuelven a jugar?" icon="replay" subtitle="De los que se registraron cada semana, qué % volvió en las semanas siguientes">
+              <Card className="xl:col-span-2" title="¿Vuelven a jugar?" icon="replay" subtitle="De los que se registraron cada semana, qué % volvió en las semanas siguientes">
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm">
                     <thead>
                       <tr className="text-left text-[0.6875rem] uppercase tracking-wider text-on-surface-variant">
                         <th className="pb-2 pr-3">Semana de registro</th>
                         <th className="pb-2 pr-3 text-right">Nuevos</th>
-                        {[1, 2, 3, 4].map((w) => (
+                        {Array.from({ length: Math.max(1, ...data.retention.map((r) => r.weeks.filter((n) => n != null).length)) }, (_, i) => i + 1).map((w) => (
                           <th key={w} className="pb-2 text-center">Sem. {w}</th>
                         ))}
                       </tr>
@@ -329,7 +330,7 @@ export default function AnalyticsAdmin() {
                             {new Date(`${r.week}T12:00:00Z`).toLocaleDateString("es-ES", { day: "numeric", month: "short" })}
                           </td>
                           <td className="py-1 pr-3 text-right tabular-nums text-on-surface-variant">{fmt(r.users)}</td>
-                          {r.weeks.map((n, i) => {
+                          {r.weeks.slice(0, Math.max(1, ...data.retention.map((x) => x.weeks.filter((n) => n != null).length))).map((n, i) => {
                             if (n == null) return <td key={i} className="p-[2px]"><div className="flex h-8 items-center justify-center rounded-[4px] bg-white/[0.02] text-[11px] text-on-surface-variant/50">—</div></td>;
                             const pct = r.users ? Math.round((n / r.users) * 100) : 0;
                             const t = Math.min(1, pct / 50);
@@ -428,6 +429,8 @@ export default function AnalyticsAdmin() {
             </div>
           </div>
         )}
+
+        <OnlineTimeCard />
       </div>
     </div>
   );
