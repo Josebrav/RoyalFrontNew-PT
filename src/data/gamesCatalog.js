@@ -5,6 +5,7 @@ import minasImage from "../assets/minas2.png";
 import pachinkaImage from "../assets/rpachinka2.png";
 import bingoImage from "../assets/bingoproxi.png";
 import ruletaImage from "../assets/ruleta.png";
+import ruletaMultiImage from "../assets/ruletamultiplicador.jpg";
 import blackjackImage from "../assets/blackjack.jpg";
 import pokerImage from "../assets/poker.jpg";
 import bichoImage from "../assets/bicho.jpg";
@@ -286,6 +287,18 @@ const ALL_GAMES = [
     playPathAliases: ["/game/royalruleta", "/game/royalroleta"],
     description:
       "Ruleta europea con mesas compartidas. Apuesta a tu número, color o docena favorita y deja girar la rueda.",
+  },
+  {
+    slug: "ruleta-multiplicador",
+    name: LOCALE === "pt" ? "Roleta Multiplicadora" : LOCALE === "en" ? "Multiplier Roulette" : "Ruleta Multiplicador",
+    category: "casino",
+    status: "active",
+    image: ruletaMultiImage,
+    icon: "bolt",
+    players: 0,
+    playPath: "/game/ruletamultiplicador",
+    description:
+      "Ruleta europea con números de la suerte: en cada ronda salen de 1 a 5 números con multiplicadores de x50 a x500. Un pleno a uno de ellos paga su multiplicador.",
   },
   {
     slug: "crazy-time-royal",

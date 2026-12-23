@@ -20,6 +20,7 @@ const EXTRA_GAME_NAMES = {
   neonparty: "Video Bingo Neon Party",
   parchis: "Parchís",
   "royal-ruleta": "Ruleta",
+  "ruleta-multiplicador": "Ruleta Multiplicador",
   bicho: "Juego del Bicho",
   gemasofgold: "Gemas of Gold",
   minas: "Minas",
