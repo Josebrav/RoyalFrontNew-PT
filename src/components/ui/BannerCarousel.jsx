@@ -25,6 +25,8 @@ export default function BannerCarousel({ fallbackSrc, className }) {
   const loadSlides = () => {
     dispatch(fetchBannerSlides()).then(setSlides).catch(() => {});
   };
+  // Mientras cargan (o si no hay ninguno) va un recuadro vacio: antes se veia la imagen por defecto
+  // (banner1 "Bienvenidos a RGAMES") cada vez que se entraba; se saco a pedido (2026-12-24).
 
   useEffect(() => {
     loadSlides();
@@ -137,7 +139,7 @@ export default function BannerCarousel({ fallbackSrc, className }) {
           />
         ))
       ) : (
-        <img src={fallbackSrc} alt="" className={className} />
+        fallbackSrc ? <img src={fallbackSrc} alt="" className={className} /> : <div className={`${className} bg-surface-container-high/40`} />
       )}
 
       {slides.length > 1 && (

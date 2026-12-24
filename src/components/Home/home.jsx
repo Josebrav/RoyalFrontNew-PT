@@ -4,7 +4,6 @@ import { useSelector, useDispatch } from "react-redux";
 import Swal from "sweetalert2";
 import axios from "axios";
 
-import banner1 from "../../assets/banner1.png";
 import logo from "../../assets/LogoOficial.PNG";
 
 import Login from "../Login/login";
@@ -381,7 +380,6 @@ export default function Home() {
             {/* Main Slide */}
             <div className="lg:col-span-8 relative rounded-xl overflow-hidden border border-outline-variant/30 group h-[320px] lg:h-full">
               <BannerCarousel
-                fallbackSrc={banner1}
                 className="absolute inset-0 w-full h-full object-cover object-center"
               />
             </div>
