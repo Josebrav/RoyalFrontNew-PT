@@ -69,6 +69,12 @@ export const HUB_SLOTS = {
     nativeHeight: 845,
     url: withPlayer("https://oceanrich.s3.us-east-2.amazonaws.com/oceanriches/index.html"),
   },
+  christmasmagic: {
+    title: "Christmas Magic",
+    nativeWidth: 1860,
+    nativeHeight: 845,
+    url: withPlayer("https://royalruleta.s3.us-east-2.amazonaws.com/christmasmagic/index.html"),
+  },
   gamerzone: {
     title: "Gamer Zone",
     nativeWidth: 1860,

@@ -135,6 +135,18 @@ export const ES_SLOT_TEXTS = {
       },
     ]),
   },
+  christmasmagic: {
+    about: [
+      "Christmas Magic es una tragamonedas navideña con 5 rodillos, 3 filas y 243 formas de ganar, con regalos, campanas, muñecos de nieve, renos y adornos. Papá Noel es el WILD y reemplaza a todos los símbolos menos al SCATTER.",
+      "Cada vez que sale Papá Noel se expande y cubre todo su rodillo, en el juego normal y en los giros gratis. Con 3, 4 o 5 SCATTER ganás 10, 12 o 15 giros gratis, y también podés comprarlos.",
+    ],
+    faq: slotFaq("Christmas Magic", [
+      {
+        q: "¿Cuándo se expande el WILD de Christmas Magic?",
+        a: "Siempre: cada Papá Noel que cae se estira y ocupa las 3 posiciones de su rodillo, tanto en el juego normal como en los giros gratis.",
+      },
+    ]),
+  },
   gamerzone: {
     about: [
       "Gamer Zone es una tragamonedas arcade de luces neón y símbolos gamer, con 5 rodillos, 3 filas y 243 formas de ganar. El WILD reemplaza a todos los símbolos menos al SCATTER.",

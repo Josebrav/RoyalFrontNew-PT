@@ -18,6 +18,7 @@ import sweetTreatsImage from "../assets/sweettreats.jpg";
 import gomitasImage from "../assets/gomitas.jpg";
 import oceanRichesImage from "../assets/oceanriches.jpg";
 import gamerZoneImage from "../assets/gamerzone.jpg";
+import christmasMagicImage from "../assets/christmasmagic.jpg";
 import royalCatsImage from "../assets/royalcats.jpg";
 import sweetFuturistImage from "../assets/sweetfuturist.jpg";
 import chocolateImage from "../assets/chocolate.jpg";
@@ -213,6 +214,19 @@ const ALL_GAMES = [
     playPath: "/game/oceanriches",
     description:
       "Tragamonedas de pesca en el fondo del mar: 243 formas de ganar. Los peces traen premios y el pescador los recoge; el pelícano los multiplica, la marea sube en los giros gratis y 3 cofres abren la pesca en el fondo.",
+  },
+  {
+    slug: "christmasmagic",
+    // Visible en el catálogo y también en el lobby Royal Slots (libre desde el nivel 1).
+    name: "Christmas Magic",
+    category: "slots",
+    status: "active",
+    image: christmasMagicImage,
+    icon: "redeem",
+    players: 0,
+    playPath: "/game/christmasmagic",
+    description:
+      "Tragamonedas navideña: 243 formas de ganar con regalos, campanas, muñecos de nieve y renos. Papá Noel es el WILD y siempre se expande a todo el rodillo; 3 SCATTER dan giros gratis.",
   },
   {
     slug: "gamerzone",

@@ -51,6 +51,10 @@ export const GAME_TEXTS = {
       title: "Ocean Riches: free fishing slot | RoyalGames",
       description: "Ocean Riches, the deep-sea fishing slot: fish with cash prizes, the fisherman who collects them, free spins and the treasure chest bonus. Play free online.",
     },
+    christmasmagic: {
+      title: "Christmas Magic: free Christmas slot | RoyalGames",
+      description: "Christmas Magic, the Christmas slot: 243 ways to win, Santa is the WILD and always expands to cover the whole reel, plus free spins. Play free online.",
+    },
     gamerzone: {
       title: "Gamer Zone: free neon arcade slot | RoyalGames",
       description: "Gamer Zone, the neon arcade slot: 243 ways to win and free spins with an expanding WILD that covers the whole reel. Play free online.",
@@ -164,6 +168,10 @@ export const GAME_TEXTS = {
     oceanriches: {
       title: "Ocean Riches: caça-níquel de pesca grátis | RoyalGames",
       description: "Ocean Riches, o caça-níquel de pesca no fundo do mar: peixes com prêmio, o pescador que os recolhe, giros grátis e o bônus do baú. Jogue grátis online.",
+    },
+    christmasmagic: {
+      title: "Christmas Magic: caça-níquel de Natal grátis | RoyalGames",
+      description: "Christmas Magic, o caça-níquel de Natal: 243 formas de ganhar, o Papai Noel é o WILD e sempre se expande pelo rolo inteiro, e giros grátis. Jogue grátis online.",
     },
     gamerzone: {
       title: "Gamer Zone: caça-níquel arcade neon grátis | RoyalGames",
