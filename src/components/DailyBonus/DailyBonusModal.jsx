@@ -1,4 +1,5 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { preloadImages } from "../../utils/preloadImages";
 import axios from "axios";
 import API_URL from "../../api/rutaApi";
 import { playCoinSound } from "../../utils/coinSound";
@@ -213,6 +214,17 @@ export default function DailyBonusModal({ day, onClose, onClaimed }) {
   const [claiming, setClaiming] = useState(false);
   const buttonRef = useRef(null);
   const dayImage = DAY_IMAGES[Math.min(Math.max(day, 1), 7) - 1];
+  // El cartel aparece recién con el arte ya bajado (si no, se ve un recuadro vacío que se va llenando).
+  // Si el arte falla igual se muestra, para no perder el bono.
+  const [ready, setReady] = useState(USE_CODE_PANEL);
+  useEffect(() => {
+    if (USE_CODE_PANEL) return undefined;
+    let alive = true;
+    preloadImages([dayImage, botonReclamar, chip]).then(() => alive && setReady(true));
+    return () => {
+      alive = false;
+    };
+  }, [dayImage]);
 
   const handleClaim = async () => {
     if (claiming) return;
@@ -231,6 +243,8 @@ export default function DailyBonusModal({ day, onClose, onClaimed }) {
       onClaimed?.({ error: error?.response?.data?.message || t("dailyBonus.error") });
     }
   };
+
+  if (!ready) return null;
 
   return (
     <div className="fixed inset-0 z-[200] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">

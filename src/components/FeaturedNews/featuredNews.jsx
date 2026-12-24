@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { preloadImages } from "../../utils/preloadImages";
 import { createPortal } from "react-dom";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
@@ -50,7 +51,10 @@ export default function FeaturedNews() {
       .then(({ data }) => {
         const a = data?.article;
         if (cancelled || !a?.imageUrl || wasSeenToday(a.id)) return;
-        setPending(a);
+        // Recién se muestra con el banner ya bajado: si no carga, no aparece (ni se marca como vista).
+        preloadImages([a.imageUrl]).then((ok) => {
+          if (!cancelled && ok) setPending(a);
+        });
       })
       .catch(() => {});
     return () => {
