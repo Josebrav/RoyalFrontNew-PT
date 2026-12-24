@@ -64,7 +64,7 @@ export const GAME_TEXTS = {
       description: "Free online roulette with shared tables. Bet with free chips and play live with other players.",
     },
     "ruleta-multiplicador": {
-      title: "Multiplier Roulette: lucky numbers up to x500 | RoyalGames",
+      title: "Roulette x1234: lucky numbers up to x500 | RoyalGames",
       description: "European roulette with lucky numbers: every round 1 to 5 numbers get multipliers from x50 to x500. A straight-up bet on one of them pays its multiplier.",
     },
     blackjack: {
@@ -178,7 +178,7 @@ export const GAME_TEXTS = {
       description: "Roleta online grátis com mesas compartilhadas. Aposte com fichas de presente e jogue ao vivo com outros jogadores.",
     },
     "ruleta-multiplicador": {
-      title: "Roleta Multiplicadora: números da sorte até x500 | RoyalGames",
+      title: "Roleta x1234: números da sorte até x500 | RoyalGames",
       description: "Roleta europeia com números da sorte: a cada rodada saem de 1 a 5 números com multiplicadores de x50 a x500. Um pleno em um deles paga o multiplicador.",
     },
     blackjack: {

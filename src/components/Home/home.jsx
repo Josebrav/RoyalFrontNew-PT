@@ -23,7 +23,7 @@ import BannerCarousel from "../ui/BannerCarousel";
 import { GAMES_CATALOG, CATEGORY_META, CATEGORY_ORDER, getDisplayedPlayers, getGameBySlug } from "../../data/gamesCatalog";
 import { useOrderedGames } from "../../data/gameOrder";
 import GameOrderEditor from "../ui/GameOrderEditor";
-import { fetchUserProfile, getUserByEmail } from "../../redux/actions";
+import { fetchUserProfile, getUserByEmail, updateSiteContentImage } from "../../redux/actions";
 import API_URL from "../../api/rutaApi";
 import { useAuth } from "../../context/oauthContext";
 import { t } from "../../i18n/strings";
@@ -50,6 +50,14 @@ const PODIUM_LIGHT = [
 ];
 const PODIUM_REST_LIGHT = { c: "#7c3aed", bg: "linear-gradient(90deg, rgba(139,92,246,0.16), rgba(139,92,246,0.04))" };
 
+// Iconos chicos de la lista de juegos (160x160, recortados sobre el logo de cada miniatura). Un admin/mod
+// puede reemplazarlos desde el lápiz de cada fila (se guardan en site-content games.<slug>.icon).
+const GAME_ICONS = Object.fromEntries(
+  Object.entries(import.meta.glob("../../assets/game-icons/*.webp", { eager: true, import: "default" }))
+    .map(([p, url]) => [p.split("/").pop().replace(/\.webp$/, ""), url])
+);
+const ICON_TYPES = ["image/jpeg", "image/png", "image/webp"];
+
 export default function Home() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -67,6 +75,46 @@ export default function Home() {
     const cover = siteContent?.[`games.${game.slug}.cover`];
     return cover?.type === "image" && cover.imageUrl ? cover.imageUrl : game.image;
   };
+  // Icono de la lista: el subido por un admin/mod, si no el generado, si no la miniatura/portada.
+  const gameIconSrc = (game) => {
+    const own = siteContent?.[`games.${game.slug}.icon`];
+    if (own?.type === "image" && own.imageUrl) return own.imageUrl;
+    return GAME_ICONS[game.slug] || cardFallback(game, true);
+  };
+  const canEditIcons = currentUser?.role === "admin" || currentUser?.role === "mod";
+  const handleEditIcon = async (game) => {
+    const { value: file } = await Swal.fire({
+      title: `Icono de ${game.name}`,
+      text: "Imagen cuadrada, 160×160px o más (se ve redonda de 40px). JPG, PNG o WEBP.",
+      input: "file",
+      inputAttributes: { accept: "image/jpeg,image/png,image/webp" },
+      showCancelButton: true,
+      confirmButtonText: "Subir",
+      cancelButtonText: "Cancelar",
+      inputValidator: (f) => {
+        if (!f) return "Elegí un archivo.";
+        if (!ICON_TYPES.includes(f.type)) return "Formato no permitido. Usá JPG, PNG o WEBP.";
+        if (f.size > 5 * 1024 * 1024) return "El archivo pesa más de 5MB.";
+      },
+      ...swalThemeConfig,
+    });
+    if (!file) return;
+    try {
+      await dispatch(updateSiteContentImage(`games.${game.slug}.icon`, file));
+    } catch {
+      Swal.fire({ title: "Error", text: "No se pudo subir el icono.", icon: "error", ...swalThemeConfig });
+    }
+  };
+  const iconEditButton = (game) => canEditIcons && (
+    <button
+      type="button"
+      onClick={() => handleEditIcon(game)}
+      title="Cambiar icono"
+      className="absolute left-8 bottom-0.5 z-10 w-5 h-5 rounded-full bg-black/75 border border-white/30 text-primary flex items-center justify-center cursor-pointer p-0 hover:scale-110 transition-transform"
+    >
+      <span className="material-symbols-outlined text-[12px]">edit</span>
+    </button>
+  );
   const allOrderedGames = useOrderedGames();
   // Lista del inicio agrupada por categoria (una columna por categoria, en el orden de CATEGORY_ORDER)
   const homeGames = allOrderedGames.filter((game) => game.showOnHome !== false);
@@ -418,8 +466,8 @@ export default function Home() {
                       </h3>
                       <div className="flex flex-col gap-2">
                         {active.map((game) => (
+                          <div key={game.slug} className="relative">
                           <button
-                            key={game.slug}
                             type="button"
                             onClick={() => handlePlayGame(game.playPath, game.name)}
                             title={game.name}
@@ -429,8 +477,8 @@ export default function Home() {
                             onMouseLeave={(e) => { e.currentTarget.style.background = `${meta.accent}14`; }}
                           >
                             <span className="w-10 h-10 rounded-full overflow-hidden flex-shrink-0 border-2 bg-surface-container-high" style={{ borderColor: `${meta.accent}88` }}>
-                              {cardFallback(game, true) ? (
-                                <img src={cardFallback(game, true)} alt="" loading="lazy" className="w-full h-full object-cover object-[center_35%]" />
+                              {gameIconSrc(game) ? (
+                                <img src={gameIconSrc(game)} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover object-[center_35%]" />
                               ) : (
                                 <span className="w-full h-full flex items-center justify-center material-symbols-outlined text-[20px] text-on-surface-variant">{game.icon}</span>
                               )}
@@ -441,19 +489,21 @@ export default function Home() {
                               {new Intl.NumberFormat("es-ES").format(getDisplayedPlayers(game))}
                             </span>
                           </button>
+                          {iconEditButton(game)}
+                          </div>
                         ))}
                         {/* Juegos que todavía no salieron: misma fila, en gris y sin jugar */}
                         {soon.map((game) => (
+                          <div key={game.slug} className="relative">
                           <button
-                            key={game.slug}
                             type="button"
                             onClick={() => navigate(`/juegos/${game.slug}`)}
                             title={`${game.name} · ${t("catalog.proximamente")}`}
                             className="w-full flex items-center gap-3 pl-1.5 pr-4 py-1.5 rounded-full text-left cursor-pointer border-0 bg-surface-container-high/50 opacity-60 hover:opacity-85 transition-opacity"
                           >
                             <span className="w-10 h-10 rounded-full overflow-hidden flex-shrink-0 border-2 border-outline-variant/30 grayscale bg-surface-container-high">
-                              {cardFallback(game, true) ? (
-                                <img src={cardFallback(game, true)} alt="" loading="lazy" className="w-full h-full object-cover object-[center_35%]" />
+                              {gameIconSrc(game) ? (
+                                <img src={gameIconSrc(game)} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover object-[center_35%]" />
                               ) : (
                                 <span className="w-full h-full flex items-center justify-center material-symbols-outlined text-[20px] text-on-surface-variant">{game.icon}</span>
                               )}
@@ -461,6 +511,8 @@ export default function Home() {
                             <span className="flex-1 min-w-0 font-semibold text-[0.95rem] leading-tight text-on-surface-variant">{game.name}</span>
                             <span className="material-symbols-outlined text-[18px] text-on-surface-variant flex-shrink-0">schedule</span>
                           </button>
+                          {iconEditButton(game)}
+                          </div>
                         ))}
                       </div>
                     </div>

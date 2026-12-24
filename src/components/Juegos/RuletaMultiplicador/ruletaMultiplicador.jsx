@@ -10,7 +10,7 @@ const RuletaMultiplicador = () => {
   const chat = useChatToken(currentUser?.id);
   const gameURL = `https://royalruleta.s3.us-east-2.amazonaws.com/ruletamulti/index.html?jugadorID=${jugadorID}&chatToken=${encodeURIComponent(chat.token)}`;
 
-  return <GameFrame src={jugadorID && chat.ready ? gameURL : null} title="Ruleta Multiplicador" nativeWidth={2377} nativeHeight={1080} />;
+  return <GameFrame src={jugadorID && chat.ready ? gameURL : null} title="Ruleta x1234" nativeWidth={2377} nativeHeight={1080} />;
 };
 
 export default RuletaMultiplicador;

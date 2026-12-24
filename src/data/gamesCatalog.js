@@ -290,7 +290,7 @@ const ALL_GAMES = [
   },
   {
     slug: "ruleta-multiplicador",
-    name: LOCALE === "pt" ? "Roleta Multiplicadora" : LOCALE === "en" ? "Multiplier Roulette" : "Ruleta Multiplicador",
+    name: LOCALE === "pt" ? "Roleta x1234" : LOCALE === "en" ? "Roulette x1234" : "Ruleta x1234",
     category: "casino",
     status: "active",
     image: ruletaMultiImage,

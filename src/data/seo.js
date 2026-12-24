@@ -54,7 +54,7 @@ export const GAME_SEO = {
     description: "Ruleta online gratis con mesas compartidas. Apostá con fichas de regalo y jugá con otros jugadores en vivo.",
   },
   "ruleta-multiplicador": {
-    title: "Ruleta Multiplicador: números de la suerte hasta x500 | RoyalJuegos",
+    title: "Ruleta x1234: números de la suerte hasta x500 | RoyalJuegos",
     description: "Ruleta europea con números de la suerte: en cada ronda salen de 1 a 5 números con multiplicadores de x50 a x500. Un pleno a uno de ellos paga su multiplicador.",
   },
   blackjack: {

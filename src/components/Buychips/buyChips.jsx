@@ -971,194 +971,10 @@ export default function BuyChips() {
             {activeTab === "deposit" && !regionLoading && (
               <div className="space-y-5 text-left">
 
-                {/* Franja 1: país, medio de pago, balance y rango */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-
-                  {/* Step 1: Payment country (primero: los precios de los paquetes dependen de él) */}
-                  <div className="lg:col-span-5 rounded-2xl border border-[#22d3ee]/35 bg-gradient-to-br from-[#06b6d4]/15 to-[#0a0b18]/60 p-3">
-                    <label className="text-xs font-bold text-[#67e8f9] mb-2 block uppercase tracking-wider">
-                      <StepBadge n={1} color="#06b6d4" />{viewerIsAdmin ? "País desde el que pagás" : "Tu país"}
-                    </label>
-                    {!viewerIsAdmin && (
-                      <div className="flex items-center gap-3 px-3 py-2.5 rounded-xl border-2 border-[#22d3ee] bg-[#06b6d4]/15">
-                        <span className="material-symbols-outlined text-[#67e8f9]">public</span>
-                        <span className="min-w-0">
-                          <span className="block text-sm font-bold text-white">{regionConfig.label}</span>
-                          <span className="block text-[0.6875rem] text-on-surface-variant">
-                            Opciones de compra disponibles según desde dónde te conectás.
-                          </span>
-                        </span>
-                      </div>
-                    )}
-                    {viewerIsAdmin && (
-                    <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
-                      {REGION_ORDER.map((key) => (
-                        <button
-                          key={key}
-                          type="button"
-                          onClick={() => setChosenRegion(key)}
-                          aria-pressed={region === key}
-                          className={`px-2 py-2.5 rounded-xl text-xs font-bold border-2 transition-all cursor-pointer ${
-                            region === key
-                              ? "bg-gradient-to-b from-[#67e8f9] to-[#0891b2] border-[#a5f3fc] text-[#04232a] shadow-[0_0_14px_rgba(34,211,238,0.6)]"
-                              : "bg-[#0a0b18]/60 border-[#22d3ee]/25 text-on-surface-variant hover:border-[#22d3ee]/70 hover:text-white"
-                          }`}
-                        >
-                          {PAYMENT_REGIONS[key].label}
-                        </button>
-                      ))}
-                    </div>
-                    )}
-                    {viewerIsAdmin && detectedRegion && (
-                      <p className="mt-1.5 text-[0.6875rem] text-on-surface-variant">
-                        Tu conexión: {PAYMENT_REGIONS[detectedRegion].label}. Como admin podés elegir otro país para probar; los jugadores solo ven el suyo.
-                      </p>
-                    )}
-                  </div>
-
-                  {/* Step 2: Payment method (antes de los paquetes: define la moneda de los precios) */}
-                  <div className="lg:col-span-4 rounded-2xl border border-[#a78bfa]/35 bg-gradient-to-br from-[#8b5cf6]/18 to-[#0a0b18]/60 p-3">
-                    <label className="text-xs font-bold text-[#c4b5fd] mb-2 block uppercase tracking-wider">
-                      <StepBadge n={2} color="#8b5cf6" />Medio de Pago
-                    </label>
-                    {availableMethods.length === 0 && (
-                      <p className="text-xs text-on-surface-variant">
-                        Todavía no hay medios de pago disponibles para {regionConfig.label}.
-                      </p>
-                    )}
-                    <div className="grid grid-cols-2 gap-2">
-                      {mercadoPago && (
-                        <button
-                          type="button"
-                          onClick={() => setPaymentMethod("mercadopago")}
-                          aria-pressed={paymentMethod === "mercadopago"}
-                          className={`glass-card relative px-2.5 py-2 rounded-xl flex items-center gap-2 text-left border-2 transition-all cursor-pointer ${
-                            paymentMethod === "mercadopago"
-                              ? "border-[#a78bfa] bg-[#8b5cf6]/25 shadow-[0_0_14px_rgba(139,92,246,0.55)]"
-                              : "border-[#a78bfa]/25 opacity-75 hover:opacity-100 hover:border-[#a78bfa]/70"
-                          }`}
-                        >
-                          {paymentMethod === "mercadopago" && <SelectedMark />}
-                          <span className="w-8 h-8 rounded-full bg-white flex items-center justify-center flex-shrink-0">
-                            <MercadoPagoLogo className="w-5 h-5" />
-                          </span>
-                          <span className="min-w-0">
-                            <span className="block text-xs font-bold text-white">Mercado Pago</span>
-                            <span className="block text-[0.625rem] text-on-surface-variant">Pagás en {mercadoPago.currency}</span>
-                          </span>
-                        </button>
-                      )}
-                      {asaasAvailable && (
-                        <button
-                          type="button"
-                          onClick={() => setPaymentMethod("asaas")}
-                          aria-pressed={paymentMethod === "asaas"}
-                          className={`glass-card relative px-2.5 py-2 rounded-xl flex items-center gap-2 text-left border-2 transition-all cursor-pointer ${
-                            paymentMethod === "asaas"
-                              ? "border-[#a78bfa] bg-[#8b5cf6]/25 shadow-[0_0_14px_rgba(139,92,246,0.55)]"
-                              : "border-[#a78bfa]/25 opacity-75 hover:opacity-100 hover:border-[#a78bfa]/70"
-                          }`}
-                        >
-                          {paymentMethod === "asaas" && <SelectedMark />}
-                          <span className="w-8 h-8 rounded-full bg-[#32BCAD] flex items-center justify-center flex-shrink-0">
-                            <span className="material-symbols-outlined text-[18px] text-white">qr_code_2</span>
-                          </span>
-                          <span className="min-w-0">
-                            <span className="block text-xs font-bold text-white">Pix ou cartão</span>
-                            <span className="block text-[0.625rem] text-on-surface-variant">Pague em reais (R$)</span>
-                          </span>
-                        </button>
-                      )}
-                      {PAYPAL_CLIENT_ID && (
-                        <button
-                          type="button"
-                          onClick={() => setPaymentMethod("paypal")}
-                          aria-pressed={paymentMethod === "paypal"}
-                          className={`glass-card relative px-2.5 py-2 rounded-xl flex items-center gap-2 text-left border-2 transition-all cursor-pointer ${
-                            paymentMethod === "paypal"
-                              ? "border-[#a78bfa] bg-[#8b5cf6]/25 shadow-[0_0_14px_rgba(139,92,246,0.55)]"
-                              : "border-[#a78bfa]/25 opacity-75 hover:opacity-100 hover:border-[#a78bfa]/70"
-                          }`}
-                        >
-                          {paymentMethod === "paypal" && <SelectedMark />}
-                          <span className="w-8 h-8 rounded-full bg-white flex items-center justify-center flex-shrink-0">
-                            <PayPalLogo className="w-4 h-4" />
-                          </span>
-                          <span className="min-w-0">
-                            <span className="block text-xs font-bold text-white">PayPal</span>
-                            <span className="block text-[0.625rem] text-on-surface-variant">Pagás en {paypalCurrency} · cuenta o tarjeta</span>
-                          </span>
-                        </button>
-                      )}
-                      {xsolla.methods.map((m) => {
-                        const value = XSOLLA_PREFIX + m.key;
-                        return (
-                          <button
-                            key={value}
-                            type="button"
-                            onClick={() => setPaymentMethod(value)}
-                            aria-pressed={paymentMethod === value}
-                            title={m.label}
-                            className={`glass-card relative px-2.5 py-2 rounded-xl flex items-center gap-2 text-left border-2 transition-all cursor-pointer ${
-                              paymentMethod === value
-                                ? "border-[#a78bfa] bg-[#8b5cf6]/25 shadow-[0_0_14px_rgba(139,92,246,0.55)]"
-                                : "border-[#a78bfa]/25 opacity-75 hover:opacity-100 hover:border-[#a78bfa]/70"
-                            }`}
-                          >
-                            {paymentMethod === value && <SelectedMark />}
-                            <XsollaMethodIcon methodKey={m.key} />
-                            <span className="min-w-0">
-                              <span className="block text-xs font-bold text-white">{m.label}</span>
-                              <span className="block text-[0.625rem] text-on-surface-variant">Pagás en {xsollaCurrencyText(m.currency)}</span>
-                            </span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  {/* Balance y rango */}
-                  <div className="lg:col-span-3 rounded-2xl border border-[#34d399]/30 bg-gradient-to-br from-[#10b981]/12 to-[#0a0b18]/60 p-3">
-                    <p className="text-xs font-bold text-[#6ee7b7] mb-2 uppercase tracking-wider">Tu cuenta</p>
-                    <div className="grid grid-cols-2 gap-2">
-                    <div className="px-3 py-2 rounded-xl border border-[#34d399]/30 bg-gradient-to-br from-[#10b981]/25 to-[#064e3b]/30">
-                      <p className="text-[0.625rem] text-[#a7f3d0] uppercase tracking-wider font-bold">Mi Balance</p>
-                      <p className="text-sm font-bold text-white leading-tight break-all">
-                        {new Intl.NumberFormat('es-ES').format(currentUser?.chips || 0)}
-                      </p>
-                      <p className="text-[0.625rem] text-green-400">Disponible para jugar</p>
-                    </div>
-                    <div className="px-3 py-2 rounded-xl border border-[#60a5fa]/30 bg-gradient-to-br from-[#3b82f6]/25 to-[#1e3a8a]/30">
-                      <div className="flex items-center justify-between gap-1">
-                        <p className="text-[0.625rem] text-on-surface-variant uppercase tracking-wider font-bold">Rango</p>
-                        <RankBadge tier={rankStatus?.rank || currentUser?.rank} size="sm" />
-                      </div>
-                      {nextRank ? (
-                        <>
-                          <div className="bg-surface-container-lowest border border-outline-variant/10 rounded-full h-1.5 w-full overflow-hidden mt-2">
-                            <div className="royal-gold-gradient h-full rounded-full" style={{ width: `${rankProgressPercentage}%` }}></div>
-                          </div>
-                          <p className="mt-1 text-[0.625rem] text-on-surface-variant">{rankProgressPercentage}% hacia {nextRank.label}</p>
-                        </>
-                      ) : (
-                        <p className="mt-2 text-[0.625rem] text-primary">Rango máximo alcanzado</p>
-                      )}
-                      <button
-                        type="button"
-                        onClick={() => navigate("/rangos")}
-                        className="mt-1 text-[0.625rem] font-bold text-primary underline cursor-pointer bg-transparent border-0 p-0"
-                      >
-                        {rankBonusPercent > 0 ? `+${rankBonusPercent}% fichas por tu rango` : "¿Cómo subo de rango?"}
-                      </button>
-                    </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Franja 2: paquetes, todos en una fila en pantallas grandes */}
+                {/* Franja 1: paquetes, todos en una fila en pantallas grandes (arriba de todo) */}
                 <div>
                   <label className="text-xs font-bold text-[#f9a8d4] mb-2 block uppercase tracking-wider">
-                    <StepBadge n={3} color="#ec4899" />Selecciona un Paquete de Fichas
+                    <StepBadge n={1} color="#ec4899" />Selecciona un Paquete de Fichas
                   </label>
                   {freeRecharge && (
                     <div className="w-full mb-4 rounded-xl border-2 border-[#4ade80] bg-gradient-to-r from-[#16a34a]/35 via-[#15803d]/25 to-[#065f46]/30 p-3 flex items-center gap-3 text-left shadow-[0_0_22px_rgba(74,222,128,0.35)]">
@@ -1297,6 +1113,190 @@ export default function BuyChips() {
                         </div>
                       );
                     })}
+                  </div>
+                </div>
+
+                {/* Franja 2: país, medio de pago, balance y rango (debajo de los paquetes, a pedido) */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+
+                  {/* Step 1: Payment country (primero: los precios de los paquetes dependen de él) */}
+                  <div className="lg:col-span-5 rounded-2xl border border-[#22d3ee]/35 bg-gradient-to-br from-[#06b6d4]/15 to-[#0a0b18]/60 p-3">
+                    <label className="text-xs font-bold text-[#67e8f9] mb-2 block uppercase tracking-wider">
+                      <StepBadge n={2} color="#06b6d4" />{viewerIsAdmin ? "País desde el que pagás" : "Tu país"}
+                    </label>
+                    {!viewerIsAdmin && (
+                      <div className="flex items-center gap-3 px-3 py-2.5 rounded-xl border-2 border-[#22d3ee] bg-[#06b6d4]/15">
+                        <span className="material-symbols-outlined text-[#67e8f9]">public</span>
+                        <span className="min-w-0">
+                          <span className="block text-sm font-bold text-white">{regionConfig.label}</span>
+                          <span className="block text-[0.6875rem] text-on-surface-variant">
+                            Opciones de compra disponibles según desde dónde te conectás.
+                          </span>
+                        </span>
+                      </div>
+                    )}
+                    {viewerIsAdmin && (
+                    <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
+                      {REGION_ORDER.map((key) => (
+                        <button
+                          key={key}
+                          type="button"
+                          onClick={() => setChosenRegion(key)}
+                          aria-pressed={region === key}
+                          className={`px-2 py-2.5 rounded-xl text-xs font-bold border-2 transition-all cursor-pointer ${
+                            region === key
+                              ? "bg-gradient-to-b from-[#67e8f9] to-[#0891b2] border-[#a5f3fc] text-[#04232a] shadow-[0_0_14px_rgba(34,211,238,0.6)]"
+                              : "bg-[#0a0b18]/60 border-[#22d3ee]/25 text-on-surface-variant hover:border-[#22d3ee]/70 hover:text-white"
+                          }`}
+                        >
+                          {PAYMENT_REGIONS[key].label}
+                        </button>
+                      ))}
+                    </div>
+                    )}
+                    {viewerIsAdmin && detectedRegion && (
+                      <p className="mt-1.5 text-[0.6875rem] text-on-surface-variant">
+                        Tu conexión: {PAYMENT_REGIONS[detectedRegion].label}. Como admin podés elegir otro país para probar; los jugadores solo ven el suyo.
+                      </p>
+                    )}
+                  </div>
+
+                  {/* Step 2: Payment method (antes de los paquetes: define la moneda de los precios) */}
+                  <div className="lg:col-span-4 rounded-2xl border border-[#a78bfa]/35 bg-gradient-to-br from-[#8b5cf6]/18 to-[#0a0b18]/60 p-3">
+                    <label className="text-xs font-bold text-[#c4b5fd] mb-2 block uppercase tracking-wider">
+                      <StepBadge n={3} color="#8b5cf6" />Medio de Pago
+                    </label>
+                    {availableMethods.length === 0 && (
+                      <p className="text-xs text-on-surface-variant">
+                        Todavía no hay medios de pago disponibles para {regionConfig.label}.
+                      </p>
+                    )}
+                    <div className="grid grid-cols-2 gap-2">
+                      {mercadoPago && (
+                        <button
+                          type="button"
+                          onClick={() => setPaymentMethod("mercadopago")}
+                          aria-pressed={paymentMethod === "mercadopago"}
+                          className={`glass-card relative px-2.5 py-2 rounded-xl flex items-center gap-2 text-left border-2 transition-all cursor-pointer ${
+                            paymentMethod === "mercadopago"
+                              ? "border-[#a78bfa] bg-[#8b5cf6]/25 shadow-[0_0_14px_rgba(139,92,246,0.55)]"
+                              : "border-[#a78bfa]/25 opacity-75 hover:opacity-100 hover:border-[#a78bfa]/70"
+                          }`}
+                        >
+                          {paymentMethod === "mercadopago" && <SelectedMark />}
+                          <span className="w-8 h-8 rounded-full bg-white flex items-center justify-center flex-shrink-0">
+                            <MercadoPagoLogo className="w-5 h-5" />
+                          </span>
+                          <span className="min-w-0">
+                            <span className="block text-xs font-bold text-white">Mercado Pago</span>
+                            <span className="block text-[0.625rem] text-on-surface-variant">Pagás en {mercadoPago.currency}</span>
+                          </span>
+                        </button>
+                      )}
+                      {asaasAvailable && (
+                        <button
+                          type="button"
+                          onClick={() => setPaymentMethod("asaas")}
+                          aria-pressed={paymentMethod === "asaas"}
+                          className={`glass-card relative px-2.5 py-2 rounded-xl flex items-center gap-2 text-left border-2 transition-all cursor-pointer ${
+                            paymentMethod === "asaas"
+                              ? "border-[#a78bfa] bg-[#8b5cf6]/25 shadow-[0_0_14px_rgba(139,92,246,0.55)]"
+                              : "border-[#a78bfa]/25 opacity-75 hover:opacity-100 hover:border-[#a78bfa]/70"
+                          }`}
+                        >
+                          {paymentMethod === "asaas" && <SelectedMark />}
+                          <span className="w-8 h-8 rounded-full bg-[#32BCAD] flex items-center justify-center flex-shrink-0">
+                            <span className="material-symbols-outlined text-[18px] text-white">qr_code_2</span>
+                          </span>
+                          <span className="min-w-0">
+                            <span className="block text-xs font-bold text-white">Pix ou cartão</span>
+                            <span className="block text-[0.625rem] text-on-surface-variant">Pague em reais (R$)</span>
+                          </span>
+                        </button>
+                      )}
+                      {PAYPAL_CLIENT_ID && (
+                        <button
+                          type="button"
+                          onClick={() => setPaymentMethod("paypal")}
+                          aria-pressed={paymentMethod === "paypal"}
+                          className={`glass-card relative px-2.5 py-2 rounded-xl flex items-center gap-2 text-left border-2 transition-all cursor-pointer ${
+                            paymentMethod === "paypal"
+                              ? "border-[#a78bfa] bg-[#8b5cf6]/25 shadow-[0_0_14px_rgba(139,92,246,0.55)]"
+                              : "border-[#a78bfa]/25 opacity-75 hover:opacity-100 hover:border-[#a78bfa]/70"
+                          }`}
+                        >
+                          {paymentMethod === "paypal" && <SelectedMark />}
+                          <span className="w-8 h-8 rounded-full bg-white flex items-center justify-center flex-shrink-0">
+                            <PayPalLogo className="w-4 h-4" />
+                          </span>
+                          <span className="min-w-0">
+                            <span className="block text-xs font-bold text-white">PayPal</span>
+                            <span className="block text-[0.625rem] text-on-surface-variant">Pagás en {paypalCurrency} · cuenta o tarjeta</span>
+                          </span>
+                        </button>
+                      )}
+                      {xsolla.methods.map((m) => {
+                        const value = XSOLLA_PREFIX + m.key;
+                        return (
+                          <button
+                            key={value}
+                            type="button"
+                            onClick={() => setPaymentMethod(value)}
+                            aria-pressed={paymentMethod === value}
+                            title={m.label}
+                            className={`glass-card relative px-2.5 py-2 rounded-xl flex items-center gap-2 text-left border-2 transition-all cursor-pointer ${
+                              paymentMethod === value
+                                ? "border-[#a78bfa] bg-[#8b5cf6]/25 shadow-[0_0_14px_rgba(139,92,246,0.55)]"
+                                : "border-[#a78bfa]/25 opacity-75 hover:opacity-100 hover:border-[#a78bfa]/70"
+                            }`}
+                          >
+                            {paymentMethod === value && <SelectedMark />}
+                            <XsollaMethodIcon methodKey={m.key} />
+                            <span className="min-w-0">
+                              <span className="block text-xs font-bold text-white">{m.label}</span>
+                              <span className="block text-[0.625rem] text-on-surface-variant">Pagás en {xsollaCurrencyText(m.currency)}</span>
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Balance y rango */}
+                  <div className="lg:col-span-3 rounded-2xl border border-[#34d399]/30 bg-gradient-to-br from-[#10b981]/12 to-[#0a0b18]/60 p-3">
+                    <p className="text-xs font-bold text-[#6ee7b7] mb-2 uppercase tracking-wider">Tu cuenta</p>
+                    <div className="grid grid-cols-2 gap-2">
+                    <div className="px-3 py-2 rounded-xl border border-[#34d399]/30 bg-gradient-to-br from-[#10b981]/25 to-[#064e3b]/30">
+                      <p className="text-[0.625rem] text-[#a7f3d0] uppercase tracking-wider font-bold">Mi Balance</p>
+                      <p className="text-sm font-bold text-white leading-tight break-all">
+                        {new Intl.NumberFormat('es-ES').format(currentUser?.chips || 0)}
+                      </p>
+                      <p className="text-[0.625rem] text-green-400">Disponible para jugar</p>
+                    </div>
+                    <div className="px-3 py-2 rounded-xl border border-[#60a5fa]/30 bg-gradient-to-br from-[#3b82f6]/25 to-[#1e3a8a]/30">
+                      <div className="flex items-center justify-between gap-1">
+                        <p className="text-[0.625rem] text-on-surface-variant uppercase tracking-wider font-bold">Rango</p>
+                        <RankBadge tier={rankStatus?.rank || currentUser?.rank} size="sm" />
+                      </div>
+                      {nextRank ? (
+                        <>
+                          <div className="bg-surface-container-lowest border border-outline-variant/10 rounded-full h-1.5 w-full overflow-hidden mt-2">
+                            <div className="royal-gold-gradient h-full rounded-full" style={{ width: `${rankProgressPercentage}%` }}></div>
+                          </div>
+                          <p className="mt-1 text-[0.625rem] text-on-surface-variant">{rankProgressPercentage}% hacia {nextRank.label}</p>
+                        </>
+                      ) : (
+                        <p className="mt-2 text-[0.625rem] text-primary">Rango máximo alcanzado</p>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => navigate("/rangos")}
+                        className="mt-1 text-[0.625rem] font-bold text-primary underline cursor-pointer bg-transparent border-0 p-0"
+                      >
+                        {rankBonusPercent > 0 ? `+${rankBonusPercent}% fichas por tu rango` : "¿Cómo subo de rango?"}
+                      </button>
+                    </div>
+                    </div>
                   </div>
                 </div>
 
