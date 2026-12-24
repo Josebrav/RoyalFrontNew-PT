@@ -1,16 +1,16 @@
 // Fondos de perfil (cabecera 16:9 detras del avatar). Los precios y quien compro que los maneja el servidor
 // (modulo profile-backgrounds); aca solo van las imagenes y el color del marco del avatar de cada uno.
 // "clasico" = el banner de siempre segun el rango (ese ya trae su marco dibujado).
-import dulces from "../assets/fondos/dulces.jpg";
-import gamer from "../assets/fondos/gamer.jpg";
-import navidad from "../assets/fondos/navidad.jpg";
-import pesca from "../assets/fondos/pesca.jpg";
-import oriental from "../assets/fondos/oriental.jpg";
-import gomitas from "../assets/fondos/gomitas.jpg";
-import chocolate from "../assets/fondos/chocolate.jpg";
-import vegas from "../assets/fondos/vegas.jpg";
-import sakura from "../assets/fondos/sakura.jpg";
-import grafiti from "../assets/fondos/grafiti.jpg";
+import dulces from "../assets/fondos/dulces.webp";
+import gamer from "../assets/fondos/gamer.webp";
+import navidad from "../assets/fondos/navidad.webp";
+import pesca from "../assets/fondos/pesca.webp";
+import oriental from "../assets/fondos/oriental.webp";
+import gomitas from "../assets/fondos/gomitas.webp";
+import chocolate from "../assets/fondos/chocolate.webp";
+import vegas from "../assets/fondos/vegas.webp";
+import sakura from "../assets/fondos/sakura.webp";
+import grafiti from "../assets/fondos/grafiti.webp";
 
 export const PROFILE_BACKGROUNDS = {
   dulces: { image: dulces, frame: "#ff5fb8", glow: "rgba(255,95,184,0.75)" },

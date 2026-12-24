@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import rgamesLogo from '../../assets/LogoOficial.PNG';
+import rgamesLogo from '../../assets/LogoOficial.webp';
 import { t } from '../../i18n/strings';
 import { SOCIAL_LINKS, FacebookIcon, InstagramIcon } from '../ui/SocialIcons';
 
@@ -54,7 +54,7 @@ function Footer() {
         {/* Links grid */}
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-12 text-sm uppercase tracking-widest font-bold">
           <div className="flex flex-col gap-4">
-            <h5 className="text-white mb-2 font-black">{t("footer.conserjeria")}</h5>
+            <h2 className="text-white mb-2 font-black">{t("footer.conserjeria")}</h2>
             <Link className="text-on-surface-variant hover:text-primary transition-colors normal-case font-normal" to="/contacto">
               {t("footer.contacto")}
             </Link>
@@ -66,7 +66,7 @@ function Footer() {
             </Link>
           </div>
           <div className="flex flex-col gap-4">
-            <h5 className="text-white mb-2 font-black">{t("footer.protocolo")}</h5>
+            <h2 className="text-white mb-2 font-black">{t("footer.protocolo")}</h2>
             <Link className="text-on-surface-variant hover:text-primary transition-colors normal-case font-normal" to="/privacidad">
               {t("footer.privacidad")}
             </Link>
@@ -81,7 +81,7 @@ function Footer() {
             </Link>
           </div>
           <div className="flex flex-col gap-4">
-            <h5 className="text-white mb-2 font-black">{t("footer.empresa")}</h5>
+            <h2 className="text-white mb-2 font-black">{t("footer.empresa")}</h2>
             <Link className="text-on-surface-variant hover:text-primary transition-colors normal-case font-normal" to="/trabaja-con-nosotros">
               {t("footer.trabaja")}
             </Link>

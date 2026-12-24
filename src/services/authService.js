@@ -96,7 +96,9 @@ export const authService = {
       {},
       { headers: { 'X-Refresh': '1' } },
     );
-    const { access_token } = response.data;
+    const { access_token } = response.data || {};
+    // Sin sesion el back responde 200 con access_token null (antes era un 401): se trata igual que un fallo.
+    if (!access_token) throw new Error("No hay sesión");
     tokenStore.set(access_token);
     return access_token;
   },

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import { useLocation } from "react-router-dom";
-import logo from "../../assets/LogoOficial.PNG";
+import logo from "../../assets/LogoOficial.webp";
 
 export const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.royaljuegos.app";
 
@@ -46,7 +46,8 @@ export default function AppDownloadGate() {
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[100000] flex items-center justify-center p-5 overflow-y-auto"
+      // keep-dark: la pantalla es oscura en los dos temas (sin esto el tema claro le oscurecia las letras)
+      className="keep-dark fixed inset-0 z-[100000] flex items-center justify-center p-5 overflow-y-auto"
       style={{ background: "radial-gradient(90% 60% at 50% 20%, rgba(124,58,237,0.45), rgba(7,6,26,0.97) 70%)", backdropFilter: "blur(10px)" }}
     >
       <style>{GATE_CSS}</style>
@@ -92,7 +93,6 @@ export default function AppDownloadGate() {
             target="_blank"
             rel="noopener noreferrer"
             className="gate-play relative mt-6 flex items-center justify-center gap-3 w-full rounded-2xl bg-black py-3 px-4 no-underline active:scale-95 transition-transform"
-            aria-label="Disponible en Google Play"
           >
             <PlayLogo />
             <span className="text-left leading-none">
@@ -101,7 +101,7 @@ export default function AppDownloadGate() {
             </span>
           </a>
 
-          <button type="button" onClick={dismiss} className="relative mt-4 bg-transparent border-0 text-[#8f8aa8] text-xs underline cursor-pointer">
+          <button type="button" onClick={dismiss} className="relative mt-4 bg-transparent border-0 text-[#b9b3d4] text-xs underline cursor-pointer">
             Seguir en la web
           </button>
         </div>

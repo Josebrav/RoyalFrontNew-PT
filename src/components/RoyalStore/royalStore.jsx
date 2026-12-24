@@ -1,3 +1,4 @@
+import ChakraScope from "../ui/ChakraScope";
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { Box, Spinner, Center } from "@chakra-ui/react";
@@ -11,7 +12,7 @@ import { tokenStore } from "../../api/tokenStore";
 const VESTIDOR_URL = "https://baazaar.s3.us-east-2.amazonaws.com/vestidor/index.html";
 const VESTIDOR_TEST_URL = (import.meta.env.VITE_VESTIDOR_TEST_URL || "").trim();
 
-const RoyalStore = () => {
+const RoyalStoreInner = () => {
   const currentUser = useSelector((state) => state.currentUser);
   const jugadorID = currentUser?.id || "default-id";
   const isStaff = currentUser?.role === "admin" || currentUser?.role === "mod";
@@ -84,5 +85,12 @@ const RoyalStore = () => {
     </Box>
   );
 };
+
+// Chakra solo aca adentro (ver ui/ChakraScope).
+const RoyalStore = () => (
+  <ChakraScope>
+    <RoyalStoreInner />
+  </ChakraScope>
+);
 
 export default RoyalStore;

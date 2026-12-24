@@ -9,7 +9,7 @@ import {
 import { useDispatch, useSelector } from "react-redux";
 import { useMemo } from "react";
 import { useNavigate } from "react-router-dom";
-import chips from "../../assets/chips.png";
+import chips from "../../assets/chips.webp";
 import Select from 'react-select';
 import { useAuth } from "../../context/oauthContext";
 import Swal from "sweetalert2";

@@ -4,8 +4,8 @@ import axios from "axios";
 import API_URL from "../../api/rutaApi";
 import { UPDATE_USER_PROFILE } from "../../redux/actions/action.types";
 import { profileBackgroundImage } from "../../data/profileBackgrounds";
-import panel from "../../assets/fondos/panel.jpg";
-import chipsIcon from "../../assets/chips.png";
+import panel from "../../assets/fondos/panel.webp";
+import chipsIcon from "../../assets/chips.webp";
 
 // Zonas del arte del panel (cuadrado): ventana, barra del precio, flechas y el piso donde va el boton.
 const WINDOW = { left: "9.7%", top: "26.5%", width: "81.1%", height: "31.6%" };

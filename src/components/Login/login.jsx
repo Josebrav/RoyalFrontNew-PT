@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
-import logo from "../../assets/LogoOficial.PNG";
+import logo from "../../assets/LogoOficial.webp";
 import { useAuth } from "../../context/oauthContext";
 import { useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";

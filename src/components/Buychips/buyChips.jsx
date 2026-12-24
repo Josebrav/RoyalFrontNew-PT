@@ -10,14 +10,14 @@ import { RANK_META } from "../../utils/rank";
 import useRankStatus from "../../utils/useRankStatus";
 
 // Import local image assets representing chip packages
-import quinientosmil from "../../assets/500000.jpg";
-import millon from "../../assets/millon.jpg";
-import cincomillones from "../../assets/5millones.jpg";
-import quincemillones from "../../assets/15millones.jpg";
-import cincuentamillones from "../../assets/50millones.jpg";
-import doscincuenta from "../../assets/250millones.jpg";
-import billon from "../../assets/1billon.jpg";
-import veinticeisb from "../../assets/26billones.jpg";
+import quinientosmil from "../../assets/500000.webp";
+import millon from "../../assets/millon.webp";
+import cincomillones from "../../assets/5millones.webp";
+import quincemillones from "../../assets/15millones.webp";
+import cincuentamillones from "../../assets/50millones.webp";
+import doscincuenta from "../../assets/250millones.webp";
+import billon from "../../assets/1billon.webp";
+import veinticeisb from "../../assets/26billones.webp";
 import { useAuth } from "../../context/oauthContext";
 import {
   PayPalLogo,

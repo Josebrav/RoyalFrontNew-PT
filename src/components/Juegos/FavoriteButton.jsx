@@ -1,9 +1,10 @@
+import ChakraScope from "../ui/ChakraScope";
 import { IconButton } from "@chakra-ui/react";
 import { FaHeart, FaRegHeart } from "react-icons/fa";
 import { useDispatch, useSelector } from "react-redux";
 import { addFavoriteGame, removeFavoriteGame, fetchFavoriteGames} from "../../redux/actions";
 
-export default function FavoriteButton({  gameId, isFavorite }) {
+function FavoriteButtonInner({ gameId, isFavorite }) {
   const dispatch = useDispatch();
   const currentUserId = useSelector((state) => state.currentUser?.id);
 
@@ -36,5 +37,14 @@ export default function FavoriteButton({  gameId, isFavorite }) {
         handleFavoriteToggle();
       }}
     />
+  );
+}
+
+// Chakra solo aca adentro (ver ui/ChakraScope).
+export default function FavoriteButton(props) {
+  return (
+    <ChakraScope>
+      <FavoriteButtonInner {...props} />
+    </ChakraScope>
   );
 }

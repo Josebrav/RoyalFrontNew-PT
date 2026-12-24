@@ -6,13 +6,13 @@ import { playCoinSound } from "../../utils/coinSound";
 
 import { t } from "../../i18n/strings";
 import { LOCALE } from "../../i18n/locale";
-import chip from "../../assets/dailyBonus/chip.png";
+import chip from "../../assets/dailyBonus/chip.webp";
 
 // Arte por idioma: dia1_en.png / botonReclamar_pt.png, etc. Si falta la version del idioma se usa la
 // española (dia1.png). Con eager + import default Vite solo empaqueta las imagenes que existen.
-const ART = import.meta.glob("../../assets/dailyBonus/*.png", { eager: true, import: "default" });
+const ART = import.meta.glob("../../assets/dailyBonus/*.webp", { eager: true, import: "default" });
 const art = (name) =>
-  ART[`../../assets/dailyBonus/${name}_${LOCALE}.png`] ?? ART[`../../assets/dailyBonus/${name}.png`];
+  ART[`../../assets/dailyBonus/${name}_${LOCALE}.webp`] ?? ART[`../../assets/dailyBonus/${name}.webp`];
 
 const DAY_IMAGES = [1, 2, 3, 4, 5, 6, 7].map((n) => art(`dia${n}`));
 const botonReclamar = art("botonReclamar");

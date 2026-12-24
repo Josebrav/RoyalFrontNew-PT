@@ -1,18 +1,18 @@
 import { LOCALE } from "../i18n/locale";
 import { GAME_TEXTS } from "./gameTexts";
-import rjImage from "../assets/rj.png";
-import minasImage from "../assets/minas2.png";
-import pachinkaImage from "../assets/rpachinka2.png";
-import bingoImage from "../assets/bingoproxi.png";
-import ruletaImage from "../assets/ruleta.png";
-import ruletaMultiImage from "../assets/ruletamultiplicador.jpg";
+import rjImage from "../assets/rj.webp";
+import minasImage from "../assets/minas2.webp";
+import pachinkaImage from "../assets/rpachinka2.webp";
+import bingoImage from "../assets/bingoproxi.webp";
+import ruletaImage from "../assets/ruleta.webp";
+import ruletaMultiImage from "../assets/ruletamultiplicador.webp";
 import blackjackImage from "../assets/blackjack.jpg";
 import pokerImage from "../assets/poker.jpg";
 import bichoImage from "../assets/bicho.jpg";
 import buracoImage from "../assets/buraco.jpg";
 import triviaImage from "../assets/trivia.jpg";
-import gemaOfGoldImage from "../assets/gemaOfGold.png";
-import dominoImage from "../assets/domino.png";
+import gemaOfGoldImage from "../assets/gemaOfGold.webp";
+import dominoImage from "../assets/domino.webp";
 import jokerWildsImage from "../assets/jokerwilds.jpg";
 import sweetTreatsImage from "../assets/sweettreats.jpg";
 import gomitasImage from "../assets/gomitas.jpg";
@@ -26,9 +26,9 @@ import videoBingoImage from "../assets/videobingo.jpg";
 import chinchonImage from "../assets/chinchon.jpg";
 import parchisImage from "../assets/parchis.jpg";
 // Portadas de emergencia (centro de la pantalla de carga): las subidas estaban en Cloudinary, que quedo desactivado.
-import royalSlotsCover from "../assets/cover-royalslots.jpg";
+import royalSlotsCover from "../assets/cover-royalslots.webp";
 import santaWildsCover from "../assets/cover-santawilds.jpg";
-import sugarCalaveraCover from "../assets/cover-sugarcalavera.jpg";
+import sugarCalaveraCover from "../assets/cover-sugarcalavera.webp";
 import furiaOlimpoCover from "../assets/cover-furiaolimpo.jpg";
 
 // `chipClassName` es la misma paleta pero como píldora (fondo + borde translúcidos), para donde

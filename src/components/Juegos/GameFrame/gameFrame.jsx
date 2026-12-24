@@ -1,3 +1,4 @@
+import ChakraScope from "../../ui/ChakraScope";
 import { useRef, useState, useEffect, useMemo } from "react";
 import { Box, Spinner, Center } from "@chakra-ui/react";
 import { useSelector } from "react-redux";
@@ -134,7 +135,7 @@ function useReloadWhenStale() {
 // the old 100%/scroll behavior.
 // onBack (opcional): muestra un boton arriba a la izquierda para volver (ej. de una slot al lobby
 // de Royal Slots, que vive en esta misma pagina).
-export default function GameFrame({ src, title, nativeWidth, nativeHeight, onBack, backLabel = "Volver" }) {
+function GameFrameInner({ src, title, nativeWidth, nativeHeight, onBack, backLabel = "Volver" }) {
   const wrapperRef = useRef(null);
   const scaleContainerRef = useRef(null);
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -380,5 +381,14 @@ export default function GameFrame({ src, title, nativeWidth, nativeHeight, onBac
         </Center>
       )}
     </Box>
+  );
+}
+
+// Chakra solo aca adentro (ver ui/ChakraScope).
+export default function GameFrame(props) {
+  return (
+    <ChakraScope>
+      <GameFrameInner {...props} />
+    </ChakraScope>
   );
 }

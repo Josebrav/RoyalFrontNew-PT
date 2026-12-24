@@ -4,7 +4,7 @@ import { useSelector, useDispatch } from "react-redux";
 import Swal from "sweetalert2";
 import axios from "axios";
 
-import logo from "../../assets/LogoOficial.PNG";
+import logo from "../../assets/LogoOficial.webp";
 
 import Login from "../Login/login";
 import RegistroForm from "../Register/register";
@@ -307,7 +307,6 @@ export default function Home() {
 
   // --- RENDERING CONFIG ---
 
-  console.log("[Home] render, auth.loading=", auth.loading, "currentUser?.id=", currentUser?.id, "isGuestPreview=", isGuestPreview);
 
   // Todavía no sabemos si hay sesión o no (ver comentario junto a `auth` arriba) — ni landing de
   // invitado ni dashboard todavía, solo un loader, para no pasar de una pantalla a otra de golpe.
@@ -442,7 +441,8 @@ export default function Home() {
                   <GameOrderEditor />
                   <button
                     onClick={() => navigate('/juegos')}
-                    className="h-8 px-3 rounded-lg bg-[#8b5cf6]/20 border border-[#a78bfa]/40 flex items-center gap-1 hover:bg-[#8b5cf6]/40 transition-colors text-[#c4b5fd] cursor-pointer text-xs font-bold"
+                    className="h-8 px-3 rounded-lg bg-[#8b5cf6]/20 border border-[#a78bfa]/40 flex items-center gap-1 hover:bg-[#8b5cf6]/40 transition-colors cursor-pointer text-xs font-bold"
+                    style={{ color: isLightTheme ? "#5b21b6" : "#c4b5fd" }}
                   >
                     {t("home.dashboard.allCategories")}
                     <span className="material-symbols-outlined text-sm">chevron_right</span>
@@ -453,6 +453,8 @@ export default function Home() {
               <div className="columns-1 sm:columns-2 lg:columns-3 gap-x-5">
                 {categories.map((c) => {
                   const meta = CATEGORY_META[c];
+                  // Numero de jugadores: en tema claro el tono oscuro de la categoria (el claro no se leia sobre el fondo)
+                  const countColor = isLightTheme ? (c === "bingo" ? "#9a3412" : meta.accentTo) : meta.accent;
                   const list = homeGames.filter((game) => game.category === c);
                   const active = list.filter((game) => game.status === "active");
                   const soon = list.filter((game) => game.status !== "active");
@@ -482,7 +484,7 @@ export default function Home() {
                               )}
                             </span>
                             <span className="flex-1 min-w-0 font-semibold text-[0.95rem] leading-tight text-on-surface group-hover:underline">{game.name}</span>
-                            <span className="flex items-center gap-0.5 text-xs font-bold flex-shrink-0" style={{ color: meta.accent }}>
+                            <span className="flex items-center gap-0.5 text-xs font-bold flex-shrink-0" style={{ color: countColor }}>
                               <span className="material-symbols-outlined text-[15px]" style={{ fontVariationSettings: "'FILL' 1" }}>person</span>
                               {new Intl.NumberFormat("es-ES").format(getDisplayedPlayers(game))}
                             </span>
@@ -497,7 +499,7 @@ export default function Home() {
                             type="button"
                             onClick={() => navigate(`/juegos/${game.slug}`)}
                             title={`${game.name} · ${t("catalog.proximamente")}`}
-                            className="w-full flex items-center gap-3 pl-1.5 pr-4 py-1.5 rounded-full text-left cursor-pointer border-0 bg-surface-container-high/50 opacity-60 hover:opacity-85 transition-opacity"
+                            className="w-full flex items-center gap-3 pl-1.5 pr-4 py-1.5 rounded-full text-left cursor-pointer border-0 bg-surface-container-high/50 hover:bg-surface-container-high transition-colors"
                           >
                             <span className="w-10 h-10 rounded-full overflow-hidden flex-shrink-0 border-2 border-outline-variant/30 grayscale bg-surface-container-high">
                               {gameIconSrc(game) ? (

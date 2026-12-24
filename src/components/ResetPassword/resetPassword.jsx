@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import axios from "axios";
 import Swal from "sweetalert2";
-import logo from "../../assets/logo.png";
+import logo from "../../assets/logo.webp";
 import API_URL from "../../api/rutaApi";
 import { swalThemeConfig } from "../../utils/formatters";
 

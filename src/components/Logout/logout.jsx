@@ -1,3 +1,4 @@
+import ChakraScope from "../ui/ChakraScope";
 import { IconButton, Button, Stack } from "@chakra-ui/react";
 import { FaSignOutAlt } from "react-icons/fa";
 import { useDispatch } from "react-redux";
@@ -6,7 +7,7 @@ import { useNavigate } from "react-router-dom";
 import { logout } from "../../redux/actions";
 import Swal from "sweetalert2";
 
-const LogOut = ({ insideMenu }) => {
+const LogOutInner = ({ insideMenu }) => {
   const navigate = useNavigate();
   const auth = useAuth();
   const dispatch = useDispatch();
@@ -50,5 +51,12 @@ const LogOut = ({ insideMenu }) => {
     </Stack>
   );
 };
+
+// Chakra solo aca adentro (ver ui/ChakraScope).
+const LogOut = (props) => (
+  <ChakraScope>
+    <LogOutInner {...props} />
+  </ChakraScope>
+);
 
 export default LogOut;

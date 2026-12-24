@@ -1,8 +1,8 @@
 import { Box, Image } from "@chakra-ui/react";
-import banner1 from '../../assets/banner1.jpg';
-import banner2 from '../../assets/b1.jpg';
-import banner3 from '../../assets/banner3.jpg';
-import banner4 from '../../assets/bingoprox.jpg';
+import banner1 from '../../assets/banner1.webp';
+import banner2 from '../../assets/b1.webp';
+import banner3 from '../../assets/banner3.webp';
+import banner4 from '../../assets/bingoprox.webp';
 import "slick-carousel/slick/slick.css"; 
 import "slick-carousel/slick/slick-theme.css";
 import Slider from "react-slick";

@@ -6,7 +6,7 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { promo1millon, getUserByEmail } from "../../redux/actions";
 import { validateNick, validateEmail, validatePassword } from "./validate";
-import logo from "../../assets/LogoOficial.PNG";
+import logo from "../../assets/LogoOficial.webp";
 import { t } from "../../i18n/strings";
 import { renderGoogleButton } from "../../utils/googleSignIn";
 import { takeAfterAuth } from "../../utils/afterAuth";

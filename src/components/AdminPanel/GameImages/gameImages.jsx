@@ -1,5 +1,11 @@
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import axios from "axios";
+import Swal from "sweetalert2";
+import API_URL from "../../../api/rutaApi";
+import { fetchSiteContent } from "../../../redux/actions";
+import { swalThemeConfig } from "../../../utils/formatters";
 import EditableImage from "../../ui/EditableImage";
 import { GAMES_CATALOG, CATEGORY_META, CATEGORY_ORDER } from "../../../data/gamesCatalog";
 
@@ -8,6 +14,43 @@ export default function GameImages() {
   const navigate = useNavigate();
   const currentUser = useSelector((state) => state.currentUser);
   const canAccess = currentUser?.role === "admin" || currentUser?.role === "mod";
+  const dispatch = useDispatch();
+  const [optimizing, setOptimizing] = useState(false);
+
+  // Re-sube achicadas y en WEBP las imagenes que se subieron antes de que el back las optimizara solo
+  // (POST /site-content/optimize-images). Las originales quedan guardadas en S3.
+  const handleOptimize = async () => {
+    const { isConfirmed } = await Swal.fire({
+      title: "Optimizar imágenes subidas",
+      text: "Achica y pasa a WEBP los banners, miniaturas, noticias y ofertas de más de 200 KB, para que la página cargue más rápido. Se ven igual. Puede tardar un par de minutos.",
+      icon: "question",
+      showCancelButton: true,
+      confirmButtonText: "Optimizar",
+      cancelButtonText: "Cancelar",
+      ...swalThemeConfig,
+    });
+    if (!isConfirmed) return;
+    setOptimizing(true);
+    try {
+      const { data } = await axios.post(`${API_URL}/site-content/optimize-images`, null, { timeout: 10 * 60 * 1000 });
+      dispatch(fetchSiteContent());
+      Swal.fire({
+        title: "Listo",
+        text: `Revisadas: ${data.checked}. Optimizadas: ${data.optimized} (${Math.round(data.savedKb / 1024)} MB menos).${data.failed ? ` Fallaron: ${data.failed}.` : ""}`,
+        icon: "success",
+        ...swalThemeConfig,
+      });
+    } catch (error) {
+      Swal.fire({
+        title: "No terminó de responder",
+        text: error.response?.data?.message || "El servidor puede seguir optimizando en segundo plano. Recargá la página en unos minutos.",
+        icon: "info",
+        ...swalThemeConfig,
+      });
+    } finally {
+      setOptimizing(false);
+    }
+  };
 
   if (!canAccess) {
     return (
@@ -37,6 +80,17 @@ export default function GameImages() {
               del detalle. Incluye los juegos próximos para poder dejarles las imágenes listas antes de que se activen.
             </p>
           </div>
+          <div className="flex items-center gap-2 flex-shrink-0">
+          {currentUser?.role === "admin" && (
+            <button
+              onClick={handleOptimize}
+              disabled={optimizing}
+              className="px-5 py-2.5 rounded-xl border border-primary/40 text-primary font-label-lg hover:bg-primary/10 transition-all flex items-center gap-2 disabled:opacity-60 disabled:cursor-wait cursor-pointer bg-transparent"
+            >
+              <span className={`material-symbols-outlined text-[18px] ${optimizing ? "animate-spin" : ""}`}>{optimizing ? "progress_activity" : "compress"}</span>
+              {optimizing ? "Optimizando…" : "Optimizar imágenes subidas"}
+            </button>
+          )}
           <button
             onClick={() => navigate('/admin/dashboard')}
             className="px-6 py-2.5 rounded-xl border border-outline-variant/30 text-on-surface font-label-lg hover:bg-surface-variant/20 transition-all flex items-center gap-2 flex-shrink-0"
@@ -44,6 +98,7 @@ export default function GameImages() {
             <span className="material-symbols-outlined text-[18px]">dashboard</span>
             Volver al Panel
           </button>
+          </div>
         </div>
 
         <div className="space-y-10">

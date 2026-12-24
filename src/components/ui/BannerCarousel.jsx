@@ -143,17 +143,22 @@ export default function BannerCarousel({ fallbackSrc, className }) {
       )}
 
       {slides.length > 1 && (
-        <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1.5">
+        <div className="absolute bottom-1 left-1/2 -translate-x-1/2 z-10 flex items-center">
+          {/* Cada puntito es un boton de 24px (facil de tocar con el dedo) con el punto chico adentro */}
           {slides.map((slide, i) => (
             <button
               key={slide.id}
               type="button"
+              aria-label={`Banner ${i + 1} de ${slides.length}`}
+              aria-current={i === currentIndex ? "true" : undefined}
               onClick={(e) => {
                 e.stopPropagation();
                 setCurrentIndex(i);
               }}
-              className={`w-2 h-2 rounded-full border-0 cursor-pointer transition-all ${i === currentIndex ? "bg-primary w-5" : "bg-white/40"}`}
-            />
+              className="h-6 min-w-6 px-[3px] flex items-center justify-center bg-transparent border-0 p-0 cursor-pointer"
+            >
+              <span className={`block h-2 rounded-full transition-all ${i === currentIndex ? "bg-primary w-5" : "bg-white/40 w-2"}`} />
+            </button>
           ))}
         </div>
       )}

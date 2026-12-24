@@ -1,6 +1,7 @@
 import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import seoBuild from './seo-build.js'
+import iconSubsetCheck from './icon-subset-check.js'
 
 // Únicas variables de entorno que llegan al navegador. Vercel agrega solo muchas VITE_VERCEL_*
 // (usuario de GitHub, mensaje del commit, URL de preview...) y Vite metía TODAS las VITE_* en la
@@ -17,6 +18,8 @@ export default defineConfig(({ mode }) => {
       react(),
       // index.html, robots.txt y sitemap.xml propios de cada sitio (espanol, portugues, ingles).
       seoBuild(env.VITE_SITE_LOCALE || "es"),
+      // Avisa si se usa un icono de Material Symbols que no esta en el subconjunto de index.html.
+      iconSubsetCheck(),
     ],
     // Prefijo que no usa nadie: así Vite no expone automáticamente ninguna variable.
     envPrefix: 'RG_PUBLIC_ONLY_VIA_DEFINE_',

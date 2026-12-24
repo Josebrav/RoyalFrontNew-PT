@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -8,6 +6,17 @@ html, body, #root {
   width: 100%;
   margin: 0;
   padding: 0;
+}
+
+/* Estilos globales que antes ponía Chakra UI (su ChakraProvider envolvía todo el sitio; ahora solo
+   envuelve los componentes que lo usan, ver components/ui/ChakraScope.jsx). */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+*, *::before, *::after {
+  word-wrap: break-word;
 }
 
 * {

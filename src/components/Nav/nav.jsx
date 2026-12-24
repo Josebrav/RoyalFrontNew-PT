@@ -1,5 +1,5 @@
-import logo from '../../assets/LogoOficial.PNG';
-import chips from '../../assets/chips.png';
+import logo from '../../assets/LogoOficial.webp';
+import chips from '../../assets/chips.webp';
 import AvatarImg from '../Avatar/avatarImg';
 import { CosmeticFrame, avatarSrcWith, useEquippedCosmetics } from '../../utils/cosmetics';
 import { useSelector, useDispatch } from "react-redux";

@@ -1,7 +1,6 @@
 import ThemeChoice from "./components/ThemeChoice/themeChoice";
 import { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { createPortal } from 'react-dom';
-import { Container } from '@chakra-ui/react';
 import { useLocation, useNavigate, Route, Routes, Navigate } from 'react-router-dom';
 import { LOCALE } from './i18n/locale';
 import Nav from './components/Nav/nav';
@@ -18,7 +17,7 @@ import ChristmasGiftNotice from './components/ChristmasGift/christmasGiftNotice'
 import OfferBanner from './components/OfferBanner/offerBanner';
 import AppDownloadGate from './components/AppDownloadGate/appDownloadGate';
 import FeaturedNews from './components/FeaturedNews/featuredNews';
-import regaloBienvenida from '../src/assets/regalobienvenida.png';
+import regaloBienvenida from '../src/assets/regalobienvenida.webp';
 import { useSelector, useDispatch } from 'react-redux';
 import { fetchSiteContent, getUserByEmail } from './redux/actions';
 import { HUB_ORIGINS } from './data/slotHub';
@@ -274,18 +273,12 @@ function App() {
     setShowWelcomeGift(false);
   };
 
+  // Antes era un <Container> de Chakra. Todo en clases: un style con "background" hace que el tema
+  // claro lo trate como fondo oscuro y le devuelva el blanco a los textos (ver theme-light.css).
   return (
-    <Container
-      bg="transparent"
-      color="var(--site-ink)"
-      className="site-shell bg-background text-on-background"
-      maxW="100%"
-      w="100%"
-      mt={0}
-      p={0}
-      display="flex"
-      flexDirection="column"
-      minH="100vh"
+    <div
+      className="site-shell bg-transparent text-on-background w-full max-w-full mx-auto mt-0 p-0 flex flex-col min-h-screen"
+      style={{ color: "var(--site-ink)" }}
     >
       <AuthProvider>
         <div className="flex flex-col flex-1">
@@ -438,7 +431,7 @@ function App() {
           document.body
         )}
       </AuthProvider>
-    </Container>
+    </div>
   );
 }
 

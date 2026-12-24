@@ -9,6 +9,10 @@ export default function Snowfall() {
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext("2d");
     if (!ctx) return undefined;
+    // Con "reducir movimiento" activado en el sistema, sin nieve.
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return undefined;
+    // En celular (pantalla tactil) se dibuja a ~30 cuadros por segundo: la nieve se ve igual y gasta la mitad.
+    const minFrameMs = window.matchMedia?.("(pointer: coarse)").matches ? 33 : 0;
 
     let width = 0;
     let height = 0;
@@ -43,6 +47,10 @@ export default function Snowfall() {
 
     const draw = (time) => {
       if (!running) return;
+      if (minFrameMs && last && time - last < minFrameMs) {
+        frame = requestAnimationFrame(draw);
+        return;
+      }
       const dt = last ? Math.min((time - last) / 1000, 0.05) : 0;
       last = time;
       ctx.clearRect(0, 0, width, height);
@@ -78,12 +86,23 @@ export default function Snowfall() {
       if (running) frame = requestAnimationFrame(draw);
     };
 
-    resize();
-    window.addEventListener("resize", resize);
-    document.addEventListener("visibilitychange", onVisibility);
-    frame = requestAnimationFrame(draw);
+    // Arranca cuando la página ya cargó (no compite con la carga inicial del celular).
+    let started = false;
+    const start = () => {
+      if (started || !running) return;
+      started = true;
+      resize();
+      window.addEventListener("resize", resize);
+      document.addEventListener("visibilitychange", onVisibility);
+      frame = requestAnimationFrame(draw);
+    };
+    const idle = window.requestIdleCallback
+      ? window.requestIdleCallback(start, { timeout: 3500 })
+      : window.setTimeout(start, 1500);
     return () => {
       running = false;
+      if (window.cancelIdleCallback) window.cancelIdleCallback(idle);
+      else window.clearTimeout(idle);
       cancelAnimationFrame(frame);
       window.removeEventListener("resize", resize);
       document.removeEventListener("visibilitychange", onVisibility);

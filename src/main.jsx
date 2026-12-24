@@ -2,7 +2,6 @@ import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { reloadOnceForNewVersion } from "./utils/chunkReload";
 import App from './App.jsx'
-import { ChakraProvider } from '@chakra-ui/react';
 import { BrowserRouter } from 'react-router-dom';
 
 import store from './redux/store/index.js';
@@ -29,9 +28,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
   <Provider store={store}>
 
   <BrowserRouter>
-  <ChakraProvider>
     <App />
-  </ChakraProvider>
   </BrowserRouter>
 
   </Provider>
