@@ -60,16 +60,17 @@ export default function Home() {
   const podiumRest = isLightTheme ? PODIUM_REST_LIGHT : PODIUM_REST;
   // Sin miniatura propia, las tarjetas usan la portada que ya se habia subido (games.<slug>.cover).
   const siteContent = useSelector((state) => state.siteContent);
-  const cardFallback = (game) => {
+  // withThumb: tambien prueba la miniatura subida (games.<slug>.thumbnail), para los iconos de la lista.
+  const cardFallback = (game, withThumb = false) => {
+    const thumb = withThumb ? siteContent?.[`games.${game.slug}.thumbnail`] : null;
+    if (thumb?.type === "image" && thumb.imageUrl) return thumb.imageUrl;
     const cover = siteContent?.[`games.${game.slug}.cover`];
     return cover?.type === "image" && cover.imageUrl ? cover.imageUrl : game.image;
   };
   const allOrderedGames = useOrderedGames();
-  // Filtro por categoria (botones al lado del titulo de la lista): null = todos
-  const [category, setCategory] = useState(null);
+  // Lista del inicio agrupada por categoria (una columna por categoria, en el orden de CATEGORY_ORDER)
   const homeGames = allOrderedGames.filter((game) => game.showOnHome !== false);
   const categories = CATEGORY_ORDER.filter((c) => homeGames.some((game) => game.category === c));
-  const orderedGames = category ? allOrderedGames.filter((game) => game.category === category) : allOrderedGames;
   // Al recargar la página, restaurar la sesión (canjear la cookie httpOnly por un access token
   // nuevo) es async — mientras tanto currentUser?.id todavía es falsy en Redux, así que sin este
   // chequeo se alcanzaba a pintar la landing de invitado (con el botón de Iniciar Sesión) un
@@ -380,140 +381,96 @@ export default function Home() {
           {/* Caja de Navidad: solo mientras el back la dé como disponible para este jugador */}
           <ChristmasGiftCard />
 
-          {/* Juegos + Top Ganadores/Conectados: una sola grilla. En pantallas grandes el panel de la
-              derecha ocupa las 2 ultimas columnas de las primeras filas y las tarjetas siguen por debajo
-              de el, a todo el ancho (juegos activos y despues los proximos, en gris). */}
-          <div className="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-6 gap-6">
-              <div className="col-span-2 md:col-span-4 xl:col-start-1 xl:row-start-1 flex items-center justify-between gap-3">
-                <div className="flex items-center gap-x-4 gap-y-2 flex-wrap min-w-0">
+          {/* Juegos en lista por categoría (columnas tipo lobby: icono, nombre y jugadores en una píldora)
+              + Top Ganadores/Conectados a la derecha en pantallas grandes. */}
+          <div className="grid grid-cols-1 xl:grid-cols-6 gap-6 items-start">
+            <div className="xl:col-span-4 min-w-0">
+              <div className="flex items-center justify-between gap-3 mb-5">
                 <h2 className="font-headline-sm text-headline-sm flex items-center gap-2 text-transparent bg-clip-text bg-gradient-to-r from-[#ffe08f] via-[#f9a8d4] to-[#7dd3fc]">
                   <span className="w-8 h-8 rounded-lg inline-flex items-center justify-center bg-gradient-to-br from-[#8b5cf6] to-[#06b6d4] shadow-[0_0_14px_rgba(139,92,246,0.55)] material-symbols-outlined text-[18px] text-white" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
                   <EditableText contentKey="home.dashboard.popularGamesTitle" as="span">
                     {t("home.dashboard.popularGamesTitle")}
                   </EditableText>
                 </h2>
-                <div className="flex items-center gap-1.5 flex-wrap">
-                  {[null, ...categories].map((c) => {
-                    const on = category === c;
-                    const meta = c ? CATEGORY_META[c] : null;
-                    return (
-                      <button
-                        key={c || "todos"}
-                        type="button"
-                        onClick={() => setCategory(c)}
-                        aria-pressed={on}
-                        className={`px-3 py-1 rounded-full text-[0.75rem] font-bold uppercase tracking-wider border transition-colors cursor-pointer ${on ? "text-white border-transparent" : "text-on-surface-variant border-white/15 bg-white/5 hover:text-white hover:border-white/40"}`}
-                        style={on ? { background: meta ? `linear-gradient(90deg, ${meta.accent}, ${meta.accentTo})` : "linear-gradient(90deg, #8b5cf6, #06b6d4)" } : undefined}
-                      >
-                        {c ? t(`catalog.category.${c}`) : t("home.dashboard.allCategories")}
-                      </button>
-                    );
-                  })}
-                </div>
-                </div>
                 <div className="flex gap-2 items-center flex-shrink-0">
                   <GameOrderEditor />
                   <button
                     onClick={() => navigate('/juegos')}
-                    className="w-8 h-8 rounded-lg bg-[#8b5cf6]/20 border border-[#a78bfa]/40 flex items-center justify-center hover:bg-[#8b5cf6]/40 transition-colors text-[#c4b5fd] cursor-pointer"
+                    className="h-8 px-3 rounded-lg bg-[#8b5cf6]/20 border border-[#a78bfa]/40 flex items-center gap-1 hover:bg-[#8b5cf6]/40 transition-colors text-[#c4b5fd] cursor-pointer text-xs font-bold"
                   >
-                    <span className="material-symbols-outlined text-sm">chevron_left</span>
-                  </button>
-                  <button
-                    onClick={() => navigate('/juegos')}
-                    className="w-8 h-8 rounded-lg bg-[#06b6d4]/20 border border-[#22d3ee]/40 flex items-center justify-center hover:bg-[#06b6d4]/40 transition-colors text-[#67e8f9] cursor-pointer"
-                  >
+                    {t("home.dashboard.allCategories")}
                     <span className="material-symbols-outlined text-sm">chevron_right</span>
                   </button>
                 </div>
               </div>
 
-                {orderedGames.filter((game) => game.status === "active" && game.showOnHome !== false).map((game) => (
-                  <div
-                    key={game.slug}
-                    className="group relative rounded-xl overflow-hidden border-2 transition-all duration-200 hover:-translate-y-1"
-                    style={{
-                      borderColor: `${CATEGORY_META[game.category].accent}66`,
-                      background: `linear-gradient(180deg, #13152a, ${CATEGORY_META[game.category].accentTo}55)`,
-                      boxShadow: `0 6px 18px ${CATEGORY_META[game.category].accent}22`,
-                    }}
-                    onMouseEnter={(e) => { e.currentTarget.style.borderColor = CATEGORY_META[game.category].accent; e.currentTarget.style.boxShadow = `0 0 24px ${CATEGORY_META[game.category].accent}88`; }}
-                    onMouseLeave={(e) => { e.currentTarget.style.borderColor = `${CATEGORY_META[game.category].accent}66`; e.currentTarget.style.boxShadow = `0 6px 18px ${CATEGORY_META[game.category].accent}22`; }}
-                  >
-                    <div className="aspect-[3/4] overflow-hidden">
-                      <EditableImage
-                        contentKey={`games.${game.slug}.thumbnail`}
-                        fallbackSrc={cardFallback(game)}
-                        fallbackIcon={game.icon}
-                        alt={game.name}
-                        className="w-full h-full object-cover"
-                        recommendedSize="600×800px aprox. (vertical), JPG o PNG"
-                      />
-                    </div>
-                    <div className="p-3 text-left">
-                      <span
-                        className="inline-block text-[0.625rem] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full mb-1.5 text-white"
-                        style={{ background: `linear-gradient(90deg, ${CATEGORY_META[game.category].accent}, ${CATEGORY_META[game.category].accentTo})` }}
-                      >
-                        {t(`catalog.category.${game.category}`)}
-                      </span>
-                      <div className="flex items-center justify-between gap-2">
-                        <h4 className="font-bold text-label-lg font-label-lg truncate text-white min-w-0">{game.name}</h4>
-                        <span className="flex items-center gap-1 text-[0.6875rem] text-on-surface-variant flex-shrink-0">
-                          <span className="material-symbols-outlined text-[13px]">person</span>
-                          {new Intl.NumberFormat("es-ES").format(getDisplayedPlayers(game))}
-                        </span>
+              <div className="columns-1 sm:columns-2 lg:columns-3 gap-x-5">
+                {categories.map((c) => {
+                  const meta = CATEGORY_META[c];
+                  const list = homeGames.filter((game) => game.category === c);
+                  const active = list.filter((game) => game.status === "active");
+                  const soon = list.filter((game) => game.status !== "active");
+                  return (
+                    <div key={c} className="break-inside-avoid mb-6">
+                      <h3 className="text-[0.8rem] font-black uppercase tracking-[0.14em] mb-2.5 pl-2 flex items-center gap-2 text-on-surface-variant">
+                        <span className="w-1.5 h-4 rounded-full" style={{ background: meta.accent }} />
+                        {t(`catalog.category.${c}`)}
+                      </h3>
+                      <div className="flex flex-col gap-2">
+                        {active.map((game) => (
+                          <button
+                            key={game.slug}
+                            type="button"
+                            onClick={() => handlePlayGame(game.playPath, game.name)}
+                            title={game.name}
+                            className="group w-full flex items-center gap-3 pl-1.5 pr-4 py-1.5 rounded-full text-left cursor-pointer border-0 transition-all hover:translate-x-0.5"
+                            style={{ background: `${meta.accent}14` }}
+                            onMouseEnter={(e) => { e.currentTarget.style.background = `${meta.accent}2e`; }}
+                            onMouseLeave={(e) => { e.currentTarget.style.background = `${meta.accent}14`; }}
+                          >
+                            <span className="w-10 h-10 rounded-full overflow-hidden flex-shrink-0 border-2 bg-surface-container-high" style={{ borderColor: `${meta.accent}88` }}>
+                              {cardFallback(game, true) ? (
+                                <img src={cardFallback(game, true)} alt="" loading="lazy" className="w-full h-full object-cover object-[center_35%]" />
+                              ) : (
+                                <span className="w-full h-full flex items-center justify-center material-symbols-outlined text-[20px] text-on-surface-variant">{game.icon}</span>
+                              )}
+                            </span>
+                            <span className="flex-1 min-w-0 font-semibold text-[0.95rem] leading-tight text-on-surface group-hover:underline">{game.name}</span>
+                            <span className="flex items-center gap-0.5 text-xs font-bold flex-shrink-0" style={{ color: meta.accent }}>
+                              <span className="material-symbols-outlined text-[15px]" style={{ fontVariationSettings: "'FILL' 1" }}>person</span>
+                              {new Intl.NumberFormat("es-ES").format(getDisplayedPlayers(game))}
+                            </span>
+                          </button>
+                        ))}
+                        {/* Juegos que todavía no salieron: misma fila, en gris y sin jugar */}
+                        {soon.map((game) => (
+                          <button
+                            key={game.slug}
+                            type="button"
+                            onClick={() => navigate(`/juegos/${game.slug}`)}
+                            title={`${game.name} · ${t("catalog.proximamente")}`}
+                            className="w-full flex items-center gap-3 pl-1.5 pr-4 py-1.5 rounded-full text-left cursor-pointer border-0 bg-surface-container-high/50 opacity-60 hover:opacity-85 transition-opacity"
+                          >
+                            <span className="w-10 h-10 rounded-full overflow-hidden flex-shrink-0 border-2 border-outline-variant/30 grayscale bg-surface-container-high">
+                              {cardFallback(game, true) ? (
+                                <img src={cardFallback(game, true)} alt="" loading="lazy" className="w-full h-full object-cover object-[center_35%]" />
+                              ) : (
+                                <span className="w-full h-full flex items-center justify-center material-symbols-outlined text-[20px] text-on-surface-variant">{game.icon}</span>
+                              )}
+                            </span>
+                            <span className="flex-1 min-w-0 font-semibold text-[0.95rem] leading-tight text-on-surface-variant">{game.name}</span>
+                            <span className="material-symbols-outlined text-[18px] text-on-surface-variant flex-shrink-0">schedule</span>
+                          </button>
+                        ))}
                       </div>
                     </div>
-                    {/* Hover Overlay */}
-                    <div className="absolute inset-0 bg-[#0a0b18]/85 backdrop-blur-[2px] flex flex-col items-center justify-center gap-3 opacity-0 group-hover:opacity-100 transition-opacity">
-                      <button
-                        onClick={() => handlePlayGame(game.playPath, game.name)}
-                        className="bg-gradient-to-r from-[#22c55e] to-[#06b6d4] w-3/4 py-2 rounded-lg font-black text-white text-label-md cursor-pointer border-0 shadow-[0_0_16px_rgba(34,197,94,0.5)] hover:brightness-110"
-                      >
-                        {t("home.dashboard.jugar")}
-                      </button>
-                      <button
-                        onClick={() => navigate(`/juegos/${game.slug}`)}
-                        className="border border-[#a78bfa] bg-[#8b5cf6]/15 text-[#ddd6fe] w-3/4 py-2 rounded-lg font-bold text-label-md hover:bg-[#8b5cf6]/30 cursor-pointer"
-                      >
-                        {t("home.dashboard.info")}
-                      </button>
-                    </div>
-                  </div>
-                ))}
+                  );
+                })}
+              </div>
+            </div>
 
-                {/* Juegos que todavia no salieron: misma tarjeta, en gris y sin jugar */}
-                {orderedGames.filter((game) => game.status !== "active" && game.showOnHome !== false).map((game) => (
-                  <div
-                    key={game.slug}
-                    onClick={() => navigate(`/juegos/${game.slug}`)}
-                    className="order-1 xl:order-none relative bg-surface-container-high/60 rounded-xl overflow-hidden border border-outline-variant/20 opacity-60 hover:opacity-80 transition-opacity cursor-pointer rg-soon-card"
-                  >
-                    <div className="aspect-[3/4] overflow-hidden grayscale bg-surface-container flex items-center justify-center">
-                      <EditableImage
-                        contentKey={`games.${game.slug}.cover`}
-                        fallbackSrc={game.image}
-                        fallbackIcon={game.icon}
-                        alt={game.name}
-                        className="w-full h-full object-cover"
-                        recommendedSize="600×800px aprox. (vertical), JPG o PNG"
-                      />
-                    </div>
-                    <div className="p-3 text-left">
-                      <span className="inline-block text-[0.625rem] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full mb-1.5 text-on-surface-variant/80 border border-outline-variant/30">
-                        {t("catalog.proximamente")}
-                      </span>
-                      <h4 className="font-bold text-label-lg font-label-lg truncate text-on-surface-variant">{game.name}</h4>
-                    </div>
-                  </div>
-                ))}
-
-            {/* Top Winners + Online Players: arriba a la derecha (3 filas: titulo + 2 de tarjetas);
-                en pantallas grandes va "flotando" (absolute) en su lugar de la grilla, asi su alto no estira
-                las filas: el alto lo ponen las tarjetas y la lista de conectados usa scroll. */}
-            <div className="col-span-2 md:col-span-4 xl:col-span-2 xl:col-start-5 xl:row-start-1 xl:row-span-3 xl:relative">
-            <aside className="xl:absolute xl:inset-0 flex flex-col gap-4 text-left min-h-0">
+            <div className="xl:col-span-2">
+            <aside className="flex flex-col gap-4 text-left min-h-0">
               {/* Top Winners Leaderboard */}
               <div
                 className="rounded-xl border border-emerald-400/40 overflow-hidden flex flex-col flex-shrink-0 xl:flex-[1_0_auto] bg-gradient-to-b from-[#0f2a2a] to-[#0d0f1f]"

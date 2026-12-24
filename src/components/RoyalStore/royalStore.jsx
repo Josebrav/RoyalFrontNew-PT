@@ -50,7 +50,7 @@ const RoyalStore = () => {
   return (
     <Box
       w="100%"
-      h="calc(100vh - 80px)"
+      h="calc(100vh - 96px)"
       bg="gray.900"
       display="flex"
       flexDirection="column"

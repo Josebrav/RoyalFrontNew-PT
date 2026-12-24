@@ -271,7 +271,7 @@ html.theme-dark .rg-nav-wrap { background: linear-gradient(180deg, rgba(10, 10, 
 /* Panel de admin: siempre oscuro, también el fondo de su área */
 html.theme-light .force-dark {
   background: linear-gradient(180deg, #1b1b22, #14141a);
-  min-height: calc(100vh - 80px);
+  min-height: calc(100vh - 96px);
 }
 
 /* ===================== Modo oscuro: barra negra con detalles amarillos ===================== */

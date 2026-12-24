@@ -271,7 +271,7 @@ export default function GameFrame({ src, title, nativeWidth, nativeHeight, onBac
     <Box
       ref={wrapperRef}
       w="100%"
-      h={fullscreenOn ? "100dvh" : "calc(100vh - 80px)"}
+      h={fullscreenOn ? "100dvh" : "calc(100vh - 96px)"}
       bg="gray.900"
       display="flex"
       flexDirection="column"
