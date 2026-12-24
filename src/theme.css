@@ -77,15 +77,16 @@ html.theme-dark,
 
 /* ===================== Barra superior amarilla (los dos temas) ===================== */
 .rg-nav-wrap {
-  padding: 0 10px;
+  padding: 0;
   background: transparent;
 }
 .rg-nav {
-  border-radius: 18px;
+  border-radius: 0;
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 38%),
     linear-gradient(180deg, #ffe25a 0%, #ffd21f 55%, #f6b90c 100%);
-  border: 1px solid #e0a800;
+  border: 0;
+  border-bottom: 1px solid #e0a800;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.7),
     inset 0 -2px 0 rgba(176, 116, 0, 0.35),
@@ -251,8 +252,7 @@ html.theme-dark .rg-nav-wrap { background: linear-gradient(180deg, rgba(10, 10, 
 
 /* Celular: barra compacta para que entren todos los botones */
 @media (max-width: 639px) {
-  .rg-nav-wrap { padding: 0 6px; }
-  .rg-nav { gap: 6px; padding-right: 8px; border-radius: 14px; }
+  .rg-nav { gap: 6px; padding-right: 8px; }
   .rg-nav-logo { height: 2.1rem !important; }
   .rg-nav a:first-child { padding-left: 10px !important; }
   .rg-nav-icon-btn,
@@ -279,7 +279,8 @@ html.theme-dark .rg-nav {
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0) 42%),
     linear-gradient(180deg, #1d1d22 0%, #0c0c0f 100%);
-  border: 1px solid rgba(255, 255, 255, 0.10);
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.12),
     0 10px 26px -10px rgba(0, 0, 0, 0.95);

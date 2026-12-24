@@ -75,7 +75,7 @@ export default function Navbar() {
   const equipped = useEquippedCosmetics(currentUser?.id);
 
   return (
-    <header className="rg-nav-wrap sticky top-0 z-50 h-20 flex items-center">
+    <header className="rg-nav-wrap sticky top-0 z-50 h-20 flex items-start">
       <div className="rg-nav relative flex items-center h-16 pl-0 pr-3 md:pr-4 w-full gap-3">
         {/* Izquierda: logo, separador y links con icono */}
         <div className="flex items-center gap-4 lg:gap-5 min-w-0 flex-shrink-0">
