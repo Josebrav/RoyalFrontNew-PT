@@ -174,6 +174,10 @@ const PACKAGE_BOOST = 1.5;
 const tiers = (currency, firstId, rows) =>
   rows.map(([price, chips], i) => ({ id: firstId + i, currency, price, chips: Math.round(chips * PACKAGE_BOOST), offerChips: chips }));
 
+// Paquetes que ya no se venden (el backend los rechaza, ver RETIRED_PACKAGE_IDS en chip-packages.ts).
+// Siguen en el catalogo para no correr los ids de los demas. 301 = ARS 100 (2026-12-25).
+const RETIRED_PACKAGE_IDS = new Set([301]);
+
 const CHIP_CATALOG = {
   USD: tiers("USD", 101, [[1, 2_500_000], [5, 15_000_000], [10, 40_000_000], [50, 250_000_000],
     [100, 600_000_000], [200, 1_500_000_000], [500, 7_500_000_000], [1000, 20_000_000_000]]),
@@ -537,12 +541,12 @@ export default function BuyChips() {
     return ars ? { ...chip, chips: ars.chips, offerChips: ars.offerChips } : chip;
   };
   const visibleChipOptions = CHIP_CATALOG[catalogCurrency]
-    .filter((chip) => xsollaSells(chip.id) && meetsMethodMin(chip.price))
+    .filter((chip) => !RETIRED_PACKAGE_IDS.has(chip.id) && xsollaSells(chip.id) && meetsMethodMin(chip.price))
     .map(xsollaArsEquivalent)
     .map((chip) => (offerMultiplier > 1 ? { ...chip, chips: chip.offerChips * offerMultiplier } : chip));
   // "Mejor valor": el paquete con mas bonus (mas fichas por cada peso o dolar).
   const bestValueId = visibleChipOptions.reduce((best, c) => (!best || promoPercentOf(c) > promoPercentOf(best) ? c : best), null)?.id;
-  const offerItem = currentOffer?.items.find((item) => item.currency === catalogCurrency && xsollaSells(item.packageId) && meetsMethodMin(item.price));
+  const offerItem = currentOffer?.items.find((item) => item.currency === catalogCurrency && !RETIRED_PACKAGE_IDS.has(item.packageId) && xsollaSells(item.packageId) && meetsMethodMin(item.price));
   const offerChip = offerItem ? { id: offerItem.packageId, currency: offerItem.currency, price: offerItem.price, chips: offerItem.chips } : null;
   // Paquete del catálogo que se acredita gratis por esta tarjeta (con Xsolla en Argentina, el de pesos del
   // mismo precio, igual que cuando se paga) y si entra en el tope de la recarga gratis.
