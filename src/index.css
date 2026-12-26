@@ -657,7 +657,8 @@ body, .bg-background:not(input):not(select):not(textarea) { background-color: tr
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -12px;
+  /* Colgada del borde de abajo de la barra (h-20 = 80px), no del header de 96px */
+  top: 74px;
   height: 18px;
   pointer-events: none;
   z-index: 1;
