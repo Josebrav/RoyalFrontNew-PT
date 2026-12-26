@@ -6,6 +6,7 @@ import pachinkaImage from "../assets/rpachinka2.webp";
 import bingoImage from "../assets/bingoproxi.webp";
 import ruletaImage from "../assets/ruleta.webp";
 import ruletaMultiImage from "../assets/ruletamultiplicador.webp";
+import crazyRoyalImage from "../assets/crazyroyal.webp";
 import blackjackImage from "../assets/blackjack.jpg";
 import pokerImage from "../assets/poker.jpg";
 import bichoImage from "../assets/bicho.jpg";
@@ -315,13 +316,20 @@ const ALL_GAMES = [
       "Ruleta europea con números de la suerte: en cada ronda salen de 1 a 5 números con multiplicadores de x50 a x500. Un pleno a uno de ellos paga su multiplicador.",
   },
   {
-    slug: "crazy-time-royal",
-    name: "Crazy Time Royal",
+    slug: "crazy-royal",
+    name: "Crazy Royal",
     category: "casino",
-    status: "soon",
+    status: "active",
+    image: crazyRoyalImage,
     icon: "celebration",
+    players: 0,
+    playPath: "/game/crazyroyal",
     description:
-      "Nuestra rueda de la fortuna en vivo, con rondas bonus, multiplicadores gigantes y toda la energía de un game show en tiempo real.",
+      LOCALE === "pt"
+        ? "Roda da fortuna ao vivo: uma rodada a cada 45 segundos com todos os jogadores, coroa multiplicadora e 4 minijogos (Chuva de Moedas, Torre de Ouro, Duelo de Dados e Roda do Rei)."
+        : LOCALE === "en"
+          ? "Live prize wheel: a round every 45 seconds with every player, a crown multiplier and 4 mini games (Coin Rain, Golden Tower, Dice Duel and King's Wheel)."
+          : "Rueda de la fortuna en vivo: una ronda cada 45 segundos con todos los jugadores, corona multiplicadora y 4 mini juegos (Lluvia de Monedas, Torre de Oro, Duelo de Dados y Rueda del Rey).",
   },
   {
     slug: "blackjack",

@@ -72,6 +72,7 @@ const Trivia = lazy(() => import('./components/Juegos/Trivia/trivia'));
 const Chinchon = lazy(() => import('./components/Juegos/Chinchon/chinchon'));
 const GemaOfGold = lazy(() => import('./components/Juegos/GemaOfGold/gemaofgold'));
 const RoyalRuleta = lazy(() => import('./components/Juegos/RoyalRuleta/royalruleta'));
+const CrazyRoyal = lazy(() => import('./components/Juegos/CrazyRoyal/crazyRoyal'));
 const RuletaMultiplicador = lazy(() => import('./components/Juegos/RuletaMultiplicador/ruletaMultiplicador'));
 const Blackjack = lazy(() => import('./components/Juegos/Blackjack/blackjack'));
 const Poker = lazy(() => import('./components/Juegos/Poker/poker'));
@@ -365,6 +366,7 @@ function App() {
             {/* En portugues la ruleta va en /game/royalroleta; la direccion vieja lleva a la nueva */}
             <Route path="/game/royalruleta" element={LOCALE === "pt" ? <Navigate to="/game/royalroleta" replace /> : <RequireAuth><RoyalRuleta /></RequireAuth>} />
             <Route path="/game/royalroleta" element={<RequireAuth><RoyalRuleta /></RequireAuth>} />
+            <Route path="/game/crazyroyal" element={<RequireAuth><CrazyRoyal /></RequireAuth>} />
             <Route path="/game/ruletamultiplicador" element={<RequireAuth><RuletaMultiplicador /></RequireAuth>} />
             <Route path="/game/blackjack" element={<RequireAuth><Blackjack /></RequireAuth>} />
             {/* Poker: en prueba, solo admin y mod */}

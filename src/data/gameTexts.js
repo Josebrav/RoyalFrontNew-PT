@@ -67,6 +67,10 @@ export const GAME_TEXTS = {
       title: "Free online roulette | RoyalGames",
       description: "Free online roulette with shared tables. Bet with free chips and play live with other players.",
     },
+    "crazy-royal": {
+      title: "Crazy Royal: live prize wheel | RoyalGames",
+      description: "Crazy Royal, the live prize wheel: rounds every 45 seconds with other players, a crown multiplier and 4 mini games paying up to x400. Play free online.",
+    },
     "ruleta-multiplicador": {
       title: "Roulette x1234: lucky numbers up to x500 | RoyalGames",
       description: "European roulette with lucky numbers: every round 1 to 5 numbers get multipliers from x50 to x500. A straight-up bet on one of them pays its multiplier.",
@@ -184,6 +188,10 @@ export const GAME_TEXTS = {
     "royal-ruleta": {
       title: "Roleta online grátis | RoyalGames",
       description: "Roleta online grátis com mesas compartilhadas. Aposte com fichas de presente e jogue ao vivo com outros jogadores.",
+    },
+    "crazy-royal": {
+      title: "Crazy Royal: roda de prêmios ao vivo | RoyalGames",
+      description: "Crazy Royal, a roda de prêmios ao vivo: rodadas a cada 45 segundos com outros jogadores, coroa multiplicadora e 4 minijogos com prêmios de até x400. Jogue grátis online.",
     },
     "ruleta-multiplicador": {
       title: "Roleta x1234: números da sorte até x500 | RoyalGames",
