@@ -1,6 +1,6 @@
 // Genera src/theme-light.css: ajustes del modo claro para colores escritos a mano en los
 // componentes (pensados para fondo oscuro). Correr con: node scripts/gen-theme-light.cjs
-// Lee los colores que se usan en src/ (salvo el panel de admin, que queda siempre oscuro).
+// Lee los colores que se usan en todo src/ (el panel de admin también sigue el tema desde dic 2026).
 const fs = require("fs");
 const path = require("path");
 
@@ -11,7 +11,7 @@ function walk(dir, out = []) {
   for (const name of fs.readdirSync(dir)) {
     const p = path.join(dir, name);
     if (fs.statSync(p).isDirectory()) {
-      if (name !== "AdminPanel") walk(p, out);
+      walk(p, out);
     } else if (/\.(jsx|js)$/.test(name)) out.push(p);
   }
   return out;
@@ -137,7 +137,7 @@ const allVars = [...baseVars, ...colorVars];
 let css = `/* GENERADO por scripts/gen-theme-light.cjs - no editar a mano.
    Modo claro: los componentes escritos para fondo oscuro (text-white, bg-white/5, tarjetas con
    fondo #0d0f1f...) se pasan a tarjeta blanca y tinta oscura. Lo que tiene fondo de color sólido
-   (botones dorados, degradados, imagenes) conserva sus colores. El panel de admin no se toca. */\n\n`;
+   (botones dorados, degradados, imagenes) conserva sus colores. El panel de admin también. */\n\n`;
 
 css += `html.theme-light {\n${allVars.map(([n, v]) => `  ${n}: ${v};`).join("\n")}\n}\n`;
 css += `html.theme-light ${KEEP} {\n${allVars.map(([n]) => `  ${n}: initial;`).join("\n")}\n}\n`;

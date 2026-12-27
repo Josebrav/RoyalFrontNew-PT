@@ -32,7 +32,7 @@ const ACCENTS = {
   purple: { glow: 'bg-[#d9a6ff]', icon: 'from-[#d9a6ff] to-[#7a4cc9]' },
 };
 
-const KpiCard = ({ title, value, icon, accent = 'gold', big = false, live = false, onClick }) => {
+const KpiCard = ({ title, value, icon, accent = 'gold', big = false, live = false, onClick, note }) => {
   const a = ACCENTS[accent];
   return (
     <div
@@ -56,6 +56,7 @@ const KpiCard = ({ title, value, icon, accent = 'gold', big = false, live = fals
       </div>
       <p className="relative text-on-surface-variant uppercase tracking-wider text-[0.625rem] font-bold">{title}</p>
       <p className={`relative font-black text-on-surface tabular-nums whitespace-nowrap mt-1 ${big ? 'text-3xl' : 'text-2xl xl:text-3xl'}`}>{value}</p>
+      {note && <p className="relative text-on-surface-variant text-xs mt-1">{note}</p>}
     </div>
   );
 };
@@ -142,7 +143,7 @@ const AdminDashboard = () => {
           <KpiCard title="Usuarios totales" value={numberFormat(overview.totalUsers)} icon="group" accent="blue" />
           <KpiCard title="Conectados ahora" value={numberFormat(overview.onlineUsers)} icon="bolt" accent="green" live onClick={() => navigate('/admin/online')} />
           <KpiCard title="Nuevos hoy" value={numberFormat(overview.newSignupsToday)} icon="person_add" accent="purple" />
-          <KpiCard title="Usuarios baneados" value={numberFormat(overview.bannedUsers)} icon="block" accent="red" />
+          <KpiCard title="Usuarios baneados" value={numberFormat(overview.bannedUsers)} icon="block" accent="red" note={overview.deletedUsers != null ? `+ ${numberFormat(overview.deletedUsers)} cuentas eliminadas por su dueño` : undefined} />
         </div>
         {viewerIsAdmin && (
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 mb-4">

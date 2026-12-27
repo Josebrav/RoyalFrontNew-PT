@@ -287,7 +287,7 @@ function App() {
           <Sidebar />
           <ThemeChoice />
           <div
-            className={`transition-all duration-300 flex flex-col flex-1 ${location.pathname.startsWith('/admin') ? 'force-dark' : ''} ${
+            className={`transition-all duration-300 flex flex-col flex-1 ${
               currentUser?.id && !location.pathname.includes('/game') ? 'md:pl-16 lg:pl-56' : ''
             }`}
           >

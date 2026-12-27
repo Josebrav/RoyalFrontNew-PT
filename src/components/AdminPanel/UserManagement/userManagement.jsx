@@ -12,6 +12,7 @@ const UserManagement = () => {
   const [countryFilter, setCountryFilter] = useState('all');
   // Jugadores reales y bots (cuentas de BingoBotService) en pestañas separadas.
   const [accountTab, setAccountTab] = useState('players');
+  const [page, setPage] = useState(1);
   const [selectedUser, setSelectedUser] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -53,6 +54,22 @@ const UserManagement = () => {
     return matchesSearch && matchesKyc && matchesCountry;
   });
 
+  // De a PAGE_SIZE filas: dibujar los ~1.200 jugadores juntos volvía lenta la página.
+  const PAGE_SIZE = 50;
+  const pageCount = Math.max(1, Math.ceil(filteredUsers.length / PAGE_SIZE));
+  const currentPage = Math.min(page, pageCount);
+  const pageUsers = filteredUsers.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
+  // Al cambiar de pestaña o de filtro se vuelve a la primera página.
+  useEffect(() => { setPage(1); }, [accountTab, searchTerm, kycFilter, countryFilter]);
+  const pageButtons = (() => {
+    const out = [];
+    for (let p = 1; p <= pageCount; p++) {
+      if (p === 1 || p === pageCount || Math.abs(p - currentPage) <= 1) out.push(p);
+      else if (out[out.length - 1] !== "…") out.push("…");
+    }
+    return out;
+  })();
+
   const getKycBadge = (user) => {
     const label = user.role === 'admin' ? 'Admin' : user.role === 'mod' ? 'Mod' : 'Usuario';
     return (
@@ -63,6 +80,13 @@ const UserManagement = () => {
   };
 
   const getStatusBadge = (user) => {
+    if (user.banned && user.email?.endsWith("@eliminada.invalid")) {
+      return (
+        <span className="bg-gray-500/10 text-gray-500 text-[0.625rem] font-bold px-2 py-1 rounded-full border border-gray-500/30 uppercase">
+          Eliminada
+        </span>
+      );
+    }
     if (user.banned) {
       return (
         <span className="bg-error/10 text-error text-[0.625rem] font-bold px-2 py-1 rounded-full border border-error/30 uppercase">
@@ -300,7 +324,7 @@ const UserManagement = () => {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-outline-variant/10">
-                    {filteredUsers.map((user) => (
+                    {pageUsers.map((user) => (
                       <tr key={user.id} className="hover:bg-surface-variant/20 transition-colors group">
                         <td className="px-6 py-5">
                           <div className="flex items-center gap-4">
@@ -373,19 +397,45 @@ const UserManagement = () => {
               {/* Pagination */}
               <div className="px-6 py-4 bg-surface-container-high border-t border-outline-variant/10 flex justify-between items-center">
                 <p className="font-body-sm text-body-sm text-on-surface-variant">
-                  Mostrando {filteredUsers.length} de {tabUsers.length} {accountTab === 'bots' ? 'bots' : 'jugadores'}
+                  {filteredUsers.length === 0
+                    ? "Sin resultados"
+                    : `Mostrando ${(currentPage - 1) * PAGE_SIZE + 1}-${Math.min(currentPage * PAGE_SIZE, filteredUsers.length)} de ${filteredUsers.length}`}{" "}
+                  {filteredUsers.length !== tabUsers.length && `(filtrados de ${tabUsers.length}) `}
+                  {accountTab === "bots" ? "bots" : "jugadores"}
                 </p>
                 <div className="flex gap-1">
-                  <button className="w-8 h-8 flex items-center justify-center rounded-lg border border-outline-variant/30 text-on-surface-variant hover:border-primary hover:text-primary transition-colors">
+                  <button
+                    type="button"
+                    disabled={currentPage <= 1}
+                    onClick={() => setPage(currentPage - 1)}
+                    aria-label="Página anterior"
+                    className="w-8 h-8 flex items-center justify-center rounded-lg border border-outline-variant/30 text-on-surface-variant hover:border-primary hover:text-primary transition-colors disabled:opacity-40 disabled:pointer-events-none"
+                  >
                     <span className="material-symbols-outlined text-[18px]">chevron_left</span>
                   </button>
-                  <button className="w-8 h-8 flex items-center justify-center rounded-lg bg-primary text-on-primary font-label-md text-label-md">
-                    1
-                  </button>
-                  <button className="w-8 h-8 flex items-center justify-center rounded-lg border border-outline-variant/30 text-on-surface-variant hover:border-primary hover:text-primary transition-colors">
-                    2
-                  </button>
-                  <button className="w-8 h-8 flex items-center justify-center rounded-lg border border-outline-variant/30 text-on-surface-variant hover:border-primary hover:text-primary transition-colors">
+                  {pageButtons.map((p, i) =>
+                    p === "…" ? (
+                      <span key={`gap-${i}`} className="w-8 h-8 flex items-center justify-center text-on-surface-variant">…</span>
+                    ) : (
+                      <button
+                        key={p}
+                        type="button"
+                        onClick={() => setPage(p)}
+                        className={p === currentPage
+                          ? "w-8 h-8 flex items-center justify-center rounded-lg bg-primary text-on-primary font-label-md text-label-md"
+                          : "w-8 h-8 flex items-center justify-center rounded-lg border border-outline-variant/30 text-on-surface-variant hover:border-primary hover:text-primary transition-colors"}
+                      >
+                        {p}
+                      </button>
+                    )
+                  )}
+                  <button
+                    type="button"
+                    disabled={currentPage >= pageCount}
+                    onClick={() => setPage(currentPage + 1)}
+                    aria-label="Página siguiente"
+                    className="w-8 h-8 flex items-center justify-center rounded-lg border border-outline-variant/30 text-on-surface-variant hover:border-primary hover:text-primary transition-colors disabled:opacity-40 disabled:pointer-events-none"
+                  >
                     <span className="material-symbols-outlined text-[18px]">chevron_right</span>
                   </button>
                 </div>
