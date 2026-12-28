@@ -43,6 +43,13 @@
       } catch (e) {}
     </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Agregar a pantalla de inicio (iPhone/Android): se abre como app, sin barras del navegador. -->
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="RoyalGames" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Fuentes sin frenar el primer dibujo de la pagina (preload + onload). Los iconos van en un subconjunto
          (icon_names = solo los que usa el sitio, ~67 KB en vez de 1,1 MB). Si se usa un icono nuevo que no esta
