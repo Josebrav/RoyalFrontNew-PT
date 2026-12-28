@@ -87,7 +87,7 @@ export default function Contact() {
               href={channel.href}
               target={channel.href.startsWith("http") ? "_blank" : undefined}
               rel={channel.href.startsWith("http") ? "noopener noreferrer" : undefined}
-              className="glass-card rounded-xl p-6 flex flex-col items-center text-center gap-3 hover:border-primary/40 transition-all border border-transparent"
+              className={`glass-card rounded-xl p-6 flex flex-col items-center text-center gap-3 hover:border-primary/40 transition-all border border-transparent ${channel.value === CONTACT_EMAIL ? 'col-span-2 sm:col-span-1' : ''}`}
             >
               <span className="w-12 h-12 rounded-full gold-gradient flex items-center justify-center">
                 {typeof Icon === "string" ? (
@@ -98,7 +98,7 @@ export default function Contact() {
               </span>
               <div>
                 <p className="text-white font-bold">{channel.label}</p>
-                <p className="text-on-surface-variant text-sm break-all">{channel.value}</p>
+                <p className="text-on-surface-variant text-sm [overflow-wrap:anywhere]">{channel.value}</p>
               </div>
             </a>
           );

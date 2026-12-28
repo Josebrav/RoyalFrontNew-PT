@@ -140,8 +140,9 @@ function GameFrameInner({ src, title, nativeWidth, nativeHeight, onBack, backLab
   const scaleContainerRef = useRef(null);
   const [isFullscreen, setIsFullscreen] = useState(false);
   // iPhone no permite pantalla completa real de una pagina: ahi el juego tapa toda la pantalla con CSS.
-  const [pseudoFullscreen, setPseudoFullscreen] = useState(false);
+  // En celular el juego arranca ya tapando toda la pantalla (sin la barra del sitio), como en la app.
   const isMobile = useMemo(isMobileDevice, []);
+  const [pseudoFullscreen, setPseudoFullscreen] = useState(isMobile);
   const fullscreenOn = isFullscreen || pseudoFullscreen;
 
   const toggleFullscreen = async () => {
@@ -166,6 +167,13 @@ function GameFrameInner({ src, title, nativeWidth, nativeHeight, onBack, backLab
     setPseudoFullscreen(true);
   };
   const [scale, setScale] = useState(1);
+  // Lugar disponible para el juego (px CSS). Con el celular en vertical el juego se gira 90°: los
+  // juegos son horizontales y así ocupan toda la pantalla, igual que en la app. Girar el iframe no
+  // rompe los toques: el navegador le pasa al juego las coordenadas ya convertidas a las suyas.
+  const [box, setBox] = useState({ w: 0, h: 0 });
+  const rotated = isMobile && box.h > box.w * 1.05;
+  const stageW = rotated ? box.h : box.w;
+  const stageH = rotated ? box.w : box.h;
   const hasFixedResolution = !!(nativeWidth && nativeHeight);
   useReloadWhenStale();
   const iframeRef = useRef(null);
@@ -260,13 +268,17 @@ function GameFrameInner({ src, title, nativeWidth, nativeHeight, onBack, backLab
     const updateScale = () => {
       const { clientWidth, clientHeight } = container;
       if (!clientWidth || !clientHeight) return;
-      setScale(Math.min(clientWidth / nativeWidth, clientHeight / nativeHeight));
+      setBox((b) => (b.w === clientWidth && b.h === clientHeight ? b : { w: clientWidth, h: clientHeight }));
+      const turn = isMobile && clientHeight > clientWidth * 1.05;
+      const w = turn ? clientHeight : clientWidth;
+      const h = turn ? clientWidth : clientHeight;
+      setScale(Math.min(w / nativeWidth, h / nativeHeight));
     };
     updateScale();
     const observer = new ResizeObserver(updateScale);
     observer.observe(container);
     return () => observer.disconnect();
-  }, [hasFixedResolution, nativeWidth, nativeHeight, fullscreenOn, src, gameToken.ready]);
+  }, [hasFixedResolution, nativeWidth, nativeHeight, fullscreenOn, src, gameToken.ready, isMobile]);
 
   return (
     <Box
@@ -288,6 +300,17 @@ function GameFrameInner({ src, title, nativeWidth, nativeHeight, onBack, backLab
           bg="gray.800"
           overflow={hasFixedResolution ? "hidden" : "auto"}
         >
+          <div
+            style={{
+              position: "absolute",
+              top: "50%",
+              left: "50%",
+              width: stageW || "100%",
+              height: stageH || "100%",
+              transform: `translate(-50%, -50%)${rotated ? " rotate(90deg)" : ""}`,
+              transformOrigin: "center center",
+            }}
+          >
           {hasFixedResolution ? (
             <div
               style={{
@@ -374,6 +397,7 @@ function GameFrameInner({ src, title, nativeWidth, nativeHeight, onBack, backLab
               {backLabel}
             </button>
           )}
+          </div>
         </Box>
       ) : (
         <Center h="100%">
