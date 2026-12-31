@@ -26,13 +26,18 @@ export default function GameDetail() {
 
   useEffect(() => {
     if (!game || game.status !== "active") return;
+    // El ranking de cada juego (top-winners) pide sesión: a los visitantes no se les pide (daba 401).
+    if (!isRoyalSlots && !isLoggedIn) {
+      setTopPlayers([]);
+      return;
+    }
     const request = isRoyalSlots
       ? axios
           .get(`${API_URL}/leaderboard/${rankingPeriod}?scope=royalslots&limit=5`)
           .then(({ data }) => data.map((row) => ({ id: row.userId, nick: row.nick, totalWon: row.chips })))
       : axios.get(`${API_URL}/leaderboard/top-winners/${game.slug}?limit=5`).then(({ data }) => data);
     request.then(setTopPlayers).catch(() => {});
-  }, [game, isRoyalSlots, rankingPeriod]);
+  }, [game, isRoyalSlots, rankingPeriod, isLoggedIn]);
 
   if (!game) {
     return (
