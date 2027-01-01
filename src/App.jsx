@@ -61,6 +61,7 @@ const Gomitas = lazy(() => import('./components/Juegos/Gomitas/gomitas'));
 const OceanRiches = lazy(() => import('./components/Juegos/OceanRiches/oceanriches'));
 const GamerZone = lazy(() => import('./components/Juegos/GamerZone/gamerzone'));
 const ChristmasMagic = lazy(() => import('./components/Juegos/ChristmasMagic/christmasmagic'));
+const ForceImpact = lazy(() => import('./components/Juegos/ForceImpact/forceimpact'));
 const RoyalCats = lazy(() => import('./components/Juegos/RoyalCats/royalcats'));
 const SweetFuturist = lazy(() => import('./components/Juegos/SweetFuturist/sweetfuturist'));
 const Chocolate = lazy(() => import('./components/Juegos/Chocolate/chocolate'));
@@ -352,6 +353,7 @@ function App() {
             <Route path="/game/oceanriches" element={<RequireAuth><OceanRiches /></RequireAuth>} />
             <Route path="/game/gamerzone" element={<RequireAuth><GamerZone /></RequireAuth>} />
             <Route path="/game/christmasmagic" element={<RequireAuth><ChristmasMagic /></RequireAuth>} />
+            <Route path="/game/forceimpact" element={<RequireAuth><ForceImpact /></RequireAuth>} />
             <Route path="/game/royalcats" element={<RequireAuth><RoyalCats /></RequireAuth>} />
             <Route path="/game/sweetfuturist" element={<RequireAuth><SweetFuturist /></RequireAuth>} />
             <Route path="/game/chocolate" element={<RequireAuth><Chocolate /></RequireAuth>} />

@@ -109,6 +109,10 @@ export const GAME_SEO = {
     title: "Sweet Treats: tragamonedas de bombones en cascada gratis | RoyalJuegos",
     description: "Sweet Treats, la tragamonedas de chocolates en cascada: 4 o más iguales explotan, multiplicadores y giros gratis. Jugá gratis online.",
   },
+  forceimpact: {
+    title: "Force Impact: tragamonedas anime gratis | RoyalJuegos",
+    description: "Force Impact, la tragamonedas anime: 6 rodillos, 4096 formas de ganar y El Despertar Legendario, donde elegís uno de 5 héroes con su propio poder en las tiradas gratis. Jugá gratis online.",
+  },
   christmasmagic: {
     title: "Christmas Magic: tragamonedas navideña gratis | RoyalJuegos",
     description: "Christmas Magic, la tragamonedas navideña: 243 formas de ganar, Papá Noel es el WILD y siempre se expande por todo el rodillo, y giros gratis. Jugá gratis online.",
