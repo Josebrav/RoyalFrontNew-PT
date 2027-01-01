@@ -20,6 +20,7 @@ import gomitasImage from "../assets/gomitas.jpg";
 import oceanRichesImage from "../assets/oceanriches.jpg";
 import gamerZoneImage from "../assets/gamerzone.jpg";
 import christmasMagicImage from "../assets/christmasmagic.jpg";
+import forceImpactImage from "../assets/forceimpact.jpg";
 import royalCatsImage from "../assets/royalcats.jpg";
 import sweetFuturistImage from "../assets/sweetfuturist.jpg";
 import chocolateImage from "../assets/chocolate.jpg";
@@ -215,6 +216,19 @@ const ALL_GAMES = [
     playPath: "/game/oceanriches",
     description:
       "Tragamonedas de pesca en el fondo del mar: 243 formas de ganar. Los peces traen premios y el pescador los recoge; el pelícano los multiplica, la marea sube en los giros gratis y 3 cofres abren la pesca en el fondo.",
+  },
+  {
+    slug: "forceimpact",
+    // Slot anime nueva (2027-01-01): visible en el catálogo.
+    name: "Force Impact",
+    category: "slots",
+    status: "active",
+    image: forceImpactImage,
+    icon: "bolt",
+    players: 0,
+    playPath: "/game/forceimpact",
+    description:
+      "Tragamonedas anime de 6 rodillos y 4096 formas de ganar. 3 emblemas despiertan a los héroes: elegís entre Sombra, Hielo, Fuego, Hechicera o Viento y cada uno juega sus tiradas gratis con su propio poder.",
   },
   {
     slug: "christmasmagic",

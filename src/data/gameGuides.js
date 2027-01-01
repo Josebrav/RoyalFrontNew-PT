@@ -135,6 +135,18 @@ export const ES_SLOT_TEXTS = {
       },
     ]),
   },
+  forceimpact: {
+    about: [
+      "Force Impact es una tragamonedas anime con 6 rodillos, 4 filas y 4096 formas de ganar, con gemas elementales, libros, pociones, cristales y monedas. El WILD reemplaza a todos los símbolos menos al emblema SCATTER.",
+      "Con 3 o más emblemas llega El Despertar Legendario: elegís un héroe y jugás sus tiradas gratis. Sombra sube el multiplicador en cada tirada, Hielo deja los WILD congelados, Fuego multiplica cada premio entre x2 y x10, la Hechicera agrega WILD extra y Viento expande los WILD a todo el rodillo. También podés comprar el bonus.",
+    ],
+    faq: slotFaq("Force Impact", [
+      {
+        q: "¿Qué héroe conviene elegir en Force Impact?",
+        a: "Todos pagan lo mismo en promedio; cambia el estilo. Sombra da pocas tiradas con multiplicador que crece, Hielo da 15 tiradas con WILD fijos y Fuego da premios multiplicados al azar. Elegí el que más te guste.",
+      },
+    ]),
+  },
   christmasmagic: {
     about: [
       "Christmas Magic es una tragamonedas navideña con 5 rodillos, 3 filas y 243 formas de ganar, con regalos, campanas, muñecos de nieve, renos y adornos. Papá Noel es el WILD y reemplaza a todos los símbolos menos al SCATTER.",
